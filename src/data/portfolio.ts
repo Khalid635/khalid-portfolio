@@ -34,20 +34,20 @@ export const TYPED_PHRASES = [
 
 export const TERMINAL_COMMANDS: Record<string, string> = {
   help:
-    "Available commands:\n  help      — show this list\n  whoami    — who is Khalid?\n  skills    — languages, frontend, backend, databases\n  projects  — the 6 shipped projects\n  contact   — email and profiles\n  clear     — clear the terminal",
+    "Available commands:\n  help      — show this list\n  whoami    — who is Khalid?\n  skills    — languages, frontend, backend, databases\n  projects  — the 5 shipped projects\n  contact   — email and profiles\n  clear     — clear the terminal",
   whoami:
     "Khalid Bin Masud — CSE student at Presidency University, Dhaka.\nFull-stack developer. Learning by shipping, now going deeper into AI/ML.",
   skills:
     "Languages:  Python, Java, C, C++, JavaScript\nFrontend:   React 19, Tailwind CSS, Bootstrap 5, HTML/CSS, Axios, Vite\nBackend:    FastAPI, SQLAlchemy, Pydantic, JWT Auth, REST APIs\nDatabases:  PostgreSQL, SQLite\nDeployment: Vercel, Render, Netlify, GitHub Pages",
   projects:
-    "1. DOVIRA — open-source AI download manager (live: getdovira.vercel.app)\n2. Rung — Codeforces practice planner (live: rung-cp.vercel.app)\n3. Hisab AI — AI receipt scanner & expense manager\n4. RAG Web — document Q&A with citations\n5. Swift Logistics — parcel booking & tracking (live demo)\n6. SaveClip — video downloader web app (live)",
+    "1. DOVIRA — open-source AI download manager (live: getdovira.vercel.app)\n2. Rung — Codeforces practice planner (live: rung-cp.vercel.app)\n3. Hisab AI — AI receipt scanner & expense manager\n4. RAG Web — document Q&A with citations\n5. Swift Logistics — parcel booking & tracking (live demo)",
   contact:
     "Email:      khalidmasud22@gmail.com\nGitHub:     github.com/Khalid635\nLinkedIn:   linkedin.com/in/khalid-bin-masud-817a913b9\nCodeforces: codeforces.com/profile/Khalid_Bin_Masud",
 };
 
 export const STATS = [
-  { value: 6, label: "Projects shipped", sub: "Full-stack apps, live on the web" },
-  { value: 4, label: "Live sites", sub: "Swift Logistics, SaveClip, DOVIRA & Rung" },
+  { value: 5, label: "Projects shipped", sub: "Full-stack apps, live on the web" },
+  { value: 3, label: "Live sites", sub: "Swift Logistics, DOVIRA & Rung" },
   { value: 28, label: "Codeforces problems", sub: "Solved in C++ & counting" },
   { value: "4.0", label: "Phitron CGPA", sub: "Programming & Problem Solving track" },
 ] as const;
@@ -195,27 +195,6 @@ export const PROJECTS: Project[] = [
     demoLogin: { user: "user@swiftlogistics.com", pass: "user12345" },
     categories: ["live"],
   },
-  {
-    id: "saveclip",
-    title: "SaveClip",
-    kind: "Full Stack · Live app",
-    description:
-      "Video downloader web app — paste a link, preview the media, download it. FastAPI backend wrapping yt-dlp & FFmpeg.",
-    features: [
-      "Media info & format selection via /api/info",
-      "Download pipeline with FFmpeg processing",
-      "Swagger API docs & /health check endpoint",
-    ],
-    stack: ["React", "FastAPI", "yt-dlp", "FFmpeg"],
-    image: null,
-    imageAlt: "",
-    mediaTag: "SaveClip — how it works",
-    liveUrl: "https://saveclip-green.vercel.app/",
-    liveLabel: "Live app",
-    repoUrl: "https://github.com/Khalid635/saveclip",
-    categories: ["live"],
-    alt: true,
-  },
 ];
 
 export const SKILL_GROUPS = [
@@ -252,7 +231,7 @@ export const JOURNEY = [
   },
   {
     when: "2026",
-    title: "Six projects built & shipped",
+    title: "Five projects built & shipped",
     text: "Swift Logistics and SaveClip — the full-stack apps — are live on Vercel & Render. DOVIRA, Hisab AI, RAG Web and Rung are the newest builds.",
   },
   {
