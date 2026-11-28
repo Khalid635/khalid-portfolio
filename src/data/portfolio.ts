@@ -34,20 +34,20 @@ export const TYPED_PHRASES = [
 
 export const TERMINAL_COMMANDS: Record<string, string> = {
   help:
-    "Available commands:\n  help      — show this list\n  whoami    — who is Khalid?\n  skills    — languages, frontend, backend, databases\n  projects  — the 5 shipped projects\n  contact   — email and profiles\n  clear     — clear the terminal",
+    "Available commands:\n  help      — show this list\n  whoami    — who is Khalid?\n  skills    — languages, frontend, backend, databases\n  projects  — the 6 shipped projects\n  contact   — email and profiles\n  clear     — clear the terminal",
   whoami:
     "Khalid Bin Masud — CSE student at Presidency University, Dhaka.\nFull-stack developer. Learning by shipping, now going deeper into AI/ML.",
   skills:
     "Languages:  Python, Java, C, C++, JavaScript\nFrontend:   React 19, Tailwind CSS, Bootstrap 5, HTML/CSS, Axios, Vite\nBackend:    FastAPI, SQLAlchemy, Pydantic, JWT Auth, REST APIs\nDatabases:  PostgreSQL, SQLite\nDeployment: Vercel, Render, Netlify, GitHub Pages",
   projects:
-    "1. DOVIRA — open-source AI download manager (live: getdovira.vercel.app)\n2. Hisab AI — AI receipt scanner & expense manager\n3. RAG Web — document Q&A with citations\n4. Swift Logistics — parcel booking & tracking (live demo)\n5. SaveClip — video downloader web app (live)",
+    "1. DOVIRA — open-source AI download manager (live: getdovira.vercel.app)\n2. Rung — Codeforces practice planner (live: rung-cp.vercel.app)\n3. Hisab AI — AI receipt scanner & expense manager\n4. RAG Web — document Q&A with citations\n5. Swift Logistics — parcel booking & tracking (live demo)\n6. SaveClip — video downloader web app (live)",
   contact:
     "Email:      khalidmasud22@gmail.com\nGitHub:     github.com/Khalid635\nLinkedIn:   linkedin.com/in/khalid-bin-masud-817a913b9\nCodeforces: codeforces.com/profile/Khalid_Bin_Masud",
 };
 
 export const STATS = [
-  { value: 5, label: "Projects shipped", sub: "Full-stack apps, live on the web" },
-  { value: 3, label: "Live sites", sub: "Swift Logistics, SaveClip & DOVIRA" },
+  { value: 6, label: "Projects shipped", sub: "Full-stack apps, live on the web" },
+  { value: 4, label: "Live sites", sub: "Swift Logistics, SaveClip, DOVIRA & Rung" },
   { value: 28, label: "Codeforces problems", sub: "Solved in C++ & counting" },
   { value: "4.0", label: "Phitron CGPA", sub: "Programming & Problem Solving track" },
 ] as const;
@@ -112,6 +112,27 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/Khalid635/dovira",
     caseStudy: true,
     categories: ["ai", "live", "opensource"],
+  },
+  {
+    id: "rung",
+    title: "Rung",
+    kind: "Full Stack · AI",
+    description:
+      "Codeforces practice planner — turns your submissions into a daily plan: which topic is weak, which problem to solve today, and what to revise. Weak-topic analysis, smart recommendations, spaced revision, and an ML solvability predictor.",
+    features: [
+      "Weak-topic analysis and smart daily recommendations",
+      "AI hint ladder and contest post-mortem (Gemini)",
+      "Spaced revision (1/3/7/14/30 days) with Again/Hard/Good/Easy grading",
+    ],
+    stack: ["React 19", "FastAPI", "PostgreSQL", "scikit-learn", "Gemini"],
+    image: null,
+    imageAlt: "",
+    mediaTag: "Live app · AI",
+    metrics: ["148 backend tests", "Random Forest AUC 0.773", "RLS on 22 tables"],
+    liveUrl: "https://rung-cp.vercel.app",
+    liveLabel: "Live app",
+    repoUrl: "https://github.com/Khalid635/rung",
+    categories: ["ai", "live"],
   },
   {
     id: "hisab-ai",
@@ -231,8 +252,8 @@ export const JOURNEY = [
   },
   {
     when: "2026",
-    title: "Five projects built & shipped",
-    text: "Swift Logistics and SaveClip — the full-stack apps — are live on Vercel & Render. DOVIRA, Hisab AI and RAG Web are the newest builds.",
+    title: "Six projects built & shipped",
+    text: "Swift Logistics and SaveClip — the full-stack apps — are live on Vercel & Render. DOVIRA, Hisab AI, RAG Web and Rung are the newest builds.",
   },
   {
     when: "NOW — LATE 2026",
