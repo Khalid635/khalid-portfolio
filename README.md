@@ -60,7 +60,7 @@ subdirectory would need a root-directory override and would complicate the
 
 Every section is ported verbatim from the static site: hero, about, all 5
 projects (DOVIRA, Hisab AI, RAG Web, Swift Logistics, SaveClip), stats
-(5 / 3 / 28 / 4.0), GitHub calendar, showreel, skills, credentials,
+(5 / 3 / 10 / 4.0), GitHub calendar, showreel, skills, credentials,
 journey, contact/footer, and the DOVIRA case study (now a real route,
 `/case-study-dovira`). No projects, numbers or links were invented. The
 footer's build note now reads "Built with React, TypeScript & Tailwind CSS"
