@@ -48,7 +48,7 @@ export const TERMINAL_COMMANDS: Record<string, string> = {
 export const STATS = [
   { value: 5, label: "Projects shipped", sub: "Full-stack apps, live on the web" },
   { value: 3, label: "Live sites", sub: "Swift Logistics, DOVIRA & Rung" },
-  { value: 28, label: "Codeforces problems", sub: "Solved in C++ & counting" },
+  { value: 10, label: "Codeforces problems", sub: "Solved in C++ & counting" },
   { value: "4.0", label: "Phitron CGPA", sub: "Programming & Problem Solving track" },
 ] as const;
 
