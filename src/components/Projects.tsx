@@ -181,7 +181,7 @@ function ProjectCard({
           )}
           {project.caseStudy && (
             <Button asChild size="sm" variant="ghost" className="transition-transform duration-200 hover:-translate-y-px">
-              <Link to="/case-study-dovira">Case study →</Link>
+              <Link to={`/case-study-${project.id}`}>Case study →</Link>
             </Button>
           )}
           {project.note && (
@@ -287,7 +287,7 @@ export function Projects() {
                   )}
                   {preview.caseStudy && (
                     <Button asChild size="sm" variant="ghost">
-                      <Link to="/case-study-dovira">Case study →</Link>
+                      <Link to={`/case-study-${preview.id}`}>Case study →</Link>
                     </Button>
                   )}
                 </div>

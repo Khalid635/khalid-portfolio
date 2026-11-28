@@ -132,6 +132,7 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://rung-cp.vercel.app",
     liveLabel: "Live app",
     repoUrl: "https://github.com/Khalid635/rung",
+    caseStudy: true,
     categories: ["ai", "live"],
   },
   {
@@ -308,6 +309,61 @@ export const CASE_STUDY = {
       heading: "What is next",
       paragraphs: [
         "Public launch, a video on the README, and install validation on Mac and Linux. The code is MIT-licensed and every release, issue and fix is on GitHub.",
+      ],
+    },
+  ],
+} as const;
+export const CASE_STUDY_RUNG = {
+  tag: "Case study — Rung",
+  title: "Rung — a Codeforces practice planner, built in the open.",
+  intro:
+    "A Codeforces practice planner that turns your submissions into a daily plan: which topic is weak, which problem to solve today, and what to revise. Weak-topic analysis, smart recommendations, spaced revision, and an ML solvability predictor — live since 27 November 2026.",
+  liveUrl: "https://rung-cp.vercel.app",
+  repoUrl: "https://github.com/Khalid635/rung",
+  stats: [
+    { value: "148", label: "Backend tests passing" },
+    { value: "0.773", label: "Random Forest AUC (random split)" },
+    { value: "0.683", label: "Honest forward AUC (by-time split)" },
+    { value: "22", label: "Tables protected by RLS" },
+    { value: "40", label: "RLS policies" },
+    { value: "11", label: "Tables in the core schema" },
+  ],
+  blocks: [
+    {
+      heading: "The problem",
+      paragraphs: [
+        "Codeforces practice is unstructured. Submissions pile up, there is no sense of which topics are weak, and revision is ad-hoc — you re-solve what you already know and forget what you struggled with. Rung turns a submission history into a daily plan: which topic is weak, which problem to solve today, and what to revise.",
+      ],
+    },
+    {
+      heading: "What it does",
+      list: [
+        "Weak-topic analysis and smart daily recommendations, scored 0.35W + 0.30D + 0.20R + 0.15P",
+        "Spaced revision on a 1/3/7/14/30-day ladder, graded Again / Hard / Good / Easy",
+        "An ML solvability predictor (Random Forest) for every problem",
+        "An AI hint ladder and contest post-mortem powered by Gemini, with per-user daily limits",
+        "Live sync of Codeforces submissions over SSE, backed by a database job queue",
+        "A PWA with offline support, public profiles, and friend compare",
+      ],
+    },
+    {
+      heading: "How it is built",
+      paragraphs: [
+        "React 19 + FastAPI + PostgreSQL on Neon, deployed on Vercel (frontend) and Render (backend) on the free tier. Passwords use Argon2, auth is JWT access + refresh with revocation, tokens live in HttpOnly cookies with CSRF protection, and sensitive endpoints are rate-limited. Row-Level Security covers all 22 tables, and the ML model is a constrained Random Forest trained on attempt history.",
+      ],
+    },
+    {
+      heading: "Hard bugs I fixed",
+      list: [
+        "A live auth outage, 27 November 2026. A migration used SQLite syntax (email_verified = 1); Postgres rejected it, the startup migration failed silently, and health stayed 200 while every auth endpoint returned 500. Fixed the syntax and re-ran the migration — and the real lesson: verify deploys with DB-backed probes (register/login), never health-only checks.",
+        "A wedged Codeforces client. One shared asyncio.Lock across event loops and threads deadlocked sync; fixed with a threading.Lock plus slot reservation.",
+        "A deploy saga from a dependency swap. Removing python-jose silently dropped its transitive cryptography dependency and broke three deploys in a row — lesson: verify every dependency swap with a fresh venv install, never just the dev venv.",
+      ],
+    },
+    {
+      heading: "What is next",
+      paragraphs: [
+        "Model reselection: logistic regression beats the Random Forest on forward (by-time) evaluation, so it is the leading candidate as real rows grow. Then real-user testing, and the email-signup fix — verification emails need a custom domain before they can reach new users.",
       ],
     },
   ],

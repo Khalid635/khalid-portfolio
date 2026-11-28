@@ -13,6 +13,7 @@ import { Credentials } from "@/components/Credentials";
 import { Journey } from "@/components/Journey";
 import { Contact, Footer } from "@/components/Contact";
 import { CaseStudyDovira } from "@/components/CaseStudyDovira";
+import { CaseStudyRung } from "@/components/CaseStudyRung";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -58,6 +59,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/case-study-dovira" element={<CaseStudyDovira />} />
+          <Route path="/case-study-rung" element={<CaseStudyRung />} />
           <Route path="*" element={<Home />} />
         </Routes>
         <Footer />
