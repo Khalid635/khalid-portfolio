@@ -15,6 +15,9 @@ export function Journey() {
             <br />
             and where I&apos;m headed.
           </h2>
+          <p className="m-0 text-[16.5px] text-soft">
+            In order — degree first, then shipped projects, then the AI/ML path I am on now.
+          </p>
         </Reveal>
 
         <div className="grid items-start gap-[52px] lg:grid-cols-[1fr_380px]">

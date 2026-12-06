@@ -16,8 +16,8 @@ export function Activity() {
             week after week.
           </h2>
           <p className="m-0 text-[16.5px] text-soft">
-            Every square is a day I pushed code — open-source work, bug fixes and new features, mostly
-            after classes.
+            Counted from GitHub itself — every square is a day I pushed code: open-source work, bug
+            fixes and new features, mostly after classes.
           </p>
         </Reveal>
         <Reveal className="rounded-3xl border border-[rgba(255,120,110,0.15)] bg-gradient-to-[170deg] from-panel2 to-panel p-7 max-sm:p-[18px]">

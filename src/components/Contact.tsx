@@ -1,9 +1,9 @@
-import { Copy, Globe, Mail, Swords } from "lucide-react";
+import { ArrowUp, Copy, Globe, Mail, Swords } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/Reveal";
 import { useToast } from "@/components/Toast";
-import { SITE } from "@/data/portfolio";
+import { NAV_LINKS, PROJECTS, SITE } from "@/data/portfolio";
 
 const MAILTO = `mailto:${SITE.email}?subject=Internship%20%2F%20Project%20Opportunity%20for%20Khalid%20Bin%20Masud`;
 
@@ -87,21 +87,128 @@ export function Contact() {
   );
 }
 
+const FOOTER_LINK =
+  "block py-[3px] text-[13.8px] text-soft no-underline transition-colors duration-200 hover:text-white";
+const FOOTER_HEAD = "mb-3 block text-[12px] font-extrabold uppercase tracking-[0.14em] text-white";
+
+function FooterIconLink({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener"
+      aria-label={label}
+      className="grid size-11 place-items-center rounded-full border border-[rgba(255,120,110,0.32)] text-soft no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white"
+    >
+      {children}
+    </a>
+  );
+}
+
 export function Footer() {
   return (
-    <footer className="border-t border-[rgba(255,120,110,0.15)] pb-10 pt-[30px] text-[13.8px] text-faint">
-      <div className="wrap flex flex-wrap items-center justify-between gap-3.5 pr-16">
-        <span>© 2026 Khalid Bin Masud · CSE, Presidency University · Dhaka, Bangladesh</span>
-        <span>
-          Built with React, TypeScript &amp; Tailwind CSS ·{" "}
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="cursor-pointer border-0 bg-transparent p-0 font-bold text-soft underline-offset-2 hover:text-white hover:underline"
-          >
-            Back to top ↑
-          </button>
-        </span>
+    <footer className="border-t border-[rgba(255,120,110,0.15)] bg-[linear-gradient(180deg,#0d0708,#080405)]">
+      <div className="wrap">
+        {/* Tier 1 — brand + utility columns */}
+        <div className="grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div>
+            <span className="block text-[19px] font-extrabold text-white">
+              Khalid Bin Masud <span className="font-mono text-[12px] font-normal text-faint">/ Dhaka</span>
+            </span>
+            <p className="mt-3 max-w-[42ch] text-[13.8px] leading-relaxed text-faint">
+              5 shipped projects · 940 automated tests · 3 live sites. Every project above was designed,
+              built, tested and deployed by me — database to deployment, end to end.
+            </p>
+          </div>
+          <nav aria-label="Explore">
+            <span className={FOOTER_HEAD}>Explore</span>
+            {NAV_LINKS.map((l) => (
+              <a key={l.id} href={`#${l.id}`} className={FOOTER_LINK}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <nav aria-label="Projects">
+            <span className={FOOTER_HEAD}>Projects</span>
+            {PROJECTS.map((p) => (
+              <a key={p.id} href="#projects" className={FOOTER_LINK}>
+                {p.title}
+              </a>
+            ))}
+          </nav>
+          <nav aria-label="Contact">
+            <span className={FOOTER_HEAD}>Contact</span>
+            <a href={`mailto:${SITE.email}`} className={FOOTER_LINK}>
+              {SITE.email}
+            </a>
+            <a href={SITE.github} target="_blank" rel="noopener" className={FOOTER_LINK}>
+              {SITE.githubHandle}
+            </a>
+            <a href={SITE.linkedin} target="_blank" rel="noopener" className={FOOTER_LINK}>
+              LinkedIn
+            </a>
+            <a href={SITE.codeforces} target="_blank" rel="noopener" className={FOOTER_LINK}>
+              Codeforces · {SITE.codeforcesHandle}
+            </a>
+          </nav>
+        </div>
+
+        {/* Tier 2 — maker credit strip */}
+        <div className="flex flex-wrap items-center justify-between gap-5 border-t border-[rgba(255,120,110,0.15)] py-7">
+          <a href="#about" className="flex items-center gap-3.5 no-underline">
+            <img
+              src="/images/asset-1.jpg"
+              alt=""
+              width={48}
+              height={48}
+              className="size-12 rounded-full border-2 border-accent object-cover object-top"
+            />
+            <span>
+              <small className="block text-[11.5px] uppercase tracking-[0.12em] text-faint">
+                Crafted with care by
+              </small>
+              <b className="block text-[16px] font-extrabold text-white">Khalid Bin Masud</b>
+              <small className="block text-[12.5px] text-soft">
+                Full-Stack Developer · CSE Student — Dhaka, Bangladesh
+              </small>
+            </span>
+          </a>
+          <div className="flex items-center gap-2.5">
+            <FooterIconLink href={SITE.github} label="GitHub — Khalid635">
+              <GithubIcon className="size-[18px]" />
+            </FooterIconLink>
+            <FooterIconLink href={SITE.linkedin} label="LinkedIn — Khalid Bin Masud">
+              <LinkedinIcon className="size-[18px]" />
+            </FooterIconLink>
+            <FooterIconLink href={SITE.codeforces} label="Codeforces — Khalid_Bin_Masud">
+              <Swords className="size-[18px]" aria-hidden="true" />
+            </FooterIconLink>
+            <FooterIconLink href={`mailto:${SITE.email}`} label={`Email — ${SITE.email}`}>
+              <Mail className="size-[18px]" aria-hidden="true" />
+            </FooterIconLink>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              aria-label="Back to top"
+              className="grid size-11 cursor-pointer place-items-center rounded-full border border-[rgba(255,120,110,0.32)] bg-transparent text-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white"
+            >
+              <ArrowUp className="size-[18px]" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap justify-between gap-2 border-t border-[rgba(255,120,110,0.08)] py-5 text-[12.5px] text-faint">
+          <span>© 2026 Khalid Bin Masud · CSE, Presidency University</span>
+          <span>Built with React, TypeScript &amp; Tailwind CSS</span>
+        </div>
       </div>
     </footer>
   );

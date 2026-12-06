@@ -17,8 +17,8 @@ export function Skills() {
             the projects above.
           </h2>
           <p className="m-0 text-[16.5px] text-soft">
-            Nothing here is decorative — every tool below has been used in a shipped project or daily
-            coursework.
+            Grouped by layer — and nothing here is decorative: every tool below has shipped in a real
+            project or daily coursework.
           </p>
         </Reveal>
 

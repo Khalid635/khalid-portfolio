@@ -80,7 +80,7 @@ function ProjectCard({
 
   return (
     <article
-      className={`grid overflow-hidden rounded-3xl border border-[rgba(255,120,110,0.15)] bg-panel transition-[border-color,transform] duration-200 hover:border-[rgba(255,120,110,0.32)] ${
+      className={`relative grid overflow-hidden rounded-3xl border border-[rgba(255,120,110,0.15)] bg-panel transition-[border-color,transform] duration-200 before:absolute before:inset-x-0 before:top-0 before:z-[3] before:h-[3px] before:bg-[linear-gradient(90deg,#ee3428,#ff6a55,transparent)] before:content-[''] hover:border-[rgba(255,120,110,0.32)] ${
         project.alt ? "lg:grid-cols-[0.95fr_1.05fr]" : "lg:grid-cols-[1.05fr_0.95fr]"
       }`}
     >
@@ -205,15 +205,15 @@ export function Projects() {
       <span className="orb bottom-[120px] left-0 size-[120px] bg-[#ff6a55] opacity-[0.38]" aria-hidden="true" />
       <div className="wrap">
         <Reveal className="mb-12 max-w-[720px]">
-          <span className="sec-tag">02 — Flagship deployments</span>
+          <span className="sec-tag">02 — Selected projects</span>
           <h2 className="mb-3 mt-[14px] text-[clamp(32px,4.4vw,46px)] font-extrabold">
-            Flagship
+            Platforms I&apos;ve
             <br />
-            Deployments.
+            shipped.
           </h2>
           <p className="m-0 text-[16.5px] text-soft">
-            Five real projects — not tutorial clones. Three live sites you can open right now, and most are open
-            source on GitHub with full READMEs.
+            Ordered by impact — five real projects, not tutorial clones. Every claim below carries its
+            number: tests, batches, live links you can open right now.
           </p>
         </Reveal>
 
@@ -226,6 +226,7 @@ export function Projects() {
                 className="cursor-pointer rounded-full border border-[rgba(255,120,110,0.32)] bg-[rgba(255,96,84,0.06)] px-4 py-2 text-[13.5px] font-bold text-soft transition-colors duration-200 hover:bg-[rgba(255,96,84,0.16)] hover:text-white aria-selected:border-transparent aria-selected:bg-accent aria-selected:text-white"
               >
                 {f.label}
+                <span className="ml-1.5 font-mono text-[11.5px] opacity-75">{filtered(f.value).length}</span>
               </TabsTab>
             ))}
           </TabsList>

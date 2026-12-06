@@ -40,15 +40,15 @@ export const TERMINAL_COMMANDS: Record<string, string> = {
   skills:
     "Languages:  Python, Java, C, C++, JavaScript\nFrontend:   React 19, Tailwind CSS, Bootstrap 5, HTML/CSS, Axios, Vite\nBackend:    FastAPI, SQLAlchemy, Pydantic, JWT Auth, REST APIs\nDatabases:  PostgreSQL, SQLite\nDeployment: Vercel, Render, Netlify, GitHub Pages",
   projects:
-    "1. DOVIRA — open-source AI download manager (live: getdovira.vercel.app)\n2. Rung — Codeforces practice planner (live: rung-cp.vercel.app)\n3. Hisab AI — AI receipt scanner & expense manager\n4. RAG Web — document Q&A with citations\n5. Swift Logistics — parcel booking & tracking (live demo)",
+    "1. DOVIRA — open-source AI download manager (live: getdovira.vercel.app)\n2. Rung — Codeforces practice planner (live: rung-cp.vercel.app)\n3. DevAtlas — project-monitoring dashboard (8 batches, 141 tests)\n4. Hisab AI — AI receipt scanner & expense manager\n5. Swift Logistics — parcel booking & tracking (live demo)",
   contact:
     "Email:      khalidmasud22@gmail.com\nGitHub:     github.com/Khalid635\nLinkedIn:   linkedin.com/in/khalid-bin-masud-817a913b9\nCodeforces: codeforces.com/profile/Khalid_Bin_Masud",
 };
 
 export const STATS = [
-  { value: 5, label: "Projects shipped", sub: "Full-stack apps, live on the web" },
-  { value: 3, label: "Live sites", sub: "Swift Logistics, DOVIRA & Rung" },
-  { value: 10, label: "Codeforces problems", sub: "Solved in C++ & counting" },
+  { value: 5, label: "Projects shipped", sub: "Full-stack apps, built end to end" },
+  { value: 3, label: "Live sites", sub: "DOVIRA, Rung & Swift Logistics" },
+  { value: 940, label: "Automated tests", sub: "DOVIRA 584 · Rung 148 · DevAtlas 141 · Hisab 67" },
   { value: "4.0", label: "Phitron CGPA", sub: "Programming & Problem Solving track" },
 ] as const;
 
@@ -98,15 +98,16 @@ export const PROJECTS: Project[] = [
     description:
       "Open-source AI download manager — “Download Smarter. Go Further.” Download videos and audio with quality choice, audio-only MP3, a floating Download button, and an AI Assistant that takes English and Bangla commands. Free, no ads, no tracking.",
     features: [
-      "Quality choice or audio-only MP3, floating Download button",
-      "AI Assistant takes English & Bangla commands",
-      "Self-healing yt-dlp auto-update, auto-start with Windows",
+      "aria2 engine: 32 connections, resume, mirrors, DHT magnet — IDM-class speed, open source",
+      "Extension media sniffing, torrent file selection, swarm view in the drawer",
+      "Signature layer: data-cost in taka, night budget, GitHub publisher hash verification",
+      "AI Assistant takes English & Bangla commands; self-healing yt-dlp updates",
     ],
-    stack: ["Electron", "React", "TypeScript", "yt-dlp", "FFmpeg"],
+    stack: ["Electron", "React", "TypeScript", "aria2", "yt-dlp", "FFmpeg"],
     image: "/images/dovira-app.png",
-    imageAlt: "DOVIRA app — Home view with a YouTube download in progress",
+    imageAlt: "DOVIRA app — compact download list with chunk-map progress, categories and live speed",
     mediaTag: "Open source · Free",
-    metrics: ["v1.4.3", "15 releases", "68 commits", "374 unit tests", "8 E2E tests"],
+    metrics: ["584 automated tests", "1 external contributor", "MIT license", "Bangla + English UI"],
     liveUrl: "https://getdovira.vercel.app",
     liveLabel: "Live site",
     repoUrl: "https://github.com/Khalid635/dovira",
@@ -128,12 +129,34 @@ export const PROJECTS: Project[] = [
     image: "/images/rung-dashboard.png",
     imageAlt: "Rung dashboard \u2014 weak topics, today's recommendations and the revision queue",
     mediaTag: "Live app · AI",
-    metrics: ["148 backend tests", "Random Forest AUC 0.773", "RLS on 22 tables"],
+    metrics: ["17 batches shipped", "148 backend tests", "Random Forest AUC 0.773", "RLS on 22 tables"],
     liveUrl: "https://rung-cp.vercel.app",
     liveLabel: "Live app",
     repoUrl: "https://github.com/Khalid635/rung",
     caseStudy: true,
     categories: ["ai", "live"],
+    alt: true,
+  },
+  {
+    id: "devatlas",
+    title: "DevAtlas",
+    kind: "Full Stack · Monitoring",
+    description:
+      "Project-monitoring dashboard that watches my 10 projects around the clock — live status, response graphs, incidents, deploys and commits in one place, plus a local agent that reports laptop services honestly (\"Laptop off\", not a false alarm).",
+    features: [
+      "Status engine: polling with cold-start retry, 90-day uptime strips, slow-threshold alerts",
+      "Detail pages: response graphs (24h/7d/30d), incident history, GitHub commit sync",
+      "Local agent: token-authenticated reports for laptop services, stale-agent detection",
+      "Activity feed: 635 real events backfilled from checks, deploys and incidents",
+    ],
+    stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Recharts"],
+    image: "/images/devatlas.png",
+    imageAlt: "DevAtlas overview — project status cards, uptime strips and response charts",
+    mediaTag: "Dashboard · Open source",
+    metrics: ["8 batches", "141 tests", "10 projects monitored", "Lighthouse 93/100/100"],
+    repoUrl: "https://github.com/Khalid635/devatlas",
+    note: "Runs locally",
+    categories: ["opensource"],
   },
   {
     id: "hisab-ai",
@@ -151,28 +174,10 @@ export const PROJECTS: Project[] = [
     imageAlt:
       "Hisab AI landing page — 'Your business hisab, done by AI' with the receipt-to-expense flow",
     mediaTag: "Landing page",
+    metrics: ["67 backend tests", "200 scans/month quota", "SteadFast · Pathao · RedX read-only"],
     note: "Private repo",
     categories: ["ai"],
     alt: true,
-  },
-  {
-    id: "rag-web",
-    title: "RAG Web",
-    kind: "Full Stack · AI",
-    description:
-      "Document question-answering app — upload documents, ask questions, and get answers with citations, powered by Gemini embeddings and Gemini Flash.",
-    features: [
-      "Upload docs, ask questions, get answers with citations",
-      "Gemini embeddings (768-dim) + Gemini Flash",
-      "Email verification, 100 questions/month quota",
-    ],
-    stack: ["FastAPI", "Next.js", "Supabase", "pgvector", "Gemini"],
-    image: "/images/rag-web.png",
-    imageAlt: "RAG Web homepage — 'Understand more. Search less.' with a cited-answer example",
-    mediaTag: "Homepage",
-    metrics: ["Phases 1–3 done", "34 backend tests", "12/12 E2E"],
-    note: "No public repo",
-    categories: ["ai"],
   },
   {
     id: "swift-logistics",
@@ -190,6 +195,7 @@ export const PROJECTS: Project[] = [
     imageAlt:
       "Swift Logistics admin panel in full — parcel counts and the complete add-a-new-parcel form",
     mediaTag: "Featured · Live demo",
+    metrics: ["Live on Vercel + Render", "Neon PostgreSQL", "4-stage parcel timeline"],
     liveUrl: "https://swift-logistics-frontend.vercel.app/",
     liveLabel: "Live demo",
     repoUrl: "https://github.com/Khalid635/Swift-logistics",
@@ -233,7 +239,7 @@ export const JOURNEY = [
   {
     when: "2026",
     title: "Five projects built & shipped",
-    text: "Swift Logistics and SaveClip — the full-stack apps — are live on Vercel & Render. DOVIRA, Hisab AI, RAG Web and Rung are the newest builds.",
+    text: "Swift Logistics, DOVIRA and Rung are live on Vercel & Render. DevAtlas monitors all of them, and Hisab AI is the newest build.",
   },
   {
     when: "NOW — LATE 2026",

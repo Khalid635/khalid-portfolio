@@ -60,7 +60,7 @@ export function Showreel() {
             twenty seconds.
           </h2>
           <p className="m-0 text-[16.5px] text-soft">
-            A quick tour of the shipped work — DOVIRA, Hisab AI, RAG Web, Swift Logistics and Rung.
+            A quick tour of the shipped work — DOVIRA, Rung, DevAtlas, Hisab AI and Swift Logistics.
           </p>
         </Reveal>
         <Reveal>

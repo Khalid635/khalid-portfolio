@@ -25,6 +25,9 @@ export function Credentials() {
             <br />
             practised daily.
           </h2>
+          <p className="m-0 text-[16.5px] text-soft">
+            One completed certification track and one daily habit — the proof is in the numbers below.
+          </p>
         </Reveal>
 
         <div className="grid gap-[22px] lg:grid-cols-2">
