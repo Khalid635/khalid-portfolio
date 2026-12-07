@@ -29,37 +29,6 @@ function filtered(filter: Filter): Project[] {
   return PROJECTS.filter((p) => p.categories.includes(filter));
 }
 
-function SaveClipVisual() {
-  return (
-    <div
-      className="absolute inset-0 flex flex-col justify-center gap-3.5 px-[26px] pb-[26px] pt-[58px]"
-      style={{
-        background:
-          "radial-gradient(600px 300px at 80% 0%, rgba(238,52,40,0.14), transparent 60%), linear-gradient(160deg, #140b0c, #0a0607)",
-      }}
-    >
-      <div className="flex items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-[13px] border border-[rgba(255,120,110,0.32)] bg-[rgba(255,255,255,0.05)] px-[14px] py-3 font-mono text-[12.8px] text-[#e3d5d1]">
-        <span className="overflow-hidden text-ellipsis">youtube.com/watch?v=…</span>
-        <span className="ml-auto flex-none rounded-lg bg-accent px-3 py-1.5 font-sans text-[12.5px] font-extrabold text-white">
-          Fetch
-        </span>
-      </div>
-      <div className="flex flex-wrap gap-2 font-mono text-xs">
-        <span className="rounded-full border border-[rgba(255,120,110,0.15)] bg-[rgba(255,96,84,0.08)] px-[11px] py-1.5 text-[#f0dcd8]">
-          Paste link
-        </span>
-        <b className="self-center text-accent">→</b>
-        <span className="rounded-full border border-[rgba(255,120,110,0.15)] bg-[rgba(255,96,84,0.08)] px-[11px] py-1.5 text-[#f0dcd8]">
-          Preview &amp; formats
-        </span>
-        <b className="self-center text-accent">→</b>
-        <span className="rounded-full border border-[rgba(255,120,110,0.15)] bg-[rgba(255,96,84,0.08)] px-[11px] py-1.5 text-[#f0dcd8]">
-          Download
-        </span>
-      </div>
-    </div>
-  );
-}
 
 function ProjectCard({
   project,
@@ -107,7 +76,7 @@ function ProjectCard({
             />
           </button>
         ) : (
-          <SaveClipVisual />
+          <div className="absolute inset-0 flex items-center justify-center" style={{ background: "linear-gradient(160deg, #140b0c, #0a0607)" }}><span className="font-mono text-sm text-faint">{project.title}</span></div>
         )}
       </div>
 

@@ -1,33 +1,44 @@
-# Khalid Bin Masud — Portfolio (React rebuild)
+# Khalid Bin Masud — Portfolio
 
-React rebuild of the portfolio on branch `react-rebuild`. The live site
-(https://khalid-portfolio-lac.vercel.app) still serves the static site from
-`main` — nothing here touches production until this branch is reviewed and
-merged.
+Personal portfolio of Khalid Bin Masud, live at
+https://khalid-portfolio-lac.vercel.app (deployed from `main` on Vercel).
 
-## Layout choice
+A React rebuild of the original static site. The static original is kept
+intact for reference under `legacy/`; everything else is the current site:
 
-**Root replacement on the branch** (not a `react/` subdirectory). The old
-static site is kept intact for reference under `legacy/`:
-
-- `legacy/index.html`, `legacy/style.css`, `legacy/script.js`,
-  `legacy/case-study-dovira.html` — the original static site, verbatim.
-- `public/images/` — the original images, served from the site root.
 - `src/` — the React app (Vite + React 19 + TypeScript + Tailwind CSS v4).
+  All copy and numbers live in `src/data/portfolio.ts`.
+- `public/images/` — project screenshots and the showreel, served from the
+  site root.
+- `legacy/` — the original static site, verbatim (reference only; not
+  deployed).
+- `vercel.json` — SPA rewrites so `/case-study-dovira` and
+  `/case-study-rung` serve `index.html`.
 
-Why root replacement: Vercel auto-deploys from the repo root, so a preview
-deployment of this branch works with no extra Vercel config (a `react/`
-subdirectory would need a root-directory override and would complicate the
- eventual merge). `vercel.json` adds an SPA rewrite so the
-`/case-study-dovira` route serves `index.html`.
+## Content
+
+Five shipped projects (DOVIRA, Rung, DevAtlas, Hisab AI, Swift Logistics),
+a stats band (5 projects · 3 live sites · 1,167 automated tests · Phitron
+CGPA 4.0), DOVIRA and Rung case studies, a GitHub activity calendar, a
+showreel, skills, credentials, journey and contact sections. The test
+total is the sum of the four counted suites: DOVIRA 675, Rung 284
+(253 backend + 31 frontend), DevAtlas 141, Hisab AI 67.
+
+Also included: a project filter (All / AI / Live sites / Open source), a
+screenshot lightbox, a showreel play/pause button, and an interactive
+terminal (help / whoami / skills / projects / contact / clear).
+
+There is deliberately no Resume button yet — no correct resume file
+exists so far, and a button that downloads a wrong or missing file would
+be worse than none.
 
 ## Stack
 
 | Piece | Version |
 | --- | --- |
-| Vite | 8.3.8 |
+| Vite | ^8.3.6 |
 | React / React DOM | 19.3.1 |
-| TypeScript | 7.0.2 |
+| TypeScript | ~7.0.2 |
 | Tailwind CSS (+ @tailwindcss/vite) | 4.3.5 |
 | react-router-dom | 7.18.7 |
 | shadcn/ui (radix base, nova preset, CLI 4.23.1) | button, badge, card, separator (copied into `src/components/ui/`) |
@@ -56,21 +67,6 @@ subdirectory would need a root-directory override and would complicate the
   with a white K); existing KM brand mark kept, no reference SVGs copied.
 - Stageshow was NOT used for the site itself.
 
-## Content
-
-Every section is ported verbatim from the static site: hero, about, all 5
-projects (DOVIRA, Hisab AI, RAG Web, Swift Logistics, SaveClip), stats
-(5 / 3 / 10 / 4.0), GitHub calendar, showreel, skills, credentials,
-journey, contact/footer, and the DOVIRA case study (now a real route,
-`/case-study-dovira`). No projects, numbers or links were invented. The
-footer's build note now reads "Built with React, TypeScript & Tailwind CSS"
-because that is what this version is built with.
-
-New (additive, no content changed): a project filter (All / AI / Live
-sites / Open source), a screenshot lightbox, and a showreel play/pause
-button. The interactive terminal (help / whoami / skills / projects /
-contact / clear) is ported as a React component.
-
 ## Run
 
 ```bash
@@ -80,10 +76,9 @@ npm run build    # tsc + vite build (must pass with zero errors)
 npm run preview  # serve the production build
 ```
 
-## Deliberately left out
+## Author
 
-- No Resume button (no correct resume file exists yet).
-- No change to the LinkedIn featured link.
-- No new case-study pages for other projects.
-- No redesign of the color identity.
-- `main` untouched; no merge, no production deploy from this branch.
+**Khalid Bin Masud** — CSE student at Presidency University, Dhaka.
+
+- GitHub: https://github.com/Khalid635
+- LinkedIn: https://www.linkedin.com/in/khalid-bin-masud-817a913b9/

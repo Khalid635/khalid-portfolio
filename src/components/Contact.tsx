@@ -124,7 +124,7 @@ export function Footer() {
               Khalid Bin Masud <span className="font-mono text-[12px] font-normal text-faint">/ Dhaka</span>
             </span>
             <p className="mt-3 max-w-[42ch] text-[13.8px] leading-relaxed text-faint">
-              5 shipped projects · 940 automated tests · 3 live sites. Every project above was designed,
+              5 shipped projects · 1,167 automated tests · 3 live sites. Every project above was designed,
               built, tested and deployed by me — database to deployment, end to end.
             </p>
           </div>

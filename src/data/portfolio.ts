@@ -48,7 +48,7 @@ export const TERMINAL_COMMANDS: Record<string, string> = {
 export const STATS = [
   { value: 5, label: "Projects shipped", sub: "Full-stack apps, built end to end" },
   { value: 3, label: "Live sites", sub: "DOVIRA, Rung & Swift Logistics" },
-  { value: 940, label: "Automated tests", sub: "DOVIRA 584 · Rung 148 · DevAtlas 141 · Hisab 67" },
+  { value: 1167, label: "Automated tests", sub: "DOVIRA 675 · Rung 284 · DevAtlas 141 · Hisab 67" },
   { value: "4.0", label: "Phitron CGPA", sub: "Programming & Problem Solving track" },
 ] as const;
 
@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
     description:
       "Open-source AI download manager — “Download Smarter. Go Further.” Download videos and audio with quality choice, audio-only MP3, a floating Download button, and an AI Assistant that takes English and Bangla commands. Free, no ads, no tracking.",
     features: [
-      "aria2 engine: 32 connections, resume, mirrors, DHT magnet — IDM-class speed, open source",
+      "aria2 engine with adaptive connections, resume, mirrors, DHT magnet — IDM-class speed, open source",
       "Extension media sniffing, torrent file selection, swarm view in the drawer",
       "Signature layer: data-cost in taka, night budget, GitHub publisher hash verification",
       "AI Assistant takes English & Bangla commands; self-healing yt-dlp updates",
@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
     image: "/images/dovira-app.png",
     imageAlt: "DOVIRA app — compact download list with chunk-map progress, categories and live speed",
     mediaTag: "Open source · Free",
-    metrics: ["584 automated tests", "1 external contributor", "MIT license", "Bangla + English UI"],
+    metrics: ["675 automated tests", "1 external contributor", "MIT license", "Bangla + English UI"],
     liveUrl: "https://getdovira.vercel.app",
     liveLabel: "Live site",
     repoUrl: "https://github.com/Khalid635/dovira",
@@ -129,7 +129,7 @@ export const PROJECTS: Project[] = [
     image: "/images/rung-dashboard.png",
     imageAlt: "Rung dashboard \u2014 weak topics, today's recommendations and the revision queue",
     mediaTag: "Live app · AI",
-    metrics: ["17 batches shipped", "148 backend tests", "Random Forest AUC 0.773", "RLS on 22 tables"],
+    metrics: ["17 batches shipped", "284 tests (253 backend + 31 frontend)", "Random Forest AUC 0.773", "RLS on 22 tables"],
     liveUrl: "https://rung-cp.vercel.app",
     liveLabel: "Live app",
     repoUrl: "https://github.com/Khalid635/rung",
@@ -265,18 +265,18 @@ export const CASE_STUDY = {
   tag: "Case study — DOVIRA",
   title: "DOVIRA — an AI download manager, built in the open.",
   intro:
-    "“Download Smarter. Go Further.” A free, open-source desktop app that downloads video and audio with quality choice, an AI Assistant, and no ads, no tracking, no paywall. Built in November 2026 — fifteen releases in five days, all in public on GitHub.",
+    "“Download Smarter. Go Further.” A free, open-source desktop app that downloads video and audio with quality choice, an AI Assistant, and no ads, no tracking, no paywall. Built in November 2026 and developed in public on GitHub — 15 releases so far (latest: v1.4.3). Version 2.0 is built, with a Study pack and verified Windows, macOS and Linux builds; its public launch is pending final on-device tests.",
   liveUrl: "https://getdovira.vercel.app",
   repoUrl: "https://github.com/Khalid635/dovira",
   launchPost:
     "https://www.linkedin.com/posts/khalid-bin-masud-817a913b9_buildinpublic-opensource-electron-share-7531080292997160960-Xa1Y/",
   stats: [
-    { value: "v1.4.3", label: "Current version" },
+    { value: "v1.4.3", label: "Latest release" },
     { value: "15", label: "Releases" },
-    { value: "68", label: "Commits" },
-    { value: "374", label: "Unit tests passing" },
+    { value: "89", label: "Commits" },
+    { value: "675", label: "Automated tests passing" },
     { value: "8/8", label: "Playwright E2E tests" },
-    { value: "≈68%", label: "Line coverage" },
+    { value: "v2.0", label: "Built — launch pending final tests" },
   ],
   blocks: [
     {
@@ -294,6 +294,7 @@ export const CASE_STUDY = {
         "Playlist and channel downloads, with a fallback when a direct download fails",
         "Self-healing engine updates — when YouTube breaks, the app updates yt-dlp itself and retries",
         "Auto-start with Windows, a progress window, and download history",
+        "In v2.0 (built, launch pending): a Study pack, one-click video downloads from Facebook, Instagram, YouTube, TikTok and X, and verified Windows, macOS and Linux builds",
       ],
     },
     {
@@ -314,7 +315,7 @@ export const CASE_STUDY = {
     {
       heading: "What is next",
       paragraphs: [
-        "Public launch, a video on the README, and install validation on Mac and Linux. The code is MIT-licensed and every release, issue and fix is on GitHub.",
+        "The v2.0 public launch, right after the final installer passes its last on-device tests (YouTube download, Facebook reel and feed one-click). The three platform builds are already verified — Linux smoke-tested, macOS checked in CI — but a real-Mac GUI test is still owed, and the Mac builds are unsigned for now (right-click, then Open). A launch video for the README follows. The code is MIT-licensed and every release, issue and fix is on GitHub.",
       ],
     },
   ],
@@ -327,7 +328,7 @@ export const CASE_STUDY_RUNG = {
   liveUrl: "https://rung-cp.vercel.app",
   repoUrl: "https://github.com/Khalid635/rung",
   stats: [
-    { value: "148", label: "Backend tests passing" },
+    { value: "253", label: "Backend tests passing" },
     { value: "0.773", label: "Random Forest AUC (random split)" },
     { value: "0.683", label: "Honest forward AUC (by-time split)" },
     { value: "22", label: "Tables protected by RLS" },
