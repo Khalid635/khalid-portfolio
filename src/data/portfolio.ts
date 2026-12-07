@@ -48,7 +48,7 @@ export const TERMINAL_COMMANDS: Record<string, string> = {
 export const STATS = [
   { value: 5, label: "Projects shipped", sub: "Full-stack apps, built end to end" },
   { value: 3, label: "Live sites", sub: "DOVIRA, Rung & Swift Logistics" },
-  { value: 1167, label: "Automated tests", sub: "DOVIRA 675 · Rung 284 · DevAtlas 141 · Hisab 67" },
+  { value: 1179, label: "Automated tests", sub: "DOVIRA 687 · Rung 284 · DevAtlas 141 · Hisab 67" },
   { value: "4.0", label: "Phitron CGPA", sub: "Programming & Problem Solving track" },
 ] as const;
 
@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
     image: "/images/dovira-app.png",
     imageAlt: "DOVIRA app — compact download list with chunk-map progress, categories and live speed",
     mediaTag: "Open source · Free",
-    metrics: ["675 automated tests", "1 external contributor", "MIT license", "Bangla + English UI"],
+    metrics: ["687 automated tests", "1 external contributor", "MIT license", "Bangla + English UI"],
     liveUrl: "https://getdovira.vercel.app",
     liveLabel: "Live site",
     repoUrl: "https://github.com/Khalid635/dovira",
@@ -273,8 +273,8 @@ export const CASE_STUDY = {
   stats: [
     { value: "v1.4.3", label: "Latest release" },
     { value: "15", label: "Releases" },
-    { value: "89", label: "Commits" },
-    { value: "675", label: "Automated tests passing" },
+    { value: "91", label: "Commits" },
+    { value: "687", label: "Automated tests passing" },
     { value: "8/8", label: "Playwright E2E tests" },
     { value: "v2.0", label: "Built — launch pending final tests" },
   ],

@@ -18,10 +18,10 @@ intact for reference under `legacy/`; everything else is the current site:
 ## Content
 
 Five shipped projects (DOVIRA, Rung, DevAtlas, Hisab AI, Swift Logistics),
-a stats band (5 projects · 3 live sites · 1,167 automated tests · Phitron
+a stats band (5 projects · 3 live sites · 1,179 automated tests · Phitron
 CGPA 4.0), DOVIRA and Rung case studies, a GitHub activity calendar, a
 showreel, skills, credentials, journey and contact sections. The test
-total is the sum of the four counted suites: DOVIRA 675, Rung 284
+total is the sum of the four counted suites: DOVIRA 687, Rung 284
 (253 backend + 31 frontend), DevAtlas 141, Hisab AI 67.
 
 Also included: a project filter (All / AI / Live sites / Open source), a
