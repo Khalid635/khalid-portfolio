@@ -269,7 +269,7 @@ export const CASE_STUDY = {
   liveUrl: "https://getdovira.vercel.app",
   repoUrl: "https://github.com/Khalid635/dovira",
   launchPost:
-    "https://github.com/Khalid635/dovira/releases/tag/v2.0.0",
+    "https://www.linkedin.com/feed/update/urn:li:share:7535641566175174656/",
   stats: [
     { value: "v2.0.0", label: "Latest release" },
     { value: "16", label: "Releases" },
