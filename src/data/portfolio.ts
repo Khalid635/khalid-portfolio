@@ -96,7 +96,7 @@ export const PROJECTS: Project[] = [
     title: "DOVIRA",
     kind: "Full Stack · Open Source",
     description:
-      "Open-source AI download manager — “Download Smarter. Go Further.” Download videos and audio with quality choice, audio-only MP3, a floating Download button, and an AI Assistant that takes English and Bangla commands. Free, no ads, no tracking.",
+      "Open-source AI download manager, v2.0.0 live on Windows, Linux and macOS — “Download Smarter. Go Further.” Download videos and audio with quality choice, audio-only MP3, a floating Download button, and an AI Assistant that takes English and Bangla commands. Free, no ads, no tracking.",
     features: [
       "aria2 engine with adaptive connections, resume, mirrors, DHT magnet — IDM-class speed, open source",
       "Extension media sniffing, torrent file selection, swarm view in the drawer",
@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
     image: "/images/dovira-app.png",
     imageAlt: "DOVIRA app — compact download list with chunk-map progress, categories and live speed",
     mediaTag: "Open source · Free",
-    metrics: ["689 automated tests", "1 external contributor", "MIT license", "Bangla + English UI"],
+    metrics: ["v2.0.0 · 3 platforms", "689 automated tests", "1 external contributor", "Bangla + English UI"],
     liveUrl: "https://getdovira.vercel.app",
     liveLabel: "Live site",
     repoUrl: "https://github.com/Khalid635/dovira",
@@ -265,18 +265,18 @@ export const CASE_STUDY = {
   tag: "Case study — DOVIRA",
   title: "DOVIRA — an AI download manager, built in the open.",
   intro:
-    "“Download Smarter. Go Further.” A free, open-source desktop app that downloads video and audio with quality choice, an AI Assistant, and no ads, no tracking, no paywall. Built in November 2026 and developed in public on GitHub — 15 releases so far (latest: v1.4.3). Version 2.0 is built, with a Study pack and verified Windows, macOS and Linux builds; its public launch is pending final on-device tests.",
+    "“Download Smarter. Go Further.” A free, open-source desktop app that downloads video and audio with quality choice, an AI Assistant, and no ads, no tracking, no paywall. Built in November 2026 and developed in public on GitHub — 16 releases so far. Version 2.0.0 shipped on 7 December 2026 — six upgrade rounds, a Study pack, one-click downloads from Facebook, Instagram, YouTube, TikTok and X, and verified Windows, macOS and Linux builds.",
   liveUrl: "https://getdovira.vercel.app",
   repoUrl: "https://github.com/Khalid635/dovira",
   launchPost:
-    "https://www.linkedin.com/posts/khalid-bin-masud-817a913b9_buildinpublic-opensource-electron-share-7531080292997160960-Xa1Y/",
+    "https://github.com/Khalid635/dovira/releases/tag/v2.0.0",
   stats: [
-    { value: "v1.4.3", label: "Latest release" },
-    { value: "15", label: "Releases" },
-    { value: "91", label: "Commits" },
+    { value: "v2.0.0", label: "Latest release" },
+    { value: "16", label: "Releases" },
+    { value: "98", label: "Commits" },
     { value: "689", label: "Automated tests passing" },
     { value: "8/8", label: "Playwright E2E tests" },
-    { value: "v2.0", label: "Built — launch pending final tests" },
+    { value: "3", label: "Platforms — Win · Linux · macOS" },
   ],
   blocks: [
     {
@@ -294,7 +294,7 @@ export const CASE_STUDY = {
         "Playlist and channel downloads, with a fallback when a direct download fails",
         "Self-healing engine updates — when YouTube breaks, the app updates yt-dlp itself and retries",
         "Auto-start with Windows, a progress window, and download history",
-        "In v2.0 (built, launch pending): a Study pack, one-click video downloads from Facebook, Instagram, YouTube, TikTok and X, and verified Windows, macOS and Linux builds",
+        "New in v2.0.0: a Study pack, one-click video downloads from Facebook, Instagram, YouTube, TikTok and X, data-cost budgets, a LAN cache, and native Windows, macOS and Linux builds",
       ],
     },
     {
