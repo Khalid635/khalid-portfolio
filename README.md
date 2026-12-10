@@ -81,4 +81,4 @@ npm run preview  # serve the production build
 **Khalid Bin Masud** — CSE student at Presidency University, Dhaka.
 
 - GitHub: https://github.com/Khalid635
-- LinkedIn: https://www.linkedin.com/in/khalid-bin-masud-817a913b9/
+- LinkedIn: https://www.linkedin.com/in/khalid-bin-masud/

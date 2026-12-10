@@ -7,7 +7,7 @@ export const SITE = {
   email: "khalidmasud22@gmail.com",
   github: "https://github.com/Khalid635",
   githubHandle: "github.com/Khalid635",
-  linkedin: "https://www.linkedin.com/in/khalid-bin-masud-817a913b9/",
+  linkedin: "https://www.linkedin.com/in/khalid-bin-masud/",
   codeforces: "https://codeforces.com/profile/Khalid_Bin_Masud",
   codeforcesHandle: "Khalid_Bin_Masud",
   previousPortfolio: "https://khalidbinmasud-portfolio.netlify.app/",
@@ -42,7 +42,7 @@ export const TERMINAL_COMMANDS: Record<string, string> = {
   projects:
     "1. DOVIRA — open-source AI download manager (live: getdovira.vercel.app)\n2. Rung — Codeforces practice planner (live: rung-cp.vercel.app)\n3. DevAtlas — project-monitoring dashboard (8 batches, 141 tests)\n4. Hisab AI — AI receipt scanner & expense manager\n5. Swift Logistics — parcel booking & tracking (live demo)",
   contact:
-    "Email:      khalidmasud22@gmail.com\nGitHub:     github.com/Khalid635\nLinkedIn:   linkedin.com/in/khalid-bin-masud-817a913b9\nCodeforces: codeforces.com/profile/Khalid_Bin_Masud",
+    "Email:      khalidmasud22@gmail.com\nGitHub:     github.com/Khalid635\nLinkedIn:   linkedin.com/in/khalid-bin-masud\nCodeforces: codeforces.com/profile/Khalid_Bin_Masud",
 };
 
 export const STATS = [
