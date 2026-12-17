@@ -1,0 +1,175 @@
+{
+  "name": "Khalid Bin Masud",
+  "title": "Full-Stack Developer",
+  "summary": "CSE student at Presidency University, Dhaka (B.Sc. 2025-2029), building full-stack apps with React and FastAPI, growing into AI/ML. Open to internships.",
+  "location": "Dhaka, Bangladesh",
+  "email": "khalidmasud22@gmail.com",
+  "url": "https://khalid-portfolio-lac.vercel.app/",
+  "links": {
+    "github": "https://github.com/Khalid635",
+    "linkedin": "https://www.linkedin.com/in/khalid-bin-masud/",
+    "codeforces": "https://codeforces.com/profile/Khalid_Bin_Masud"
+  },
+  "stats": [
+    {
+      "value": 5,
+      "label": "Projects shipped"
+    },
+    {
+      "value": 3,
+      "label": "Live sites"
+    },
+    {
+      "value": 1181,
+      "label": "Automated tests",
+      "detail": "DOVIRA 689, Rung 284, DevAtlas 141, Hisab AI 67"
+    },
+    {
+      "value": "4.0",
+      "label": "Phitron CGPA"
+    }
+  ],
+  "projects": [
+    {
+      "id": "dovira",
+      "title": "DOVIRA",
+      "kind": "Full Stack, Open Source",
+      "description": "Open-source AI download manager, v2.0.0 live on Windows, Linux and macOS. English and Bangla AI Assistant, free, no ads, no tracking.",
+      "stack": [
+        "Electron",
+        "React",
+        "TypeScript",
+        "aria2",
+        "yt-dlp",
+        "FFmpeg"
+      ],
+      "metrics": [
+        "v2.0.0, 3 platforms",
+        "689 automated tests",
+        "1 external contributor"
+      ],
+      "liveUrl": "https://getdovira.vercel.app",
+      "repoUrl": "https://github.com/Khalid635/dovira",
+      "caseStudy": "https://khalid-portfolio-lac.vercel.app/case-study-dovira"
+    },
+    {
+      "id": "rung",
+      "title": "Rung",
+      "kind": "Full Stack, AI",
+      "description": "Codeforces practice planner: weak-topic analysis, smart daily recommendations, spaced revision, ML solvability predictor.",
+      "stack": [
+        "React 19",
+        "FastAPI",
+        "PostgreSQL",
+        "scikit-learn",
+        "Gemini"
+      ],
+      "metrics": [
+        "284 tests",
+        "Random Forest AUC 0.773",
+        "RLS on 22 tables"
+      ],
+      "liveUrl": "https://rung-cp.vercel.app",
+      "repoUrl": "https://github.com/Khalid635/rung",
+      "caseStudy": "https://khalid-portfolio-lac.vercel.app/case-study-rung"
+    },
+    {
+      "id": "devatlas",
+      "title": "DevAtlas",
+      "kind": "Full Stack, Monitoring",
+      "description": "Project-monitoring dashboard watching 10 projects: live status, response graphs, incidents, deploys and commits.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "FastAPI",
+        "PostgreSQL",
+        "Recharts"
+      ],
+      "metrics": [
+        "141 tests",
+        "10 projects monitored"
+      ],
+      "repoUrl": "https://github.com/Khalid635/devatlas"
+    },
+    {
+      "id": "hisab-ai",
+      "title": "Hisab AI",
+      "kind": "Full Stack, AI",
+      "description": "AI receipt scanner and expense manager for Bangladeshi SMEs and freelancers, Gemini vision reads receipts.",
+      "stack": [
+        "FastAPI",
+        "React 19",
+        "SQLite",
+        "Gemini",
+        "JWT"
+      ],
+      "metrics": [
+        "67 backend tests"
+      ]
+    },
+    {
+      "id": "swift-logistics",
+      "title": "Swift Logistics",
+      "kind": "Full Stack, Live demo",
+      "description": "Parcel booking and tracking platform: admins approve users, staff manage parcels, anyone can track by ID.",
+      "stack": [
+        "React 19",
+        "FastAPI",
+        "PostgreSQL",
+        "JWT"
+      ],
+      "metrics": [
+        "Live on Vercel + Render",
+        "Neon PostgreSQL"
+      ],
+      "liveUrl": "https://swift-logistics-frontend.vercel.app/",
+      "repoUrl": "https://github.com/Khalid635/Swift-logistics"
+    }
+  ],
+  "skills": {
+    "Languages": [
+      "Python",
+      "Java",
+      "C",
+      "C++",
+      "JavaScript"
+    ],
+    "Frontend": [
+      "React 19",
+      "Tailwind CSS",
+      "Bootstrap 5",
+      "HTML/CSS",
+      "Axios",
+      "Vite"
+    ],
+    "Backend": [
+      "FastAPI",
+      "SQLAlchemy",
+      "Pydantic",
+      "JWT Auth",
+      "REST APIs"
+    ],
+    "Databases": [
+      "PostgreSQL",
+      "SQLite"
+    ],
+    "Deployment": [
+      "Vercel",
+      "Render",
+      "Netlify",
+      "GitHub Pages"
+    ],
+    "Tools": [
+      "Git",
+      "GitHub",
+      "Postman",
+      "VS Code",
+      "Docker (basics)"
+    ]
+  },
+  "availability": "Open to internships and project collaboration. Contact by email.",
+  "machineReadable": {
+    "llms": "https://khalid-portfolio-lac.vercel.app/llms.txt",
+    "sitemap": "https://khalid-portfolio-lac.vercel.app/sitemap.xml"
+  }
+}
