@@ -1,7 +1,6 @@
-import { useState } from "react";
-import { ArrowUpRight, Copy, KeyRound, Lock, Star, X } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowUpRight, Copy, KeyRound, Lock, Search, Star, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import {
   Dialog,
   DialogBackdrop,
@@ -165,8 +164,116 @@ function ProjectCard({
   );
 }
 
+type SortMode = "impact" | "name" | "live";
+
+function ArchiveCard({ project }: { project: Project }) {
+  const host = project.liveUrl
+    ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : project.repoUrl
+      ? project.repoUrl.replace(/^https?:\/\//, "")
+      : (project.note ?? "local");
+  return (
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[rgba(255,120,110,0.15)] bg-panel transition-[border-color,transform] duration-200 hover:-translate-y-[3px] hover:border-[rgba(255,120,110,0.4)]">
+      {/* browser-chrome mock header */}
+      <div className="flex items-center gap-2 border-b border-[rgba(255,120,110,0.12)] bg-panel2 px-3.5 py-2.5">
+        <span className="flex gap-1.5" aria-hidden="true">
+          <span className="size-2.5 rounded-full bg-[#3a2320]" />
+          <span className="size-2.5 rounded-full bg-[#3a2320]" />
+          <span className="size-2.5 rounded-full bg-accent/70" />
+        </span>
+        <span className="truncate rounded-md bg-[rgba(0,0,0,0.35)] px-2.5 py-1 font-mono text-[11px] text-faint">
+          {host}
+        </span>
+      </div>
+      {project.image && (
+        <img
+          src={project.image}
+          alt={project.imageAlt}
+          width={1280}
+          height={800}
+          loading="lazy"
+          className="aspect-[16/9] w-full object-cover object-top"
+        />
+      )}
+      <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
+        <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-peach">
+          {project.kind}
+        </span>
+        <h3 className="mt-1 text-[20px] font-extrabold">{project.title}</h3>
+        <p className="mt-1.5 line-clamp-3 text-[14px] leading-relaxed text-soft">
+          {project.description}
+        </p>
+        <div className="mt-3.5 flex flex-wrap gap-[6px]">
+          {project.stack.slice(0, 4).map((t) => (
+            <span key={t} className="chip">
+              {t}
+            </span>
+          ))}
+        </div>
+        <div className="mt-auto flex flex-wrap gap-2 pt-5">
+          {project.liveUrl && (
+            <Button asChild size="sm">
+              <a href={project.liveUrl} target="_blank" rel="noopener">
+                {project.liveLabel ?? "Live"}
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            </Button>
+          )}
+          {project.repoUrl && (
+            <Button asChild size="sm" variant="outline">
+              <a href={project.repoUrl} target="_blank" rel="noopener">
+                GitHub
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            </Button>
+          )}
+          {project.caseStudy && (
+            <Button asChild size="sm" variant="ghost">
+              <Link to={`/case-study-${project.id}`}>Case study →</Link>
+            </Button>
+          )}
+          {project.note && !project.liveUrl && (
+            <span className="chip self-center">
+              <Lock className="size-3.5" aria-hidden="true" />
+              {project.note}
+            </span>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function Projects() {
   const [preview, setPreview] = useState<Project | null>(null);
+  const [view, setView] = useState<"selected" | "all">("selected");
+  const [filter, setFilter] = useState<Filter>("all");
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<SortMode>("impact");
+
+  const selected = PROJECTS.slice(0, 4);
+
+  const archive = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    let list = filtered(filter).filter((p) => {
+      if (!q) return true;
+      const hay = [p.title, p.kind, p.description, ...p.stack, ...(p.metrics ?? [])]
+        .join(" ")
+        .toLowerCase();
+      return q.split(/\s+/).every((word) => hay.includes(word));
+    });
+    if (sort === "name") list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+    if (sort === "live")
+      list = [...list].sort((a, b) => Number(Boolean(b.liveUrl)) - Number(Boolean(a.liveUrl)));
+    return list;
+  }, [filter, query, sort]);
+
+  const tabClass = (on: boolean) =>
+    `cursor-pointer rounded-full border px-4 py-2 text-[13.5px] font-bold transition-colors duration-200 ${
+      on
+        ? "border-transparent bg-accent text-white"
+        : "border-[rgba(255,120,110,0.32)] bg-[rgba(255,96,84,0.06)] text-soft hover:bg-[rgba(255,96,84,0.16)] hover:text-white"
+    }`;
 
   return (
     <section id="projects" className="relative overflow-x-clip py-10 pt-10">
@@ -186,29 +293,124 @@ export function Projects() {
           </p>
         </Reveal>
 
-        <Tabs defaultValue="all">
-          <TabsList className="flex flex-wrap gap-2" aria-label="Filter projects">
-            {FILTERS.map((f) => (
-              <TabsTab
-                key={f.value}
-                value={f.value}
-                className="cursor-pointer rounded-full border border-[rgba(255,120,110,0.32)] bg-[rgba(255,96,84,0.06)] px-4 py-2 text-[13.5px] font-bold text-soft transition-colors duration-200 hover:bg-[rgba(255,96,84,0.16)] hover:text-white aria-selected:border-transparent aria-selected:bg-accent aria-selected:text-white"
-              >
-                {f.label}
-                <span className="ml-1.5 font-mono text-[11.5px] opacity-75">{filtered(f.value).length}</span>
-              </TabsTab>
+        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Project views">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === "selected"}
+            onClick={() => setView("selected")}
+            className={tabClass(view === "selected")}
+          >
+            Selected
+            <span className="ml-1.5 font-mono text-[11.5px] opacity-75">{selected.length}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === "all"}
+            onClick={() => setView("all")}
+            className={tabClass(view === "all")}
+          >
+            All projects
+            <span className="ml-1.5 font-mono text-[11.5px] opacity-75">{PROJECTS.length}</span>
+          </button>
+        </div>
+
+        {view === "selected" ? (
+          <div className="mt-8 grid gap-[26px]">
+            {selected.map((project) => (
+              <ProjectCard key={project.id} project={project} onPreview={setPreview} />
             ))}
-          </TabsList>
-          {FILTERS.map((f) => (
-            <TabsPanel key={f.value} value={f.value} className="mt-8">
-              <div className="grid gap-[26px]">
-                {filtered(f.value).map((project) => (
-                  <ProjectCard key={project.id} project={project} onPreview={setPreview} />
+            <button
+              type="button"
+              onClick={() => setView("all")}
+              className="cursor-pointer rounded-2xl border border-dashed border-[rgba(255,120,110,0.4)] bg-[rgba(238,52,40,0.05)] px-6 py-5 text-left transition-colors duration-200 hover:bg-[rgba(238,52,40,0.1)]"
+            >
+              <b className="font-display text-[18px] text-white">
+                Browse all {PROJECTS.length} projects →
+              </b>
+              <span className="mt-0.5 block text-[14px] text-soft">
+                Searchable archive with live links, repos and case studies.
+              </span>
+            </button>
+          </div>
+        ) : (
+          <div className="mt-8">
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="relative min-w-[240px] flex-1">
+                <Search
+                  className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-faint"
+                  aria-hidden="true"
+                />
+                <span className="sr-only">Search projects</span>
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search projects, tech, metrics…"
+                  className="w-full rounded-full border border-[rgba(255,120,110,0.32)] bg-[rgba(0,0,0,0.3)] py-2.5 pl-11 pr-4 text-[14px] text-white placeholder:text-faint"
+                />
+              </label>
+              <label className="flex items-center gap-2 text-[13px] font-bold text-soft">
+                Sort
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as SortMode)}
+                  className="cursor-pointer rounded-full border border-[rgba(255,120,110,0.32)] bg-panel2 px-3.5 py-2.5 text-[13.5px] font-bold text-white"
+                >
+                  <option value="impact">By impact</option>
+                  <option value="live">Live first</option>
+                  <option value="name">A–Z</option>
+                </select>
+              </label>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2" aria-label="Filter projects by category">
+              {FILTERS.map((f) => (
+                <button
+                  key={f.value}
+                  type="button"
+                  aria-pressed={filter === f.value}
+                  onClick={() => setFilter(f.value)}
+                  className={tabClass(filter === f.value)}
+                >
+                  {f.label}
+                  <span className="ml-1.5 font-mono text-[11.5px] opacity-75">
+                    {filtered(f.value).length}
+                  </span>
+                </button>
+              ))}
+              <span className="ml-auto self-center font-mono text-[12px] uppercase tracking-[0.1em] text-faint" aria-live="polite">
+                {archive.length} {archive.length === 1 ? "project" : "projects"}
+              </span>
+            </div>
+
+            {archive.length > 0 ? (
+              <div className="mt-7 grid gap-[22px] sm:grid-cols-2">
+                {archive.map((project) => (
+                  <ArchiveCard key={project.id} project={project} />
                 ))}
               </div>
-            </TabsPanel>
-          ))}
-        </Tabs>
+            ) : (
+              <div className="mt-7 rounded-2xl border border-dashed border-[rgba(255,120,110,0.35)] px-6 py-10 text-center">
+                <b className="font-display text-[18px] text-white">No project matches “{query}”.</b>
+                <p className="mt-1 text-[14px] text-soft">
+                  Try a tech name like React or FastAPI, or clear the search.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setFilter("all");
+                  }}
+                  className="mt-4 cursor-pointer rounded-full bg-accent px-5 py-2.5 text-sm font-extrabold text-white"
+                >
+                  Show everything
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       <Dialog

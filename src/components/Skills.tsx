@@ -1,9 +1,44 @@
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Bot } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/Reveal";
 import { SITE, SKILL_GROUPS } from "@/data/portfolio";
 
+const ROW_NOTES: Record<string, string> = {
+  Languages: "Daily DSA in C++, product code in Python & JavaScript.",
+  Frontend: "Production React interfaces that stay fast and accessible.",
+  Backend: "APIs with auth, validation and rate limits — built to hold up.",
+  Databases: "Relational data with migrations, RLS and honest probes.",
+  Deployment: "Free-tier shipping: Vercel frontends, Render backends.",
+  Tools: "The everyday kit behind every project above.",
+};
+
+/**
+ * Full-width skill rows. The row nearest the viewport centre activates
+ * (accent bar + peach title); hover/focus activates immediately.
+ */
 export function Skills() {
+  const [active, setActive] = useState(0);
+  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const rows = rowRefs.current.filter((el): el is HTMLDivElement => el !== null);
+    if (rows.length === 0) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = Number((entry.target as HTMLElement).dataset.index ?? 0);
+            setActive(idx);
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    rows.forEach((r) => io.observe(r));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section id="skills" className="relative overflow-x-clip py-10">
       <span className="orb left-0 top-5 size-[150px] bg-[#a01c12]" aria-hidden="true" />
@@ -22,24 +57,43 @@ export function Skills() {
           </p>
         </Reveal>
 
-        <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
-          {SKILL_GROUPS.map((group) => (
-            <Reveal
+        <div className="overflow-hidden rounded-3xl border border-[rgba(255,120,110,0.15)] bg-panel">
+          {SKILL_GROUPS.map((group, i) => (
+            <div
               key={group.title}
-              className="rounded-[20px] border border-[rgba(255,120,110,0.15)] bg-gradient-to-b from-panel2 to-panel p-6 transition-all duration-200 hover:-translate-y-[3px] hover:border-[rgba(255,120,110,0.32)]"
+              ref={(el) => {
+                rowRefs.current[i] = el;
+              }}
+              data-index={i}
+              data-active={active === i}
+              tabIndex={0}
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              className={`skill-row relative grid gap-3 px-6 py-6 outline-none sm:px-8 lg:grid-cols-[64px_1fr_auto] lg:items-center lg:gap-6 ${
+                i > 0 ? "border-t border-[rgba(255,120,110,0.12)]" : ""
+              }`}
             >
-              <div className="mb-[14px] grid size-11 place-items-center rounded-xl bg-[rgba(239,58,44,0.13)] font-display text-xl font-extrabold text-accent">
+              <span
+                className="skill-bar absolute inset-y-0 left-0 w-[3px] bg-accent"
+                aria-hidden="true"
+              />
+              <span className="font-mono text-[13px] font-bold text-faint" aria-hidden="true">
                 {group.n}
+              </span>
+              <div>
+                <h3 className="skill-title text-[21px] font-extrabold text-white transition-colors duration-200">
+                  {group.title}
+                </h3>
+                <p className="mt-0.5 text-[14px] text-soft">{ROW_NOTES[group.title]}</p>
               </div>
-              <h3 className="mb-3 text-[18.5px] font-bold">{group.title}</h3>
-              <div className="flex flex-wrap gap-[7px]">
+              <div className="flex max-w-[420px] flex-wrap gap-[7px] lg:justify-end">
                 {group.items.map((item) => (
                   <span key={item} className="chip">
                     {item}
                   </span>
                 ))}
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
 

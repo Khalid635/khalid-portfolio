@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
+import { SideRail } from "@/components/SideRail";
+import { Assistant } from "@/components/Assistant";
 import { ToastProvider } from "@/components/Toast";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
@@ -56,6 +58,8 @@ export default function App() {
         <div className="gridlines" aria-hidden="true" />
         <ScrollManager />
         <Navbar />
+        <SideRail />
+        <div className="shell">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/case-study-dovira" element={<CaseStudyDovira />} />
@@ -63,6 +67,8 @@ export default function App() {
           <Route path="*" element={<Home />} />
         </Routes>
         <Footer />
+        </div>
+        <Assistant />
       </ToastProvider>
     </BrowserRouter>
   );

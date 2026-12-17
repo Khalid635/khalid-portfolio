@@ -82,3 +82,22 @@ npm run preview  # serve the production build
 
 - GitHub: https://github.com/Khalid635
 - LinkedIn: https://www.linkedin.com/in/khalid-bin-masud/
+
+## AI assistant (free tier, opt-in)
+
+The "Ask AI" button opens a portfolio assistant that answers only from the
+facts in `src/data/portfolio.ts` (mirrored in `api/_lib.js` — keep both in
+sync). It never auto-opens, never sends email, books anything, or quotes
+prices; its actions are limited to scrolling to a section or opening a
+public link.
+
+- `api/chat.js` — Groq chat (free tier), rate-limited, length-capped.
+- `api/stt.js` — Groq Whisper voice input (30s client cap, 4 MB server cap).
+- `api/tts.js` — Microsoft Edge neural voice (`en-US-AriaNeural`) via
+  `msedge-tts`; free, no key, no paid credits.
+
+One-time setup for voice input + LLM answers: create a free key at
+https://console.groq.com/keys, then in Vercel go to Project → Settings →
+Environment Variables and add `GROQ_API_KEY`, then redeploy. Without the key
+the assistant still answers in text from local portfolio data; only voice
+input and free-form LLM replies stay off. See `.env.example`.

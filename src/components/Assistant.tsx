@@ -1,0 +1,455 @@
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Bot, Mic, Send, Square, Volume2, VolumeX, X } from "lucide-react";
+import { PROJECTS, SITE, SKILL_GROUPS, STATS } from "@/data/portfolio";
+
+/**
+ * Opt-in portfolio assistant. Never auto-opens.
+ * - Text: POST /api/chat (Groq free tier, server-side key). If the API is
+ *   unavailable or GROQ_API_KEY is not configured, answers locally from the
+ *   portfolio data below — the site never breaks and nothing is invented.
+ * - Voice in: mic -> POST /api/stt (Groq Whisper). Voice out: POST /api/tts
+ *   (Microsoft Edge neural voice, free). No ElevenLabs, no paid services.
+ * - Actions are limited to scrolling to a section or opening a public link.
+ *   It never sends email, books anything, or quotes prices.
+ */
+
+type Action = { label: string; section?: string; href?: string };
+type Msg = { role: "user" | "assistant"; text: string; actions?: Action[] };
+
+const SUGGESTED = [
+  "What has Khalid built?",
+  "Show me DOVIRA",
+  "What are his skills?",
+  "Is he open to internships?",
+  "How do I contact him?",
+];
+
+const GREETING: Msg = {
+  role: "assistant",
+  text: "Hi, I'm Khalid's portfolio assistant. Ask me about his projects, skills or how to reach him — by text, or tap the mic and talk.",
+  actions: [
+    { label: "See projects", section: "projects" },
+    { label: "Contact Khalid", section: "contact" },
+  ],
+};
+
+function projectAnswer(id: string): Msg | null {
+  const p = PROJECTS.find((x) => x.id === id);
+  if (!p) return null;
+  const actions: Action[] = [{ label: "Jump to projects", section: "projects" }];
+  if (p.liveUrl) actions.push({ label: p.liveLabel ?? "Live site", href: p.liveUrl });
+  if (p.repoUrl) actions.push({ label: "GitHub repo", href: p.repoUrl });
+  if (p.caseStudy) actions.push({ label: "Case study", href: `/case-study-${p.id}` });
+  return {
+    role: "assistant",
+    text: `${p.title} — ${p.description}${p.metrics ? ` (${p.metrics.join(" · ")})` : ""}`,
+    actions,
+  };
+}
+
+/** Local fallback brain: answers only from real portfolio data. */
+function localAnswer(raw: string): Msg {
+  const q = raw.toLowerCase();
+  const has = (...words: string[]) => words.some((w) => q.includes(w));
+
+  for (const p of PROJECTS) {
+    if (q.includes(p.title.toLowerCase()) || q.includes(p.id.replace("-", " "))) {
+      const a = projectAnswer(p.id);
+      if (a) return a;
+    }
+  }
+  if (has("project", "built", "build", "shipped", "work", "portfolio", "app")) {
+    return {
+      role: "assistant",
+      text: `Khalid has shipped ${PROJECTS.length} projects: ${PROJECTS.map((p) => p.title).join(", ")}. DOVIRA, Rung and Swift Logistics are live — ask me about any of them by name.`,
+      actions: [{ label: "Browse projects", section: "projects" }],
+    };
+  }
+  if (has("skill", "tech", "stack", "language", "know", "python", "react", "fastapi")) {
+    return {
+      role: "assistant",
+      text: SKILL_GROUPS.map((g) => `${g.title}: ${g.items.join(", ")}`).join(". ") +
+        ". He is currently learning AI/ML on Phitron's Batch 3 path.",
+      actions: [{ label: "See skills", section: "skills" }],
+    };
+  }
+  if (has("intern", "hire", "job", "opportunit", "available", "work with")) {
+    return {
+      role: "assistant",
+      text: "Yes — Khalid is looking for an internship or a project collaborator. The fastest way is email; he replies there.",
+      actions: [
+        { label: "Email Khalid", href: `mailto:${SITE.email}` },
+        { label: "LinkedIn", href: SITE.linkedin },
+      ],
+    };
+  }
+  if (has("contact", "email", "reach", "github", "linkedin", "codeforces")) {
+    return {
+      role: "assistant",
+      text: `Email: ${SITE.email}. GitHub: ${SITE.githubHandle}. He is also on LinkedIn and Codeforces (${SITE.codeforcesHandle}).`,
+      actions: [
+        { label: "Email", href: `mailto:${SITE.email}` },
+        { label: "GitHub", href: SITE.github },
+        { label: "LinkedIn", href: SITE.linkedin },
+      ],
+    };
+  }
+  if (has("study", "university", "student", "education", "cse", "phitron", "cgpa")) {
+    return {
+      role: "assistant",
+      text: "Khalid is a CSE student at Presidency University, Dhaka (B.Sc. 2025–2029). He finished Phitron's Programming & Problem Solving track with a 4.0 CGPA and is now on the AI/ML path, with daily DSA practice.",
+      actions: [{ label: "His journey", section: "journey" }],
+    };
+  }
+  if (has("test", "quality", "number", "stat")) {
+    return {
+      role: "assistant",
+      text: STATS.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(" · ") + ".",
+      actions: [{ label: "See the proof", section: "projects" }],
+    };
+  }
+  if (has("hello", "hi", "hey", "salam", "assalamu")) {
+    return {
+      role: "assistant",
+      text: "Hello! Ask me about Khalid's projects, skills, or how to contact him.",
+      actions: [{ label: "See projects", section: "projects" }],
+    };
+  }
+  if (has("price", "cost", "charge", "rate", "pay", "book", "meeting", "call")) {
+    return {
+      role: "assistant",
+      text: "I can't quote prices or book anything — that's Khalid's call. Email him and he'll reply personally.",
+      actions: [{ label: "Email Khalid", href: `mailto:${SITE.email}` }],
+    };
+  }
+  return {
+    role: "assistant",
+    text: "I can only answer from Khalid's portfolio — his projects, skills, studies and contact details. Try asking about DOVIRA, Rung, or his skills.",
+    actions: [
+      { label: "Projects", section: "projects" },
+      { label: "Skills", section: "skills" },
+      { label: "Contact", section: "contact" },
+    ],
+  };
+}
+
+async function apiChat(message: string, history: Msg[]): Promise<Msg | null> {
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message,
+        history: history.slice(-6).map((m) => ({ role: m.role, text: m.text })),
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { reply?: string; actions?: Action[] };
+    if (!data.reply) return null;
+    return { role: "assistant", text: data.reply, actions: data.actions };
+  } catch {
+    return null;
+  }
+}
+
+export function Assistant() {
+  const [open, setOpen] = useState(false);
+  const [msgs, setMsgs] = useState<Msg[]>([GREETING]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [voiceOn, setVoiceOn] = useState(true);
+  const [recording, setRecording] = useState(false);
+  const [notice, setNotice] = useState("");
+  const navigate = useNavigate();
+  const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+  }, [msgs, busy, open]);
+
+  useEffect(() => {
+    if (open) inputRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const runAction = (a: Action) => {
+    if (a.section) {
+      setOpen(false);
+      navigate(`/#${a.section}`);
+      window.setTimeout(() => {
+        document.getElementById(a.section!)?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    } else if (a.href) {
+      if (a.href.startsWith("/")) {
+        setOpen(false);
+        navigate(a.href);
+      } else {
+        window.open(a.href, "_blank", "noopener");
+      }
+    }
+  };
+
+  const speak = async (text: string) => {
+    if (!voiceOn) return;
+    try {
+      const res = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text.slice(0, 420) }),
+      });
+      if (!res.ok) throw new Error("tts unavailable");
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      audioRef.current?.pause();
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      audio.onended = () => URL.revokeObjectURL(url);
+      await audio.play();
+    } catch {
+      setNotice("Voice reply unavailable right now — text answer above.");
+    }
+  };
+
+  const ask = async (raw: string, spoken = false) => {
+    const text = raw.trim();
+    if (!text || busy) return;
+    const history = msgs;
+    setMsgs((m) => [...m, { role: "user", text }]);
+    setInput("");
+    setBusy(true);
+    setNotice("");
+    const reply = (await apiChat(text, history)) ?? localAnswer(text);
+    setMsgs((m) => [...m, reply]);
+    setBusy(false);
+    if (spoken) void speak(reply.text);
+  };
+
+  const toggleRecording = async () => {
+    if (recording) {
+      recorderRef.current?.stop();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const rec = new MediaRecorder(stream);
+      chunksRef.current = [];
+      rec.ondataavailable = (e) => {
+        if (e.data.size > 0) chunksRef.current.push(e.data);
+      };
+      rec.onstop = async () => {
+        setRecording(false);
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(chunksRef.current, { type: rec.mimeType || "audio/webm" });
+        if (blob.size < 1200) {
+          setNotice("That was too short — tap the mic and ask again.");
+          return;
+        }
+        setBusy(true);
+        try {
+          const buf = await blob.arrayBuffer();
+          let bin = "";
+          const bytes = new Uint8Array(buf);
+          for (let i = 0; i < bytes.length; i += 0x8000) {
+            bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+          }
+          const res = await fetch("/api/stt", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ audio: btoa(bin), mime: blob.type }),
+          });
+          if (!res.ok) throw new Error("stt unavailable");
+          const data = (await res.json()) as { text?: string };
+          setBusy(false);
+          if (data.text?.trim()) {
+            void ask(data.text, true);
+          } else {
+            setNotice("I couldn't hear that clearly — try again or type it.");
+          }
+        } catch {
+          setBusy(false);
+          setNotice("Voice input needs the free Groq key configured — text chat works below.");
+        }
+      };
+      recorderRef.current = rec;
+      rec.start();
+      setRecording(true);
+      window.setTimeout(() => {
+        if (rec.state === "recording") rec.stop();
+      }, 30000);
+    } catch {
+      setNotice("Microphone permission was blocked — text chat works below.");
+    }
+  };
+
+  return (
+    <>
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Ask Khalid's AI assistant"
+          className="fixed bottom-[18px] left-[18px] z-50 flex cursor-pointer items-center gap-2 rounded-full bg-accent py-3 pl-4 pr-5 text-sm font-extrabold text-white shadow-[0_14px_34px_rgba(238,52,40,0.45)] transition-transform duration-200 hover:-translate-y-0.5 min-[1280px]:left-[250px]"
+        >
+          <Bot className="size-5" aria-hidden="true" />
+          Ask AI
+        </button>
+      )}
+
+      {open && (
+        <section
+          aria-label="Khalid's AI assistant"
+          className="fixed bottom-[18px] left-[18px] right-[18px] z-[65] flex max-h-[min(620px,calc(100dvh-36px))] flex-col overflow-hidden rounded-3xl border border-[rgba(255,120,110,0.35)] bg-panel2 shadow-[0_30px_80px_rgba(0,0,0,0.65)] sm:right-auto sm:w-[400px] min-[1280px]:left-[250px]"
+        >
+          <header className="flex items-center gap-3 border-b border-[rgba(255,120,110,0.15)] px-5 py-4">
+            <span className="grid size-10 place-items-center rounded-full bg-accent text-white">
+              <Bot className="size-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <b className="block font-display text-[16px] leading-tight text-white">
+                Khalid&apos;s assistant
+              </b>
+              <small className="block text-[12px] text-faint">
+                Answers from his portfolio only
+              </small>
+            </div>
+            <button
+              type="button"
+              onClick={() => setVoiceOn((v) => !v)}
+              aria-label={voiceOn ? "Mute voice replies" : "Unmute voice replies"}
+              aria-pressed={voiceOn}
+              className="grid size-9 cursor-pointer place-items-center rounded-full border border-[rgba(255,120,110,0.32)] text-soft transition-colors hover:text-white"
+            >
+              {voiceOn ? (
+                <Volume2 className="size-4" aria-hidden="true" />
+              ) : (
+                <VolumeX className="size-4" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close assistant"
+              className="grid size-9 cursor-pointer place-items-center rounded-full border border-[rgba(255,120,110,0.32)] text-soft transition-colors hover:text-white"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </button>
+          </header>
+
+          <div ref={listRef} className="flex-1 overflow-y-auto px-5 py-4" aria-live="polite">
+            <div className="flex flex-col gap-3">
+              {msgs.map((m, i) => (
+                <div key={i} className={m.role === "user" ? "self-end" : "self-start"}>
+                  <div
+                    className={`max-w-[320px] rounded-2xl px-4 py-3 text-[14px] leading-relaxed ${
+                      m.role === "user"
+                        ? "rounded-br-md bg-accent text-white"
+                        : "rounded-bl-md border border-[rgba(255,120,110,0.15)] bg-panel text-[#f0dcd8]"
+                    }`}
+                  >
+                    {m.text}
+                  </div>
+                  {m.actions && m.actions.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {m.actions.map((a) => (
+                        <button
+                          key={a.label}
+                          type="button"
+                          onClick={() => runAction(a)}
+                          className="cursor-pointer rounded-full border border-[rgba(255,120,110,0.4)] bg-[rgba(238,52,40,0.1)] px-3 py-1.5 text-[12.5px] font-extrabold text-[#ffb59d] transition-colors hover:bg-[rgba(238,52,40,0.22)]"
+                        >
+                          {a.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+              {busy && (
+                <div
+                  className="flex items-center gap-1.5 self-start rounded-2xl rounded-bl-md border border-[rgba(255,120,110,0.15)] bg-panel px-4 py-3.5"
+                  aria-label="Assistant is thinking"
+                >
+                  <span className="typing-dot size-2 rounded-full bg-peach" />
+                  <span className="typing-dot size-2 rounded-full bg-peach" />
+                  <span className="typing-dot size-2 rounded-full bg-peach" />
+                </div>
+              )}
+            </div>
+
+            {msgs.length <= 1 && (
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {SUGGESTED.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => void ask(s)}
+                    className="cursor-pointer rounded-full border border-[rgba(255,120,110,0.3)] px-3 py-1.5 text-[12.5px] font-bold text-soft transition-colors hover:border-accent hover:text-white"
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            )}
+            {notice && <p className="mt-3 text-[12.5px] text-peach">{notice}</p>}
+          </div>
+
+          <form
+            className="flex items-center gap-2 border-t border-[rgba(255,120,110,0.15)] px-4 py-3.5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void ask(input);
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => void toggleRecording()}
+              aria-label={recording ? "Stop recording" : "Ask by voice"}
+              aria-pressed={recording}
+              className={`grid size-11 flex-none cursor-pointer place-items-center rounded-full border transition-colors ${
+                recording
+                  ? "listening border-transparent bg-accent text-white"
+                  : "border-[rgba(255,120,110,0.4)] text-[#ffb59d] hover:bg-[rgba(238,52,40,0.15)]"
+              }`}
+            >
+              {recording ? (
+                <Square className="size-4" aria-hidden="true" />
+              ) : (
+                <Mic className="size-5" aria-hidden="true" />
+              )}
+            </button>
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              maxLength={500}
+              placeholder={recording ? "Listening… tap stop when done" : "Ask about projects, skills…"}
+              aria-label="Ask the assistant"
+              className="min-w-0 flex-1 rounded-full border border-[rgba(255,120,110,0.25)] bg-[rgba(0,0,0,0.3)] px-4 py-3 text-[14px] text-white placeholder:text-faint"
+            />
+            <button
+              type="submit"
+              disabled={busy || !input.trim()}
+              aria-label="Send"
+              className="grid size-11 flex-none cursor-pointer place-items-center rounded-full bg-accent text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Send className="size-4" aria-hidden="true" />
+            </button>
+          </form>
+        </section>
+      )}
+    </>
+  );
+}

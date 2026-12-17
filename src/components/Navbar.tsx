@@ -57,7 +57,7 @@ export function Navbar() {
         className="fixed left-0 top-0 z-[70] h-[3px] bg-accent transition-[width] duration-100"
         style={{ width: `${progress}%` }}
       />
-      <header className="fixed inset-x-0 top-0 z-[60] border-b border-[rgba(255,120,110,0.15)] bg-[rgba(7,4,5,0.78)] backdrop-blur-md">
+      <header className="topbar fixed inset-x-0 top-0 z-[60] border-b border-[rgba(255,120,110,0.15)] bg-[rgba(7,4,5,0.78)] backdrop-blur-md">
         <div className="wrap flex h-16 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 font-extrabold no-underline" aria-label="Khalid Bin Masud — home">
             <span className="grid size-[38px] place-items-center rounded-[11px] bg-accent font-mono text-sm font-bold text-white shadow-[0_8px_26px_rgba(238,52,40,0.5)]">
@@ -71,7 +71,7 @@ export function Navbar() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          <nav className="topnav-links hidden items-center gap-1 lg:flex" aria-label="Main navigation">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.id}

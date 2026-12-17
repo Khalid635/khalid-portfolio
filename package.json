@@ -16,6 +16,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.81.0",
+    "msedge-tts": "2.1.1",
     "radix-ui": "^1.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -34,5 +35,5 @@
     "typescript": "~7.0.2",
     "vite": "^8.3.6"
   },
-  "description": "Khalid Bin Masud \u2014 portfolio (React 19 + Vite + Tailwind + shadcn/ui + ui-sdk)"
+  "description": "Khalid Bin Masud — portfolio (React 19 + Vite + Tailwind + shadcn/ui + ui-sdk)"
 }

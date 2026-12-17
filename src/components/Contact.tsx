@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ArrowUp, Copy, Globe, Mail, Swords } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -113,6 +114,43 @@ function FooterIconLink({
   );
 }
 
+
+/** Live Dhaka clock + time-aware greeting (visitor sees Khalid's timezone). */
+function DhakaClock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(t);
+  }, []);
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dhaka",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).formatToParts(now);
+  const get = (type: string) => parts.find((x) => x.type === type)?.value ?? "00";
+  const hour = Number(get("hour")) % 24;
+  const greeting =
+    hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 21 ? "Good evening" : "Good night";
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-2 font-mono text-[12.5px] text-faint">
+      <span>
+        {greeting} from Dhaka —
+      </span>
+      <span aria-label={`Dhaka time ${get("hour")}:${get("minute")}`}>
+        {get("hour")}
+        <span className="clock-colon" aria-hidden="true">:</span>
+        {get("minute")}
+        <span className="clock-colon" aria-hidden="true">:</span>
+        {get("second")}
+      </span>
+      <span aria-hidden="true">·</span>
+      <span>Asia/Dhaka (UTC+6)</span>
+    </span>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="border-t border-[rgba(255,120,110,0.15)] bg-[linear-gradient(180deg,#0d0708,#080405)]">
@@ -207,6 +245,7 @@ export function Footer() {
 
         <div className="flex flex-wrap justify-between gap-2 border-t border-[rgba(255,120,110,0.08)] py-5 text-[12.5px] text-faint">
           <span>© 2026 Khalid Bin Masud · CSE, Presidency University</span>
+          <DhakaClock />
           <span>Built with React, TypeScript &amp; Tailwind CSS</span>
         </div>
       </div>
