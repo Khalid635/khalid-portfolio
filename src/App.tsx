@@ -18,6 +18,9 @@ import { Journey } from "@/components/Journey";
 import { Contact, Footer } from "@/components/Contact";
 import { CaseStudyDovira } from "@/components/CaseStudyDovira";
 import { CaseStudyRung } from "@/components/CaseStudyRung";
+import { CaseStudyPage } from "@/components/CaseStudyPage";
+import { ProofStrip } from "@/components/ProofStrip";
+import { CASE_STUDIES } from "@/data/caseStudies";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -39,6 +42,7 @@ function Home() {
   return (
     <main id="top">
       <Hero />
+      <ProofStrip />
       <Marquee />
       <About />
       <Projects />
@@ -66,6 +70,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/case-study-dovira" element={<CaseStudyDovira />} />
           <Route path="/case-study-rung" element={<CaseStudyRung />} />
+          <Route path="/case-study-devatlas" element={<CaseStudyPage study={CASE_STUDIES.devatlas} />} />
+          <Route path="/case-study-swift-logistics" element={<CaseStudyPage study={CASE_STUDIES["swift-logistics"]} />} />
+          <Route path="/case-study-mockmate" element={<CaseStudyPage study={CASE_STUDIES.mockmate} />} />
           <Route path="*" element={<Home />} />
         </Routes>
         <Footer />
