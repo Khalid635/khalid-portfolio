@@ -8,8 +8,11 @@ import { PROJECTS, SITE, SKILL_GROUPS, STATS } from "@/data/portfolio";
  * - Text: POST /api/chat (Groq free tier, server-side key). If the API is
  *   unavailable or GROQ_API_KEY is not configured, answers locally from the
  *   portfolio data below — the site never breaks and nothing is invented.
- * - Voice in: mic -> POST /api/stt (Groq Whisper). Voice out: POST /api/tts
- *   (Microsoft Edge neural voice, free). No ElevenLabs, no paid services.
+ * - Voice in: mic -> POST /api/stt (Groq Whisper) when a free Groq key is
+ *   configured; otherwise the browser's free Web Speech recognition
+ *   (Chrome: en-US / bn-BD) so talking works with no key at all.
+ *   Voice out: POST /api/tts (Microsoft Edge neural voice, free).
+ *   No ElevenLabs, no paid services.
  * - Actions are limited to scrolling to a section or opening a public link.
  *   It never sends email, books anything, or quotes prices.
  */
@@ -59,14 +62,14 @@ function localAnswer(raw: string): Msg {
       if (a) return a;
     }
   }
-  if (has("project", "built", "build", "shipped", "work", "portfolio", "app")) {
+  if (has("প্রজেক্ট", "কাজ", "project", "built", "build", "shipped", "work", "portfolio", "app")) {
     return {
       role: "assistant",
       text: `Khalid has shipped ${PROJECTS.length} projects: ${PROJECTS.map((p) => p.title).join(", ")}. DOVIRA, Rung and Swift Logistics are live — ask me about any of them by name.`,
       actions: [{ label: "Browse projects", section: "projects" }],
     };
   }
-  if (has("skill", "tech", "stack", "language", "know", "python", "react", "fastapi")) {
+  if (has("স্কিল", "দক্ষতা", "skill", "tech", "stack", "language", "know", "python", "react", "fastapi")) {
     return {
       role: "assistant",
       text: SKILL_GROUPS.map((g) => `${g.title}: ${g.items.join(", ")}`).join(". ") +
@@ -74,7 +77,7 @@ function localAnswer(raw: string): Msg {
       actions: [{ label: "See skills", section: "skills" }],
     };
   }
-  if (has("intern", "hire", "job", "opportunit", "available", "work with")) {
+  if (has("ইন্টার্ন", "চাকরি", "intern", "hire", "job", "opportunit", "available", "work with")) {
     return {
       role: "assistant",
       text: "Yes — Khalid is looking for an internship or a project collaborator. The fastest way is email; he replies there.",
@@ -84,7 +87,7 @@ function localAnswer(raw: string): Msg {
       ],
     };
   }
-  if (has("contact", "email", "reach", "github", "linkedin", "codeforces")) {
+  if (has("যোগাযোগ", "ইমেইল", "contact", "email", "reach", "github", "linkedin", "codeforces")) {
     return {
       role: "assistant",
       text: `Email: ${SITE.email}. GitHub: ${SITE.githubHandle}. He is also on LinkedIn and Codeforces (${SITE.codeforcesHandle}).`,
@@ -95,7 +98,7 @@ function localAnswer(raw: string): Msg {
       ],
     };
   }
-  if (has("study", "university", "student", "education", "cse", "phitron", "cgpa")) {
+  if (has("পড়াশোনা", "বিশ্ববিদ্যালয়", "study", "university", "student", "education", "cse", "phitron", "cgpa")) {
     return {
       role: "assistant",
       text: "Khalid is a CSE student at Presidency University, Dhaka (B.Sc. 2025–2029). He finished Phitron's Programming & Problem Solving track with a 4.0 CGPA and is now on the AI/ML path, with daily DSA practice.",
@@ -161,6 +164,8 @@ export function Assistant() {
   const [busy, setBusy] = useState(false);
   const [voiceOn, setVoiceOn] = useState(true);
   const [recording, setRecording] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [speechLang, setSpeechLang] = useState<"en-US" | "bn-BD">("en-US");
   const [notice, setNotice] = useState("");
   const navigate = useNavigate();
   const listRef = useRef<HTMLDivElement>(null);
@@ -168,6 +173,9 @@ export function Assistant() {
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const recognitionRef = useRef<any>(null);
+  const sttConfiguredRef = useRef<boolean | null>(null);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -202,8 +210,8 @@ export function Assistant() {
     }
   };
 
-  const speak = async (text: string) => {
-    if (!voiceOn) return;
+  const speak = async (text: string, force = false) => {
+    if (!voiceOn && !force) return;
     try {
       const res = await fetch("/api/tts", {
         method: "POST",
@@ -234,12 +242,91 @@ export function Assistant() {
     const reply = (await apiChat(text, history)) ?? localAnswer(text);
     setMsgs((m) => [...m, reply]);
     setBusy(false);
-    if (spoken) void speak(reply.text);
+    void speak(reply.text); // voice replies on by default; mute toggle in header
+    void spoken;
+  };
+
+  const startWebSpeech = () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const Ctor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!Ctor) {
+      setNotice("Voice input is not supported in this browser — please use Chrome, or type below.");
+      return;
+    }
+    const rec = new Ctor();
+    rec.lang = speechLang;
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    let finalText = "";
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    rec.onresult = (e: any) => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const t = e.results[i][0].transcript as string;
+        if (e.results[i].isFinal) finalText += t;
+        else interim += t;
+      }
+      setInput((finalText + interim).trim());
+    };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    rec.onerror = (e: any) => {
+      setListening(false);
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+        setNotice("Microphone permission was blocked — allow the mic in Chrome, or type below.");
+      } else if (e.error === "no-speech") {
+        setNotice("I didn't hear anything — tap the mic and speak again.");
+      } else if (e.error === "language-not-supported") {
+        setNotice("That language is not supported here — switched to English, tap the mic again.");
+        setSpeechLang("en-US");
+      } else if (e.error === "network") {
+        setNotice("Browser voice recognition needs internet — check connection or type below.");
+      } else if (e.error !== "aborted") {
+        setNotice("Voice input hit a snag — tap the mic to retry, or type below.");
+      }
+    };
+    rec.onend = () => {
+      setListening(false);
+      recognitionRef.current = null;
+      const text = finalText.trim();
+      if (text) {
+        setInput("");
+        void ask(text, true);
+      }
+    };
+    recognitionRef.current = rec;
+    setNotice("");
+    try {
+      rec.start();
+      setListening(true);
+    } catch {
+      setNotice("Voice input could not start — tap the mic to retry, or type below.");
+    }
   };
 
   const toggleRecording = async () => {
+    if (listening) {
+      recognitionRef.current?.stop();
+      return;
+    }
     if (recording) {
       recorderRef.current?.stop();
+      return;
+    }
+    // Groq Whisper stays primary when a free key is configured; with no key
+    // (503 ai_not_configured) fall back to free browser recognition so the
+    // mic works immediately instead of dead-ending.
+    if (sttConfiguredRef.current === null) {
+      try {
+        const probe = await fetch("/api/stt", { method: "GET" });
+        const data = (await probe.json()) as { configured?: boolean };
+        sttConfiguredRef.current = data.configured === true;
+      } catch {
+        sttConfiguredRef.current = false;
+      }
+    }
+    if (!sttConfiguredRef.current) {
+      startWebSpeech();
       return;
     }
     try {
@@ -280,7 +367,9 @@ export function Assistant() {
           }
         } catch {
           setBusy(false);
-          setNotice("Voice input needs the free Groq key configured — text chat works below.");
+          sttConfiguredRef.current = false;
+          setNotice("Server voice is off — tap the mic again and speak, browser voice will listen.");
+          startWebSpeech();
         }
       };
       recorderRef.current = rec;
@@ -361,6 +450,16 @@ export function Assistant() {
                   >
                     {m.text}
                   </div>
+                  {m.role === "assistant" && (
+                    <button
+                      type="button"
+                      onClick={() => void speak(m.text, true)}
+                      aria-label="Play voice reply"
+                      className="mt-1.5 flex cursor-pointer items-center gap-1 text-[12px] font-bold text-[#ffb59d] transition-colors hover:text-white"
+                    >
+                      <Volume2 className="size-3.5" aria-hidden="true" /> Listen
+                    </button>
+                  )}
                   {m.actions && m.actions.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {m.actions.map((a) => (
@@ -416,26 +515,35 @@ export function Assistant() {
             <button
               type="button"
               onClick={() => void toggleRecording()}
-              aria-label={recording ? "Stop recording" : "Ask by voice"}
-              aria-pressed={recording}
+              aria-label={recording || listening ? "Stop listening" : "Ask by voice"}
+              aria-pressed={recording || listening}
               className={`grid size-11 flex-none cursor-pointer place-items-center rounded-full border transition-colors ${
-                recording
+                recording || listening
                   ? "listening border-transparent bg-accent text-white"
                   : "border-[rgba(255,120,110,0.4)] text-[#ffb59d] hover:bg-[rgba(238,52,40,0.15)]"
               }`}
             >
-              {recording ? (
+              {recording || listening ? (
                 <Square className="size-4" aria-hidden="true" />
               ) : (
                 <Mic className="size-5" aria-hidden="true" />
               )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSpeechLang((l) => (l === "en-US" ? "bn-BD" : "en-US"))}
+              aria-label={`Voice language: ${speechLang === "en-US" ? "English" : "Bangla"}. Tap to switch.`}
+              title="Voice language"
+              className="h-11 flex-none cursor-pointer rounded-full border border-[rgba(255,120,110,0.4)] px-2.5 text-[12px] font-extrabold text-[#ffb59d] transition-colors hover:bg-[rgba(238,52,40,0.15)]"
+            >
+              {speechLang === "en-US" ? "EN" : "বাং"}
             </button>
             <input
               ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               maxLength={500}
-              placeholder={recording ? "Listening… tap stop when done" : "Ask about projects, skills…"}
+              placeholder={listening ? "Listening… speak now" : recording ? "Recording… tap stop when done" : "Ask about projects, skills…"}
               aria-label="Ask the assistant"
               className="min-w-0 flex-1 rounded-full border border-[rgba(255,120,110,0.25)] bg-[rgba(0,0,0,0.3)] px-4 py-3 text-[14px] text-white placeholder:text-faint"
             />

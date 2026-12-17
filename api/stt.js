@@ -6,6 +6,11 @@ const MAX_BYTES = 4 * 1024 * 1024;
 const ALLOWED = ["audio/webm", "audio/ogg", "audio/mp4", "audio/mpeg", "audio/wav", "audio/x-wav"];
 
 export default async function handler(req, res) {
+  // GET probe: lets the client pick Groq Whisper vs free browser speech
+  // recognition without recording first. Reveals only a boolean.
+  if (req.method === "GET") {
+    return json(res, 200, { configured: Boolean(process.env.GROQ_API_KEY) });
+  }
   if (!methodGuard(req, res)) return;
   if (rateLimited(req, "stt", 10, 60_000)) {
     return json(res, 429, { error: "rate_limited" });
