@@ -2,7 +2,7 @@ import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
 import { cleanText, json, methodGuard, rateLimited } from "./_lib.js";
 
 // POST /api/tts { text, lang?: "en"|"bn" } -> audio/mpeg
-// Microsoft Edge neural voices (en-US-AriaNeural / bn-BD-NabanitaNeural)
+// Microsoft Edge neural voices (en-US-AriaNeural / bn-BD-PradeepNeural)
 // via the free Read Aloud service — human-like, no API key, no paid
 // credits. Server-side only. Bangla voice falls back to Aria on failure.
 export default async function handler(req, res) {
@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   const lang = req.body?.lang === "bn" ? "bn" : "en";
   const voices =
     lang === "bn"
-      ? [process.env.TTS_VOICE_BN || "bn-BD-NabanitaNeural", "en-US-AriaNeural"]
+      ? [process.env.TTS_VOICE_BN || "bn-BD-PradeepNeural", "bn-IN-TanishaaNeural", "en-US-AriaNeural"]
       : [process.env.TTS_VOICE || "en-US-AriaNeural"];
   for (const voice of voices) {
     try {
