@@ -64,23 +64,27 @@ export function Showreel() {
           </p>
         </Reveal>
         <Reveal>
+          <div className="relative overflow-hidden rounded-3xl">
+            <span aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-[2] bg-black transition-[height] duration-700 ease-out ${playing ? "h-[7%]" : "h-0"}`} />
+            <span aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 z-[2] bg-black transition-[height] duration-700 ease-out ${playing ? "h-[7%]" : "h-0"}`} />
           <video
             ref={videoRef}
             muted
             loop
             playsInline
             controls
-            preload="metadata"
+            preload="none"
             poster="/images/showreel-poster.jpg"
             aria-label="Showreel — a 20 second tour of Khalid Bin Masud's projects"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
-            className="h-auto w-full rounded-3xl border border-[rgba(255,120,110,0.15)] bg-black"
+            className={`h-auto w-full border border-[rgba(255,120,110,0.15)] bg-black transition-transform duration-700 ease-out ${playing ? "scale-[1.02]" : ""}`}
           >
             <source src="/images/showreel.mp4" type="video/mp4" />
             Your browser does not support the video tag. The project screenshots are shown in the
             Projects section above.
           </video>
+          </div>
           <div className="mt-4 flex justify-start gap-3">
             <button
               type="button"

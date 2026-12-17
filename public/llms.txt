@@ -10,13 +10,17 @@ Codeforces: https://codeforces.com/profile/Khalid_Bin_Masud
 ## Projects
 - DOVIRA — open-source AI download manager, v2.0.0, Windows/Linux/macOS, 689 tests. Live: https://getdovira.vercel.app Repo: https://github.com/Khalid635/dovira Case study: https://khalid-portfolio-lac.vercel.app/case-study-dovira
 - Rung — Codeforces practice planner with ML solvability predictor (AUC 0.773), 284 tests. Live: https://rung-cp.vercel.app Repo: https://github.com/Khalid635/rung Case study: https://khalid-portfolio-lac.vercel.app/case-study-rung
-- DevAtlas — project-monitoring dashboard for 10 projects, 141 tests. Repo: https://github.com/Khalid635/devatlas
+- DevAtlas — project-monitoring dashboard for 10 projects, 141 tests. Repo: https://github.com/Khalid635/devatlas Case study: https://khalid-portfolio-lac.vercel.app/case-study-devatlas
 - Hisab AI — AI receipt scanner and expense manager for Bangladeshi SMEs, 67 backend tests. Private repo.
-- Swift Logistics — parcel booking and tracking platform, live demo: https://swift-logistics-frontend.vercel.app/ Repo: https://github.com/Khalid635/Swift-logistics
+- Swift Logistics — parcel booking and tracking platform, live demo: https://swift-logistics-frontend.vercel.app/ Repo: https://github.com/Khalid635/Swift-logistics Case study: https://khalid-portfolio-lac.vercel.app/case-study-swift-logistics
+- MockMate — AI mock interviews for Bangladesh (Bangla + English, BYOK), in development, private repo. Case study: https://khalid-portfolio-lac.vercel.app/case-study-mockmate
 
 ## Skills
 Languages: Python, Java, C, C++, JavaScript. Frontend: React 19, Tailwind CSS, Vite. Backend: FastAPI, SQLAlchemy, JWT Auth, REST APIs. Databases: PostgreSQL, SQLite. Deployment: Vercel, Render, Netlify.
 
 ## Structured data
+- Projects API (JSON, read-only): https://khalid-portfolio-lac.vercel.app/api/projects
+- Skills API (JSON, read-only): https://khalid-portfolio-lac.vercel.app/api/skills
+- Availability API (JSON, read-only): https://khalid-portfolio-lac.vercel.app/api/availability
 - Portfolio JSON: https://khalid-portfolio-lac.vercel.app/portfolio.json
 - Sitemap: https://khalid-portfolio-lac.vercel.app/sitemap.xml

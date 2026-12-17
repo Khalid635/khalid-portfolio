@@ -2,6 +2,9 @@ import React, { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { SideRail } from "@/components/SideRail";
+const DsaPlayground = lazy(() =>
+  import("@/components/DsaPlayground").then((m) => ({ default: m.DsaPlayground })),
+);
 const Assistant = lazy(() =>
   import("@/components/Assistant").then((m) => ({ default: m.Assistant })),
 );
@@ -63,6 +66,9 @@ function Home() {
       <Hero />
       <Marquee />
       {MODE_ORDER[mode].map((id) => sections[id])}
+      <Suspense fallback={null}>
+        <DsaPlayground />
+      </Suspense>
       <Contact />
     </main>
   );

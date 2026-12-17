@@ -212,7 +212,7 @@
   font-size: clamp(32px, 3.6vw, 44px);
   color: #fff;
   line-height: 1;
-  display: inline-block;
+  display: block;
   transform: rotate(-2deg);
   transform-origin: left center;
   margin-top: 26px;
