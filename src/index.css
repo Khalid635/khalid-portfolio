@@ -395,3 +395,31 @@
 .listening {
   animation: listenPulse 1.2s ease-out infinite;
 }
+
+/* ---------- Phase 2: intro curtain + letter grid + mode/lang toggles ---------- */
+.intro { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.intro-panel { position: absolute; top: 0; bottom: 0; width: 50.5%; background: #060405; transition: transform 0.62s cubic-bezier(0.7, 0, 0.2, 1); }
+.intro-panel-l { left: 0; border-right: 1px solid rgba(238, 52, 40, 0.35); }
+.intro-panel-r { right: 0; border-left: 1px solid rgba(238, 52, 40, 0.35); }
+.intro-lift .intro-panel-l { transform: translateX(-101%); }
+.intro-lift .intro-panel-r { transform: translateX(101%); }
+.intro-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity 0.25s ease, transform 0.25s ease; }
+.intro-lift .intro-center { opacity: 0; transform: translateY(-14px); }
+.intro-km { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 20px; background: #ef3a2c; color: #fff; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 28px; animation: kmCut 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes kmCut { from { opacity: 0; transform: scale(1.6); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: scale(1); clip-path: inset(0 0 0 0); } }
+.intro-word { display: flex; gap: 0.08em; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(26px, 6vw, 54px); letter-spacing: 0.14em; color: #f7f1ee; }
+.intro-letter { display: inline-block; opacity: 0; animation: letterIn 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes letterIn { from { opacity: 0; transform: translateY(18px) rotateX(70deg); } to { opacity: 1; transform: none; } }
+
+/* hero giant word: letters rise in a grid stagger */
+.giant .g-letter { display: inline-block; opacity: 0; animation: letterIn 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+
+/* signature language toggle: sliding red pill */
+.lang-toggle { position: relative; display: inline-flex; border: 1px solid rgba(255, 120, 110, 0.32); border-radius: 999px; padding: 3px; background: rgba(0,0,0,0.3); cursor: pointer; }
+.lang-toggle .lang-pill { position: absolute; top: 3px; bottom: 3px; width: calc(50% - 3px); border-radius: 999px; background: #ef3a2c; transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+.lang-toggle[data-lang="bn"] .lang-pill { transform: translateX(100%); }
+.lang-toggle span.lbl { position: relative; z-index: 1; padding: 3px 11px; font-size: 12.5px; font-weight: 800; color: #b6a49e; transition: color 0.2s ease; }
+.lang-toggle[data-lang="en"] .lbl-en, .lang-toggle[data-lang="bn"] .lbl-bn { color: #fff; }
+
+/* archive rapid-image hover */
+.rapid-img { transition: opacity 0.09s linear, transform 0.35s cubic-bezier(0.2, 0.7, 0.3, 1); }

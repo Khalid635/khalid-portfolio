@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bot, Mic, Send, Square, Volume2, VolumeX, X } from "lucide-react";
 import { gmailCompose, PROJECTS, SITE, SKILL_GROUPS, STATS } from "@/data/portfolio";
+import { MODE_PROMPTS, usePrefs } from "@/lib/prefs";
 
 /**
  * Opt-in portfolio assistant. Never auto-opens.
@@ -20,13 +21,6 @@ import { gmailCompose, PROJECTS, SITE, SKILL_GROUPS, STATS } from "@/data/portfo
 type Action = { label: string; section?: string; href?: string };
 type Msg = { role: "user" | "assistant"; text: string; actions?: Action[] };
 
-const SUGGESTED = [
-  "What has Khalid built?",
-  "Show me DOVIRA",
-  "What are his skills?",
-  "Is he open to internships?",
-  "How do I contact him?",
-];
 
 const GREETING: Msg = {
   role: "assistant",
@@ -158,8 +152,15 @@ async function apiChat(message: string, history: Msg[]): Promise<Msg | null> {
 }
 
 export function Assistant() {
+  const { mode, lang, t } = usePrefs();
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([GREETING]);
+  useEffect(() => {
+    setMsgs((prev) =>
+      prev.length === 1 ? [{ ...GREETING, text: t("assistantGreeting") }] : prev,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [voiceOn, setVoiceOn] = useState(true);
@@ -476,7 +477,7 @@ export function Assistant() {
           className="fixed bottom-[18px] left-[18px] z-50 flex cursor-pointer items-center gap-2 rounded-full bg-accent py-3 pl-4 pr-5 text-sm font-extrabold text-white shadow-[0_14px_34px_rgba(238,52,40,0.45)] transition-transform duration-200 hover:-translate-y-0.5 min-[1280px]:left-[250px]"
         >
           <Bot className="size-5" aria-hidden="true" />
-          Ask AI
+          {t("askAi")}
         </button>
       )}
 
@@ -573,7 +574,7 @@ export function Assistant() {
 
             {msgs.length <= 1 && (
               <div className="mt-4 flex flex-wrap gap-1.5">
-                {SUGGESTED.map((s) => (
+                {MODE_PROMPTS[mode].map((s) => (
                   <button
                     key={s}
                     type="button"
@@ -627,7 +628,7 @@ export function Assistant() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               maxLength={500}
-              placeholder={listening ? "Listening… speak now" : recording ? "Recording… tap stop when done" : "Ask about projects, skills…"}
+              placeholder={listening ? "Listening… speak now" : recording ? "Recording… tap stop when done" : t("assistantPlaceholder")}
               aria-label="Ask the assistant"
               className="min-w-0 flex-1 rounded-full border border-[rgba(255,120,110,0.25)] bg-[rgba(0,0,0,0.3)] px-4 py-3 text-[14px] text-white placeholder:text-faint"
             />

@@ -1,5 +1,6 @@
 import { BookOpen, GraduationCap, Languages, Layers, Rocket } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { usePrefs } from "@/lib/prefs";
 
 const PRINCIPLES = [
   {
@@ -27,22 +28,20 @@ const INFO = [
 ] as const;
 
 export function About() {
+  const { t } = usePrefs();
   return (
     <section id="about" className="relative overflow-x-clip py-[104px] max-sm:py-[72px]">
       <span className="orb right-0 top-10 size-[170px] bg-[#e8322a]" aria-hidden="true" />
       <span className="orb bottom-[60px] left-0 size-[150px] bg-[#a01c12]" aria-hidden="true" />
       <div className="wrap">
         <Reveal className="mb-12 max-w-[720px]">
-          <span className="sec-tag">01 — Background &amp; philosophy</span>
+          <span className="sec-tag">{t("aboutTag")}</span>
           <h2 className="mb-3 mt-[14px] text-[clamp(32px,4.4vw,46px)] font-extrabold">
-            Background &amp;
+            {t("aboutTitleA")}
             <br />
-            Philosophy.
+            {t("aboutTitleB")}
           </h2>
-          <p className="m-0 text-[16.5px] text-soft">
-            Where I come from, how I think about building software — and why every project I start gets
-            finished and put online.
-          </p>
+          <p className="m-0 text-[16.5px] text-soft">{t("aboutIntro")}</p>
         </Reveal>
 
         <div className="grid items-start gap-10 lg:grid-cols-[280px_1fr] lg:gap-12">

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import React, { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { SideRail } from "@/components/SideRail";
@@ -21,6 +21,8 @@ import { CaseStudyRung } from "@/components/CaseStudyRung";
 import { CaseStudyPage } from "@/components/CaseStudyPage";
 import { ProofStrip } from "@/components/ProofStrip";
 import { CASE_STUDIES } from "@/data/caseStudies";
+import { Intro } from "@/components/Intro";
+import { PrefsProvider, usePrefs, type VisitorMode } from "@/lib/prefs";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -38,19 +40,29 @@ function ScrollManager() {
   return null;
 }
 
+const MODE_ORDER: Record<VisitorMode, string[]> = {
+  recruiter: ["proof", "projects", "credentials", "skills", "about", "showreel", "activity", "journey"],
+  client: ["projects", "showreel", "proof", "about", "skills", "credentials", "activity", "journey"],
+  student: ["about", "journey", "skills", "credentials", "projects", "activity", "showreel", "proof"],
+};
+
 function Home() {
+  const { mode } = usePrefs();
+  const sections: Record<string, React.ReactNode> = {
+    proof: <ProofStrip key="proof" />,
+    about: <About key="about" />,
+    projects: <Projects key="projects" />,
+    showreel: <Showreel key="showreel" />,
+    activity: <Activity key="activity" />,
+    skills: <Skills key="skills" />,
+    credentials: <Credentials key="credentials" />,
+    journey: <Journey key="journey" />,
+  };
   return (
     <main id="top">
       <Hero />
-      <ProofStrip />
       <Marquee />
-      <About />
-      <Projects />
-      <Showreel />
-      <Activity />
-      <Skills />
-      <Credentials />
-      <Journey />
+      {MODE_ORDER[mode].map((id) => sections[id])}
       <Contact />
     </main>
   );
@@ -59,7 +71,9 @@ function Home() {
 export default function App() {
   return (
     <BrowserRouter>
+      <PrefsProvider>
       <ToastProvider>
+        <Intro />
         <div className="ambient" aria-hidden="true" />
         <div className="gridlines" aria-hidden="true" />
         <ScrollManager />
@@ -81,6 +95,7 @@ export default function App() {
           <Assistant />
         </Suspense>
       </ToastProvider>
+      </PrefsProvider>
     </BrowserRouter>
   );
 }

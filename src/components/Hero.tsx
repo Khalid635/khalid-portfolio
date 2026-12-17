@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal, useReveal } from "@/components/Reveal";
 import { Terminal } from "@/components/Terminal";
 import { SITE, STATS, TYPED_PHRASES } from "@/data/portfolio";
+import { MODE_LABELS, usePrefs, type VisitorMode } from "@/lib/prefs";
 
 function useTyped(phrases: readonly string[]) {
   const [text, setText] = useState(phrases[0]);
@@ -79,6 +80,9 @@ const PLANES: { top: string; left?: string; right?: string; size: number; color:
 
 export function Hero() {
   const typed = useTyped(TYPED_PHRASES);
+  const { mode, setMode, lang, t } = usePrefs();
+  const modeNote =
+    mode === "recruiter" ? t("modeRecruiterNote") : mode === "client" ? t("modeClientNote") : t("modeStudentNote");
 
   return (
     <div className="relative overflow-clip pb-[84px] pt-[158px] max-sm:pb-16 max-sm:pt-[126px]">
@@ -97,49 +101,68 @@ export function Hero() {
 
       <div className="wrap">
         <div className="giant" aria-hidden="true">
-          PORTFOLIO
+          {"PORTFOLIO".split("").map((ch, i) => (
+            <span key={i} className="g-letter" style={{ animationDelay: `${0.55 + i * 0.05}s` }}>
+              {ch}
+            </span>
+          ))}
         </div>
 
         <div className="grid items-center gap-10 lg:grid-cols-[1.22fr_0.78fr] lg:gap-[52px]">
           <div>
             <span className="he he1 inline-flex items-center gap-[9px] rounded-full border border-[rgba(238,52,40,0.32)] bg-[rgba(238,52,40,0.1)] px-[14px] py-[7px] text-[13px] font-extrabold text-[#ffd9d4]">
               <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-              Open to internships &amp; opportunities
+              {t("openTo")}
             </span>
-            <div className="hello he he2">Hello, I&apos;m</div>
+            <div className="hello he he2">{t("hello")}</div>
             <div className="he he3">
               <span className="name-box">KHALID.</span>
             </div>
             <div className="he he4">
               <span className="inline-flex max-w-full items-center gap-[9px] rounded-[10px] border border-[rgba(255,120,110,0.32)] bg-[rgba(238,52,40,0.07)] px-[14px] py-2 text-[12.5px] tracking-[0.13em] text-[#f0d9d5]">
                 <span className="size-2 flex-none rounded-full bg-accent" aria-hidden="true" />
-                <span className="font-mono">FULL-STACK DEVELOPER · CSE STUDENT — DHAKA, BANGLADESH</span>
+                <span className="font-mono">{t("roleLine")}</span>
               </span>
             </div>
             <h1 className="he he5 mt-[22px] text-[clamp(29px,3.8vw,46px)] font-extrabold">
-              I build <span className="text-accent">full-stack apps</span> with React &amp; FastAPI.
+              {t("heroTitleA")}<span className="text-accent">{t("heroTitleB")}</span>{t("heroTitleC")}
             </h1>
             <div className="he he6 mt-1 min-h-[1.5em] font-display text-[clamp(20px,2.6vw,27px)] font-bold text-soft">
-              Also exploring <span className="text-white">{typed}</span>
+              {t("alsoExploring")} <span className="text-white">{typed}</span>
               <span className="caret" aria-hidden="true" />
             </div>
-            <p className="he he6 mt-4 max-w-[56ch] text-[17.5px] text-soft">
-              Computer Science &amp; Engineering student at{" "}
-              <strong className="text-ink">Presidency University, Dhaka</strong>, learning by shipping: a{" "}
-              <strong className="text-ink">role-based logistics platform live on Vercel</strong>, an{" "}
-              <strong className="text-ink">open-source AI download manager</strong>, and{" "}
-              <strong className="text-ink">JWT-secured REST APIs</strong> — database to deployment, end to end.
-            </p>
+            <p className="he he6 mt-4 max-w-[56ch] text-[17.5px] text-soft">{t("heroPara")}</p>
             <div className="he he7 mt-[30px] flex flex-wrap gap-3">
               <Button asChild size="lg" className="transition-transform duration-200 hover:-translate-y-0.5">
                 <a href="#projects">
-                  View my projects
+                  {t("viewProjects")}
                   <ArrowDown className="size-4" aria-hidden="true" />
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline" className="transition-transform duration-200 hover:-translate-y-0.5">
                 <a href="#contact">Let&apos;s work together</a>
               </Button>
+            </div>
+            <div className="he he7 mt-[26px]">
+              <span className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-faint">{t("visitingAs")}</span>
+              <div className="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label="Visitor mode">
+                {(Object.keys(MODE_LABELS) as VisitorMode[]).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={mode === m}
+                    onClick={() => setMode(m)}
+                    className={`cursor-pointer rounded-full border px-4 py-2 text-[13.5px] font-extrabold transition-all duration-200 ${
+                      mode === m
+                        ? "border-transparent bg-accent text-white"
+                        : "border-[rgba(255,120,110,0.32)] bg-[rgba(255,96,84,0.06)] text-soft hover:text-white"
+                    }`}
+                  >
+                    {MODE_LABELS[m][lang]}
+                  </button>
+                ))}
+                <span className="text-[13px] text-faint" aria-live="polite">{modeNote}</span>
+              </div>
             </div>
             <div className="he he7 mt-[22px] flex flex-wrap gap-2.5">
               <a

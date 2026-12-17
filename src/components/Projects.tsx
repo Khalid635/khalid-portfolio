@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Copy, KeyRound, Lock, Search, Star, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
@@ -167,13 +167,43 @@ function ProjectCard({
 type SortMode = "impact" | "name" | "live";
 
 function ArchiveCard({ project }: { project: Project }) {
+  // Rapid Image Reveal: on hover the screenshot flicks through the other
+  // project shots (~90ms each) then settles back. Transform/opacity only,
+  // skipped for reduced-motion and touch (hover only fires with a mouse).
+  const [rapidSrc, setRapidSrc] = useState<string | null>(null);
+  const rapidTimer = useRef(0);
+  useEffect(() => () => window.clearInterval(rapidTimer.current), []);
+  const startRapid = () => {
+    if (!project.image) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const shots = PROJECTS.map((p) => p.image).filter((x): x is string => Boolean(x) && x !== project.image);
+    let i = 0;
+    window.clearInterval(rapidTimer.current);
+    rapidTimer.current = window.setInterval(() => {
+      if (i >= shots.length) {
+        window.clearInterval(rapidTimer.current);
+        setRapidSrc(null);
+        return;
+      }
+      setRapidSrc(shots[i]);
+      i += 1;
+    }, 95);
+  };
+  const stopRapid = () => {
+    window.clearInterval(rapidTimer.current);
+    setRapidSrc(null);
+  };
   const host = project.liveUrl
     ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
     : project.repoUrl
       ? project.repoUrl.replace(/^https?:\/\//, "")
       : (project.note ?? "local");
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[rgba(255,120,110,0.15)] bg-panel transition-[border-color,transform] duration-200 hover:-translate-y-[3px] hover:border-[rgba(255,120,110,0.4)]">
+    <article
+      onMouseEnter={startRapid}
+      onMouseLeave={stopRapid}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-[rgba(255,120,110,0.15)] bg-panel transition-[border-color,transform] duration-200 hover:-translate-y-[3px] hover:border-[rgba(255,120,110,0.4)]"
+    >
       {/* browser-chrome mock header */}
       <div className="flex items-center gap-2 border-b border-[rgba(255,120,110,0.12)] bg-panel2 px-3.5 py-2.5">
         <span className="flex gap-1.5" aria-hidden="true">
@@ -187,12 +217,12 @@ function ArchiveCard({ project }: { project: Project }) {
       </div>
       {project.image && (
         <img
-          src={project.image}
+          src={rapidSrc ?? project.image}
           alt={project.imageAlt}
           width={1280}
           height={800}
           loading="lazy"
-          className="aspect-[16/9] w-full object-cover object-top"
+          className={`rapid-img aspect-[16/9] w-full object-cover object-top ${rapidSrc ? "scale-[1.03] opacity-90" : ""}`}
         />
       )}
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">

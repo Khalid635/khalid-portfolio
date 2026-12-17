@@ -5,11 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/Reveal";
 import { useToast } from "@/components/Toast";
 import { gmailCompose, NAV_LINKS, PROJECTS, SITE } from "@/data/portfolio";
+import { usePrefs } from "@/lib/prefs";
 
 const GMAIL_COMPOSE = gmailCompose(SITE.email, "Internship / Project Opportunity for Khalid Bin Masud");
 
 export function Contact() {
   const { copy } = useToast();
+  const { t } = usePrefs();
 
   return (
     <section id="contact" className="relative overflow-x-clip py-10">
@@ -17,16 +19,13 @@ export function Contact() {
       <span className="orb bottom-0 right-0 size-[170px] bg-[#d9261c]" aria-hidden="true" />
       <div className="wrap">
         <Reveal className="relative overflow-hidden rounded-[28px] border border-[rgba(255,120,110,0.32)] bg-[radial-gradient(700px_320px_at_50%_-10%,rgba(238,52,40,0.28),transparent_65%),linear-gradient(180deg,#150d0e,#0e090a)] px-[clamp(30px,5vw,56px)] py-[clamp(30px,5vw,56px)] text-center">
-          <span className="sec-tag inline-flex justify-center">06 — Contact</span>
+          <span className="sec-tag inline-flex justify-center">{t("contactTag")}</span>
           <h2 className="mt-[14px] text-[clamp(30px,4.6vw,48px)] font-extrabold">
-            Looking for an intern
+            {t("contactTitleA")}
             <br />
-            who actually ships?
+            {t("contactTitleB")}
           </h2>
-          <p className="mx-auto mt-[14px] max-w-[56ch] text-[16.5px] text-soft">
-            I&apos;m looking for an internship or a project collaborator. Send a message and I&apos;ll reply
-            by email — or find me on GitHub and LinkedIn.
-          </p>
+          <p className="mx-auto mt-[14px] max-w-[56ch] text-[16.5px] text-soft">{t("contactPara")}</p>
           <div className="mt-[30px] flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
               <a href={GMAIL_COMPOSE} target="_blank" rel="noreferrer">
@@ -41,7 +40,7 @@ export function Contact() {
               className="transition-transform duration-200 hover:-translate-y-0.5"
             >
               <Copy className="size-4" aria-hidden="true" />
-              Copy email
+              {t("copyEmail")}
             </Button>
           </div>
           <div className="mt-[26px] flex flex-wrap justify-center gap-2.5">

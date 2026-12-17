@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Dialog, DialogBackdrop, DialogContent, DialogTitle, DialogTrigger } from "@ui-sdk/react/dialog";
 import { Button } from "@/components/ui/button";
 import { NAV_LINKS, SITE } from "@/data/portfolio";
+import { usePrefs } from "@/lib/prefs";
 
 const SECTION_IDS = ["about", "projects", "skills", "credentials", "journey", "contact"];
 
@@ -14,6 +15,7 @@ export function Navbar() {
   const [progress, setProgress] = useState(0);
   const [showTop, setShowTop] = useState(false);
   const location = useLocation();
+  const { lang, setLang } = usePrefs();
   const onHome = location.pathname === "/";
 
   useEffect(() => {
@@ -88,6 +90,18 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              className="lang-toggle"
+              data-lang={lang}
+              aria-label={lang === "en" ? "বাংলায় দেখুন" : "View in English"}
+              aria-pressed={lang === "bn"}
+              onClick={() => setLang(lang === "en" ? "bn" : "en")}
+            >
+              <span className="lang-pill" aria-hidden="true" />
+              <span className="lbl lbl-en">EN</span>
+              <span className="lbl lbl-bn">বাং</span>
+            </button>
             <Button asChild size="sm" className="hidden transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex">
               <a href={SITE.github} target="_blank" rel="noopener">
                 <GithubIcon className="size-4" />

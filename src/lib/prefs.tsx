@@ -1,0 +1,160 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+export type VisitorMode = "recruiter" | "client" | "student";
+export type Lang = "en" | "bn";
+
+type Prefs = {
+  mode: VisitorMode;
+  setMode: (m: VisitorMode) => void;
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  t: (key: keyof typeof STRINGS.en) => string;
+};
+
+const PrefsContext = createContext<Prefs>({
+  mode: "recruiter",
+  setMode: () => {},
+  lang: "en",
+  setLang: () => {},
+  t: (k) => STRINGS.en[k],
+});
+
+export function usePrefs() {
+  return useContext(PrefsContext);
+}
+
+function stored<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
+  try {
+    const v = window.localStorage.getItem(key);
+    return v && (allowed as readonly string[]).includes(v) ? (v as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function PrefsProvider({ children }: { children: ReactNode }) {
+  const [mode, setModeState] = useState<VisitorMode>(() =>
+    stored("km-mode", ["recruiter", "client", "student"] as const, "recruiter"),
+  );
+  const [lang, setLangState] = useState<Lang>(() => stored("km-lang", ["en", "bn"] as const, "en"));
+
+  const setMode = (m: VisitorMode) => {
+    setModeState(m);
+    try { window.localStorage.setItem("km-mode", m); } catch { /* private mode */ }
+  };
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    try { window.localStorage.setItem("km-lang", l); } catch { /* private mode */ }
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = lang === "bn" ? "bn" : "en";
+  }, [lang]);
+
+  const t = (key: keyof typeof STRINGS.en) => STRINGS[lang][key] ?? STRINGS.en[key];
+
+  return (
+    <PrefsContext.Provider value={{ mode, setMode, lang, setLang, t }}>
+      {children}
+    </PrefsContext.Provider>
+  );
+}
+
+export const MODE_LABELS: Record<VisitorMode, { en: string; bn: string }> = {
+  recruiter: { en: "Recruiter", bn: "রিক্রুটার" },
+  client: { en: "Client", bn: "ক্লায়েন্ট" },
+  student: { en: "Student", bn: "শিক্ষার্থী" },
+};
+
+/** Assistant suggested prompts per visitor mode (English — the assistant
+ *  answers in the language it is asked in). */
+export const MODE_PROMPTS: Record<VisitorMode, string[]> = {
+  recruiter: [
+    "Is he open to internships?",
+    "What has Khalid built?",
+    "What are his skills?",
+    "Show me DOVIRA",
+    "How do I contact him?",
+  ],
+  client: [
+    "What has Khalid built?",
+    "Show me Swift Logistics",
+    "Can he build a full-stack app?",
+    "How do I contact him?",
+  ],
+  student: [
+    "How did he learn DSA?",
+    "What is Rung?",
+    "What are his skills?",
+    "Show me DOVIRA",
+  ],
+};
+
+/* Partial Bangla: hero / about / contact / assistant UI strings.
+   Copy drafted for Khalid's approval — natural spoken Bangla, not literal. */
+export const STRINGS = {
+  en: {
+    openTo: "Open to internships & opportunities",
+    hello: "Hello, I'm",
+    roleLine: "FULL-STACK DEVELOPER · CSE STUDENT — DHAKA, BANGLADESH",
+    heroTitleA: "I build ",
+    heroTitleB: "full-stack apps",
+    heroTitleC: " with React & FastAPI.",
+    alsoExploring: "Also exploring",
+    heroPara:
+      "Computer Science & Engineering student at Presidency University, Dhaka, learning by shipping: a role-based logistics platform live on Vercel, an open-source AI download manager, and JWT-secured REST APIs — database to deployment, end to end.",
+    viewProjects: "View my projects",
+    workTogether: "Let's work together",
+    visitingAs: "I'm visiting as a",
+    modeRecruiterNote: "Proof, projects and credentials first.",
+    modeClientNote: "Live products and demo first.",
+    modeStudentNote: "Journey, skills and practice first.",
+    aboutTag: "01 — Background & philosophy",
+    aboutTitleA: "Background &",
+    aboutTitleB: "Philosophy.",
+    aboutIntro:
+      "Where I come from, how I think about building software — and why every project I start gets finished and put online.",
+    contactTag: "06 — Contact",
+    contactTitleA: "Looking for an intern",
+    contactTitleB: "who actually ships?",
+    contactPara:
+      "I'm looking for an internship or a project collaborator. Send a message and I'll reply by email — or find me on GitHub and LinkedIn.",
+    copyEmail: "Copy email",
+    askAi: "Ask AI",
+    assistantPlaceholder: "Ask about projects, skills…",
+    assistantGreeting:
+      "Hi, I'm Khalid's portfolio assistant. Ask me about his projects, skills or how to reach him — by text, or tap the mic and talk.",
+  },
+  bn: {
+    openTo: "ইন্টার্নশিপ ও কাজের সুযোগের জন্য খোলা আছি",
+    hello: "হ্যালো, আমি",
+    roleLine: "ফুল-স্ট্যাক ডেভেলপার · CSE শিক্ষার্থী — ঢাকা, বাংলাদেশ",
+    heroTitleA: "আমি React ও FastAPI দিয়ে ",
+    heroTitleB: "ফুল-স্ট্যাক অ্যাপ",
+    heroTitleC: " বানাই।",
+    alsoExploring: "পাশাপাশি শিখছি",
+    heroPara:
+      "ঢাকার প্রেসিডেন্সি ইউনিভার্সিটিতে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং পড়ছি, আর শিখছি বানাতে বানাতে: Vercel-এ লাইভ একটি রোল-ভিত্তিক লজিস্টিকস প্ল্যাটফর্ম, ওপেন-সোর্স AI ডাউনলোড ম্যানেজার, আর JWT-সুরক্ষিত REST API — ডেটাবেস থেকে ডিপ্লয়মেন্ট, পুরোটাই নিজে।",
+    viewProjects: "আমার প্রজেক্টগুলো দেখুন",
+    workTogether: "চলুন একসাথে কাজ করি",
+    visitingAs: "আমি এসেছি একজন",
+    modeRecruiterNote: "আগে প্রমাণ, প্রজেক্ট আর সার্টিফিকেট।",
+    modeClientNote: "আগে লাইভ প্রোডাক্ট আর ডেমো।",
+    modeStudentNote: "আগে যাত্রা, স্কিল আর অনুশীলন।",
+    aboutTag: "০১ — পটভূমি ও দর্শন",
+    aboutTitleA: "পটভূমি ও",
+    aboutTitleB: "দর্শন।",
+    aboutIntro:
+      "আমি কোথা থেকে এসেছি, সফটওয়্যার বানানো নিয়ে কীভাবে ভাবি — আর কেন আমার শুরু করা প্রতিটি প্রজেক্ট শেষ হয়ে অনলাইনে যায়।",
+    contactTag: "০৬ — যোগাযোগ",
+    contactTitleA: "এমন ইন্টার্ন খুঁজছেন",
+    contactTitleB: "যে সত্যিই কাজ শেষ করে?",
+    contactPara:
+      "আমি ইন্টার্নশিপ অথবা প্রজেক্টে সহযোগিতার সুযোগ খুঁজছি। মেসেজ পাঠান, ইমেইলে উত্তর দেব — অথবা GitHub ও LinkedIn-এ খুঁজে নিন।",
+    copyEmail: "ইমেইল কপি করুন",
+    askAi: "AI-কে জিজ্ঞেস করুন",
+    assistantPlaceholder: "প্রজেক্ট, স্কিল নিয়ে জিজ্ঞেস করুন…",
+    assistantGreeting:
+      "হাই, আমি খালিদের পোর্টফোলিও অ্যাসিস্ট্যান্ট। তার প্রজেক্ট, স্কিল বা যোগাযোগের উপায় নিয়ে জিজ্ঞেস করুন — লিখে, অথবা মাইকে চাপ দিয়ে কথা বলে।",
+  },
+} as const;
