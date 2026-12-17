@@ -47,13 +47,16 @@ function useTyped(phrases: readonly string[]) {
 
 function CountUp({ target }: { target: number }) {
   const { ref, visible } = useReveal<HTMLSpanElement>(0.5);
-  const [n, setN] = useState(0);
+  // Start at the final value so crawlers/no-JS/first paint never show 0;
+  // the count-up replays from 0 only once visible.
+  const [n, setN] = useState(target);
   useEffect(() => {
     if (!visible) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setN(target);
       return;
     }
+    setN(0);
     let raf = 0;
     let start: number | null = null;
     const step = (ts: number) => {

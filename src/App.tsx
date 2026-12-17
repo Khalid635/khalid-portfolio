@@ -1,8 +1,10 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { SideRail } from "@/components/SideRail";
-import { Assistant } from "@/components/Assistant";
+const Assistant = lazy(() =>
+  import("@/components/Assistant").then((m) => ({ default: m.Assistant })),
+);
 import { ToastProvider } from "@/components/Toast";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
@@ -68,7 +70,9 @@ export default function App() {
         </Routes>
         <Footer />
         </div>
-        <Assistant />
+        <Suspense fallback={null}>
+          <Assistant />
+        </Suspense>
       </ToastProvider>
     </BrowserRouter>
   );
