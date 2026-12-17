@@ -167,6 +167,7 @@ export function Assistant() {
   const [listening, setListening] = useState(false);
   const [speechLang, setSpeechLang] = useState<"en-US" | "bn-BD">("en-US");
   const [notice, setNotice] = useState("");
+  const [isBrave, setIsBrave] = useState(false);
   const navigate = useNavigate();
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -176,33 +177,64 @@ export function Assistant() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recognitionRef = useRef<any>(null);
   const sttConfiguredRef = useRef<boolean | null>(null);
+  const watchdogRef = useRef<number | null>(null);
+  const lastTranscriptRef = useRef("");
+  const audioUrlRef = useRef<string | null>(null);
+  const suppressAskRef = useRef(false);
+
+  // Brave ships webkitSpeechRecognition but has no recognition backend
+  // behind it (Chrome's is Google's cloud service), so voice input there
+  // always fails. Detect it to give an honest message instead of a
+  // misleading "needs internet" error.
+  useEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const brave = (navigator as any).brave;
+    brave?.isBrave?.().then((v: boolean) => setIsBrave(Boolean(v))).catch(() => {});
+  }, []);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
-  }, [msgs, busy, open]);
+  }, [msgs, busy, open, notice]);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
   }, [open]);
 
+  const stopAllVoice = () => {
+    suppressAskRef.current = true; // closing must not submit a transcript
+    if (watchdogRef.current) window.clearTimeout(watchdogRef.current);
+    watchdogRef.current = null;
+    try { recognitionRef.current?.abort?.(); } catch { /* already stopped */ }
+    recognitionRef.current = null;
+    setListening(false);
+    if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+    audioRef.current?.pause();
+  };
+
+  const closePanel = () => {
+    stopAllVoice();
+    setOpen(false);
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") closePanel();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const runAction = (a: Action) => {
     if (a.section) {
-      setOpen(false);
+      closePanel();
       navigate(`/#${a.section}`);
       window.setTimeout(() => {
         document.getElementById(a.section!)?.scrollIntoView({ behavior: "smooth" });
       }, 60);
     } else if (a.href) {
       if (a.href.startsWith("/")) {
-        setOpen(false);
+        closePanel();
         navigate(a.href);
       } else {
         window.open(a.href, "_blank", "noopener");
@@ -210,20 +242,35 @@ export function Assistant() {
     }
   };
 
+  // One persistent audio element, unlocked inside a user gesture, so the
+  // async TTS fetch cannot lose autoplay permission (NotAllowedError).
+  const ensureAudio = (): HTMLAudioElement => {
+    if (!audioRef.current) audioRef.current = new Audio();
+    return audioRef.current;
+  };
+  const unlockAudio = () => {
+    const audio = ensureAudio();
+    audio.muted = true;
+    audio.play().then(() => { audio.pause(); audio.muted = false; }).catch(() => { audio.muted = false; });
+  };
+
   const speak = async (text: string, force = false) => {
     if (!voiceOn && !force) return;
+    const lang = /[\u0980-\u09FF]/.test(text) ? "bn" : "en";
     try {
       const res = await fetch("/api/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: text.slice(0, 420) }),
+        body: JSON.stringify({ text: text.slice(0, 420), lang }),
       });
       if (!res.ok) throw new Error("tts unavailable");
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
-      audioRef.current?.pause();
-      const audio = new Audio(url);
-      audioRef.current = audio;
+      const audio = ensureAudio();
+      audio.pause();
+      if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+      audioUrlRef.current = url;
+      audio.src = url;
       audio.onended = () => URL.revokeObjectURL(url);
       await audio.play();
     } catch {
@@ -247,6 +294,13 @@ export function Assistant() {
   };
 
   const startWebSpeech = () => {
+    if (isBrave) {
+      setNotice(
+        "Voice input doesn't work in Brave — it blocks browser speech recognition. Open this page in Chrome to talk, or type below. The Listen button still plays voice replies here.",
+      );
+      return;
+    }
+    if (listening || recognitionRef.current) return; // double-start guard
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const Ctor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!Ctor) {
@@ -267,10 +321,13 @@ export function Assistant() {
         if (e.results[i].isFinal) finalText += t;
         else interim += t;
       }
-      setInput((finalText + interim).trim());
+      lastTranscriptRef.current = (finalText + interim).trim();
+      setInput(lastTranscriptRef.current);
     };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     rec.onerror = (e: any) => {
+      if (watchdogRef.current) window.clearTimeout(watchdogRef.current);
+      watchdogRef.current = null;
       setListening(false);
       if (e.error === "not-allowed" || e.error === "service-not-allowed") {
         setNotice("Microphone permission was blocked — allow the mic in Chrome, or type below.");
@@ -280,31 +337,57 @@ export function Assistant() {
         setNotice("That language is not supported here — switched to English, tap the mic again.");
         setSpeechLang("en-US");
       } else if (e.error === "network") {
-        setNotice("Browser voice recognition needs internet — check connection or type below.");
+        setNotice(
+          isBrave
+            ? "Voice input doesn't work in Brave — open this page in Chrome to talk, or type below."
+            : "Browser voice recognition couldn't reach its service — check connection, or type below.",
+        );
       } else if (e.error !== "aborted") {
         setNotice("Voice input hit a snag — tap the mic to retry, or type below.");
       }
     };
     rec.onend = () => {
+      if (watchdogRef.current) window.clearTimeout(watchdogRef.current);
+      watchdogRef.current = null;
       setListening(false);
       recognitionRef.current = null;
-      const text = finalText.trim();
+      // Preserve interim transcript too — stopping mid-sentence must not
+      // throw away what was already heard.
+      const text = (finalText.trim() || lastTranscriptRef.current.trim());
+      lastTranscriptRef.current = "";
+      if (suppressAskRef.current) { suppressAskRef.current = false; return; }
       if (text) {
         setInput("");
         void ask(text, true);
       }
     };
     recognitionRef.current = rec;
+    suppressAskRef.current = false;
+    lastTranscriptRef.current = "";
     setNotice("");
     try {
       rec.start();
       setListening(true);
+      // Watchdog: some browsers fail silently and never fire onend/onerror,
+      // leaving the button stuck on "Listening…" forever.
+      watchdogRef.current = window.setTimeout(() => {
+        if (recognitionRef.current === rec) {
+          try { rec.stop(); } catch { /* noop */ }
+          setListening(false);
+          recognitionRef.current = null;
+          if (!lastTranscriptRef.current.trim()) {
+            setNotice("Voice input timed out — tap the mic to retry, or type below.");
+          }
+        }
+      }, 15000);
     } catch {
       setNotice("Voice input could not start — tap the mic to retry, or type below.");
     }
   };
 
   const toggleRecording = async () => {
+    unlockAudio();
+    if (busy && !listening && !recording) return;
     if (listening) {
       recognitionRef.current?.stop();
       return;
@@ -355,7 +438,7 @@ export function Assistant() {
           const res = await fetch("/api/stt", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ audio: btoa(bin), mime: blob.type }),
+            body: JSON.stringify({ audio: btoa(bin), mime: blob.type, language: speechLang === "bn-BD" ? "bn" : "en" }),
           });
           if (!res.ok) throw new Error("stt unavailable");
           const data = (await res.json()) as { text?: string };
@@ -388,7 +471,7 @@ export function Assistant() {
       {!open && (
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={() => { unlockAudio(); setOpen(true); }}
           aria-label="Ask Khalid's AI assistant"
           className="fixed bottom-[18px] left-[18px] z-50 flex cursor-pointer items-center gap-2 rounded-full bg-accent py-3 pl-4 pr-5 text-sm font-extrabold text-white shadow-[0_14px_34px_rgba(238,52,40,0.45)] transition-transform duration-200 hover:-translate-y-0.5 min-[1280px]:left-[250px]"
         >
@@ -429,7 +512,7 @@ export function Assistant() {
             </button>
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={closePanel}
               aria-label="Close assistant"
               className="grid size-9 cursor-pointer place-items-center rounded-full border border-[rgba(255,120,110,0.32)] text-soft transition-colors hover:text-white"
             >
@@ -515,13 +598,14 @@ export function Assistant() {
             <button
               type="button"
               onClick={() => void toggleRecording()}
-              aria-label={recording || listening ? "Stop listening" : "Ask by voice"}
+              disabled={busy && !recording && !listening}
+              aria-label={recording || listening ? "Stop listening" : busy ? "Assistant is busy" : "Ask by voice"}
               aria-pressed={recording || listening}
               className={`grid size-11 flex-none cursor-pointer place-items-center rounded-full border transition-colors ${
                 recording || listening
                   ? "listening border-transparent bg-accent text-white"
                   : "border-[rgba(255,120,110,0.4)] text-[#ffb59d] hover:bg-[rgba(238,52,40,0.15)]"
-              }`}
+              } disabled:cursor-not-allowed disabled:opacity-40`}
             >
               {recording || listening ? (
                 <Square className="size-4" aria-hidden="true" />

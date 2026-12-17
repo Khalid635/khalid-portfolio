@@ -34,6 +34,14 @@ export default async function handler(req, res) {
     form.append("file", new Blob([buf], { type: mime }), `voice.${ext}`);
     form.append("model", process.env.GROQ_STT_MODEL || "whisper-large-v3-turbo");
     form.append("response_format", "json");
+    const language = ["bn", "en"].includes(req.body?.language) ? req.body.language : null;
+    if (language) form.append("language", language);
+    // Vocabulary prompt: names Whisper otherwise mangles.
+    form.append(
+      "prompt",
+      "Khalid Bin Masud, DOVIRA, Rung, DevAtlas, Hisab AI, Swift Logistics, MockMate, FastAPI, Codeforces, Presidency University, Phitron, internship, portfolio.",
+    );
+    form.append("temperature", "0");
     const upstream = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}` },
