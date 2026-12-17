@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
-import { NAV_LINKS, SITE } from "@/data/portfolio";
+import { gmailCompose, NAV_LINKS, SITE } from "@/data/portfolio";
 
 const SECTION_IDS = ["about", "projects", "skills", "credentials", "journey", "contact"];
 
@@ -86,7 +86,9 @@ export function SideRail() {
           Full-stack products with React &amp; FastAPI, growing into AI/ML.
         </p>
         <a
-          href={`mailto:${SITE.email}?subject=Internship%20%2F%20Project%20Opportunity%20for%20Khalid%20Bin%20Masud`}
+          href={gmailCompose(SITE.email, "Internship / Project Opportunity for Khalid Bin Masud")}
+          target="_blank"
+          rel="noreferrer"
           className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-accent px-4 py-2.5 text-sm font-extrabold text-white no-underline transition-transform duration-200 hover:-translate-y-0.5"
         >
           <Mail className="size-4" aria-hidden="true" />

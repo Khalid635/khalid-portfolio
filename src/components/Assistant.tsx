@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bot, Mic, Send, Square, Volume2, VolumeX, X } from "lucide-react";
-import { PROJECTS, SITE, SKILL_GROUPS, STATS } from "@/data/portfolio";
+import { gmailCompose, PROJECTS, SITE, SKILL_GROUPS, STATS } from "@/data/portfolio";
 
 /**
  * Opt-in portfolio assistant. Never auto-opens.
@@ -82,7 +82,7 @@ function localAnswer(raw: string): Msg {
       role: "assistant",
       text: "Yes — Khalid is looking for an internship or a project collaborator. The fastest way is email; he replies there.",
       actions: [
-        { label: "Email Khalid", href: `mailto:${SITE.email}` },
+        { label: "Email Khalid", href: gmailCompose(SITE.email) },
         { label: "LinkedIn", href: SITE.linkedin },
       ],
     };
@@ -92,7 +92,7 @@ function localAnswer(raw: string): Msg {
       role: "assistant",
       text: `Email: ${SITE.email}. GitHub: ${SITE.githubHandle}. He is also on LinkedIn and Codeforces (${SITE.codeforcesHandle}).`,
       actions: [
-        { label: "Email", href: `mailto:${SITE.email}` },
+        { label: "Email", href: gmailCompose(SITE.email) },
         { label: "GitHub", href: SITE.github },
         { label: "LinkedIn", href: SITE.linkedin },
       ],
@@ -123,7 +123,7 @@ function localAnswer(raw: string): Msg {
     return {
       role: "assistant",
       text: "I can't quote prices or book anything — that's Khalid's call. Email him and he'll reply personally.",
-      actions: [{ label: "Email Khalid", href: `mailto:${SITE.email}` }],
+      actions: [{ label: "Email Khalid", href: gmailCompose(SITE.email) }],
     };
   }
   return {

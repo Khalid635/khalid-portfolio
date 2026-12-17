@@ -71,7 +71,7 @@ export function actionsFor(question) {
   } else if (/(skill|tech|stack|language)/.test(q)) {
     actions.push({ label: "See skills", section: "skills" });
   } else if (/(intern|hire|job|contact|email|reach)/.test(q)) {
-    actions.push({ label: "Email Khalid", href: "mailto:khalidmasud22@gmail.com" });
+    actions.push({ label: "Email Khalid", href: "https://mail.google.com/mail/?view=cm&fs=1&to=khalidmasud22%40gmail.com" });
     actions.push({ label: "LinkedIn", href: "https://www.linkedin.com/in/khalid-bin-masud/" });
   }
   return actions;

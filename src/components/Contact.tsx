@@ -4,9 +4,9 @@ import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/Reveal";
 import { useToast } from "@/components/Toast";
-import { NAV_LINKS, PROJECTS, SITE } from "@/data/portfolio";
+import { gmailCompose, NAV_LINKS, PROJECTS, SITE } from "@/data/portfolio";
 
-const MAILTO = `mailto:${SITE.email}?subject=Internship%20%2F%20Project%20Opportunity%20for%20Khalid%20Bin%20Masud`;
+const GMAIL_COMPOSE = gmailCompose(SITE.email, "Internship / Project Opportunity for Khalid Bin Masud");
 
 export function Contact() {
   const { copy } = useToast();
@@ -29,7 +29,7 @@ export function Contact() {
           </p>
           <div className="mt-[30px] flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
-              <a href={MAILTO}>
+              <a href={GMAIL_COMPOSE} target="_blank" rel="noreferrer">
                 <Mail className="size-4" aria-hidden="true" />
                 {SITE.email}
               </a>
@@ -184,7 +184,7 @@ export function Footer() {
           </nav>
           <nav aria-label="Contact">
             <span className={FOOTER_HEAD}>Contact</span>
-            <a href={`mailto:${SITE.email}`} className={FOOTER_LINK}>
+            <a href={gmailCompose(SITE.email)} target="_blank" rel="noreferrer" className={FOOTER_LINK}>
               {SITE.email}
             </a>
             <a href={SITE.github} target="_blank" rel="noopener" className={FOOTER_LINK}>
@@ -229,7 +229,7 @@ export function Footer() {
             <FooterIconLink href={SITE.codeforces} label="Codeforces — Khalid_Bin_Masud">
               <Swords className="size-[18px]" aria-hidden="true" />
             </FooterIconLink>
-            <FooterIconLink href={`mailto:${SITE.email}`} label={`Email — ${SITE.email}`}>
+            <FooterIconLink href={gmailCompose(SITE.email)} label={`Email — ${SITE.email}`}>
               <Mail className="size-[18px]" aria-hidden="true" />
             </FooterIconLink>
             <button

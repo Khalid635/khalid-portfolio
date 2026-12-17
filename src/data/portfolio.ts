@@ -14,6 +14,13 @@ export const SITE = {
   liveUrl: "https://khalid-portfolio-lac.vercel.app/",
 } as const;
 
+/** Gmail compose link (browser) instead of a mailto link, which opens the OS
+ *  default mail app (Outlook on Windows) that many visitors don't have. */
+export function gmailCompose(email: string, subject?: string): string {
+  const base = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+  return subject ? `${base}&su=${encodeURIComponent(subject)}` : base;
+}
+
 export const NAV_LINKS = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
