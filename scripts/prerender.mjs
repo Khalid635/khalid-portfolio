@@ -34,6 +34,7 @@ const ROUTES = [
   { path: "/case-study-devatlas", file: "case-study-devatlas.html",
     title: "DevAtlas Case Study — Khalid Bin Masud",
     desc: "How Khalid Bin Masud built DevAtlas, a project-monitoring dashboard watching 10 projects (React, TypeScript, FastAPI, PostgreSQL): 141 tests, backend paused till January 2027." },
+  { path: "/404", file: "404.html", title: "404 — Khalid Bin Masud", desc: "Page not found on Khalid Bin Masud's portfolio." },
 ];
 
 for (const r of ROUTES) {

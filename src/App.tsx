@@ -26,6 +26,7 @@ import { ProofStrip } from "@/components/ProofStrip";
 import { Faq } from "@/components/Faq";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import { Intro } from "@/components/Intro";
+import { NotFound } from "@/components/NotFound";
 import { PrefsProvider } from "@/lib/prefs";
 
 function ScrollManager() {
@@ -91,9 +92,7 @@ export default function App({ url }: { url?: string }) {
           <Route path="/case-study-dovira" element={<CaseStudyDovira />} />
           <Route path="/case-study-rung" element={<CaseStudyRung />} />
           <Route path="/case-study-devatlas" element={<CaseStudyPage study={CASE_STUDIES.devatlas} />} />
-          <Route path="/case-study-swift-logistics" element={<CaseStudyPage study={CASE_STUDIES["swift-logistics"]} />} />
-          <Route path="/case-study-mockmate" element={<CaseStudyPage study={CASE_STUDIES.mockmate} />} />
-          <Route path="*" element={<Home server={Boolean(url)} />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
         </div>
