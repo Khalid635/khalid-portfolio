@@ -72,7 +72,7 @@ export function Showreel() {
             playsInline
             preload="none"
             poster="/images/showreel-poster.jpg"
-            aria-label="Showreel — a 20 second tour of Khalid Bin Masud's projects"
+            aria-label="Showreel — a 16 second tour of Khalid Bin Masud's projects"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             className="block h-auto w-full bg-black"
