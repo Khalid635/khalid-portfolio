@@ -45,8 +45,7 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      className={`reveal ${visible ? "is-visible" : ""} ${delay ? `reveal-delay-${delay}` : ""} ${className}`}
     >
       {children}
     </div>

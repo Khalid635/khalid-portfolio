@@ -33,10 +33,14 @@ function stored<T extends string>(key: string, allowed: readonly T[], fallback: 
 }
 
 export function PrefsProvider({ children }: { children: ReactNode }) {
-  const [mode, setModeState] = useState<VisitorMode>(() =>
-    stored("km-mode", ["recruiter", "client", "student"] as const, "recruiter"),
-  );
-  const [lang, setLangState] = useState<Lang>(() => stored("km-lang", ["en", "bn"] as const, "en"));
+  // Defaults first so hydration matches prerendered HTML; stored
+  // preferences load right after mount.
+  const [mode, setModeState] = useState<VisitorMode>("recruiter");
+  const [lang, setLangState] = useState<Lang>("en");
+  useEffect(() => {
+    setModeState(stored("km-mode", ["recruiter", "client", "student"] as const, "recruiter"));
+    setLangState(stored("km-lang", ["en", "bn"] as const, "en"));
+  }, []);
 
   const setMode = (m: VisitorMode) => {
     setModeState(m);
@@ -139,7 +143,7 @@ export const STRINGS = {
     heroTitleC: " বানাই।",
     alsoExploring: "পাশাপাশি শিখছি",
     heroPara:
-      "ঢাকার প্রেসিডেন্সি ইউনিভার্সিটিতে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং পড়ছি, আর শিখছি বানাতে বানাতে: Vercel-এ লাইভ একটি রোল-ভিত্তিক লজিস্টিকস প্ল্যাটফর্ম, ওপেন-সোর্স AI ডাউনলোড ম্যানেজার, আর JWT-সুরক্ষিত REST API — ডেটাবেস থেকে ডিপ্লয়মেন্ট, পুরোটাই নিজে।",
+      "ঢাকার প্রেসিডেন্সি ইউনিভার্সিটিতে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং পড়ছি, আর শিখছি বানাতে বানাতে: ওপেন-সোর্স AI ডাউনলোড ম্যানেজার DOVIRA, ML-ভিত্তিক Codeforces প্র্যাকটিস প্ল্যানার Rung, আর JWT-সুরক্ষিত REST API — ডেটাবেস থেকে ডিপ্লয়মেন্ট, পুরোটাই নিজে।",
     viewProjects: "আমার প্রজেক্টগুলো দেখুন",
     workTogether: "চলুন একসাথে কাজ করি",
     visitingAs: "আমি এসেছি একজন",

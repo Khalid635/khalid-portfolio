@@ -107,7 +107,7 @@ function ProjectCard({
               />
             </button>
           ) : (
-            <div className="flex aspect-[16/10] items-center justify-center" style={{ background: "linear-gradient(160deg, #140b0c, #0a0607)" }}><span className="font-mono text-sm text-faint">{project.title}</span></div>
+            <div className="flex aspect-[16/10] items-center justify-center bg-[linear-gradient(160deg,#140b0c,#0a0607)]"><span className="font-mono text-sm text-faint">{project.title}</span></div>
           )}
         </div>
       </div>

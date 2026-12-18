@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Menu, X } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
 import { Link, useLocation } from "react-router-dom";
@@ -12,7 +12,7 @@ const SECTION_IDS = ["about", "projects", "activity", "skills", "credentials", "
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("");
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [showTop, setShowTop] = useState(false);
   const location = useLocation();
   const { lang, setLang } = usePrefs();
@@ -21,7 +21,7 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
       setShowTop(window.scrollY > 700);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -56,8 +56,8 @@ export function Navbar() {
     <>
       <div
         aria-hidden="true"
-        className="fixed left-0 top-0 z-[70] h-[3px] bg-accent transition-[width] duration-100"
-        style={{ width: `${progress}%` }}
+        ref={progressRef}
+        className="fixed left-0 top-0 z-[70] h-[3px] w-full origin-left scale-x-0 bg-accent"
       />
       <header className="topbar fixed inset-x-0 top-0 z-[60] border-b border-[rgba(255,120,110,0.15)] bg-[rgba(7,4,5,0.78)] backdrop-blur-md">
         <div className="wrap flex h-16 items-center justify-between gap-4">

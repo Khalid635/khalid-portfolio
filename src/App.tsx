@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, StaticRouter, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { SideRail } from "@/components/SideRail";
@@ -29,6 +29,14 @@ import { Intro } from "@/components/Intro";
 import { NotFound } from "@/components/NotFound";
 import { PrefsProvider } from "@/lib/prefs";
 
+/* Renders children only after mount so first client render matches
+   prerendered HTML (lazy chunks must not hydrate against absent SSR). */
+function ClientOnly({ children }: { children: React.ReactNode }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted ? <>{children}</> : null;
+}
+
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
@@ -52,7 +60,7 @@ function ScrollManager() {
    emphasis copy only — never the order (reordering made the numbers
    run 4-before-3 while scrolling). Proof strip and showreel are
    unnumbered inserts. */
-function Home({ server }: { server?: boolean }) {
+function Home() {
   return (
     <main id="top">
       <Hero />
@@ -65,11 +73,11 @@ function Home({ server }: { server?: boolean }) {
       <Skills />
       <Credentials />
       <Journey />
-      {!server && (
+      <ClientOnly>
         <Suspense fallback={null}>
           <DsaPlayground />
         </Suspense>
-      )}
+      </ClientOnly>
       <Faq />
       <Contact />
     </main>
@@ -88,7 +96,7 @@ export default function App({ url }: { url?: string }) {
         <SideRail />
         <div className="shell">
         <Routes>
-          <Route path="/" element={<Home server={Boolean(url)} />} />
+          <Route path="/" element={<Home />} />
           <Route path="/case-study-dovira" element={<CaseStudyDovira />} />
           <Route path="/case-study-rung" element={<CaseStudyRung />} />
           <Route path="/case-study-devatlas" element={<CaseStudyPage study={CASE_STUDIES.devatlas} />} />
@@ -96,11 +104,11 @@ export default function App({ url }: { url?: string }) {
         </Routes>
         <Footer />
         </div>
-        {!url && (
+        <ClientOnly>
           <Suspense fallback={null}>
             <Assistant />
           </Suspense>
-        )}
+        </ClientOnly>
       </ToastProvider>
       </PrefsProvider>
   );

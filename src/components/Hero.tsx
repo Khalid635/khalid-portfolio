@@ -72,11 +72,6 @@ function CountUp({ target }: { target: number }) {
   return <span ref={ref}>{n}</span>;
 }
 
-const PLANES: { top: string; left?: string; right?: string; size: number; color: string; r: string }[] = [
-  { top: "11%", left: "2%", size: 25, color: "#ff8a70", r: "-16deg" },
-  { top: "15%", right: "9%", size: 18, color: "#ffb84d", r: "14deg" },
-  { top: "64%", right: "3%", size: 22, color: "#f0442f", r: "-22deg" },
-];
 
 export function Hero() {
   const typed = useTyped(TYPED_PHRASES);
@@ -86,11 +81,10 @@ export function Hero() {
 
   return (
     <div className="relative overflow-clip pb-[84px] pt-[158px] max-sm:pb-16 max-sm:pt-[126px]">
-      {PLANES.map((p, i) => (
+      {[0, 1, 2].map((i) => (
         <svg
           key={i}
-          className="plane"
-          style={{ top: p.top, left: p.left, right: p.right, width: p.size, height: p.size, color: p.color, transform: `rotate(${p.r})` }}
+          className={`plane plane-${i}`}
           viewBox="0 0 24 24"
           fill="currentColor"
           aria-hidden="true"
@@ -102,7 +96,7 @@ export function Hero() {
       <div className="wrap">
         <div className="giant" aria-hidden="true">
           {"PORTFOLIO".split("").map((ch, i) => (
-            <span key={i} className="g-letter" style={{ animationDelay: `${0.55 + i * 0.05}s` }}>
+            <span key={i} className="g-letter">
               {ch}
             </span>
           ))}

@@ -122,8 +122,9 @@ function FooterIconLink({
 
 /** Live Dhaka clock + time-aware greeting (visitor sees Khalid's timezone). */
 function DhakaClock() {
-  const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
+    setNow(new Date());
     const t = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(t);
   }, []);
@@ -133,7 +134,7 @@ function DhakaClock() {
     minute: "2-digit",
     second: "2-digit",
     hour12: false,
-  }).formatToParts(now);
+  }).formatToParts(now ?? new Date(0));
   const get = (type: string) => parts.find((x) => x.type === type)?.value ?? "00";
   const hour = Number(get("hour")) % 24;
   const greeting =

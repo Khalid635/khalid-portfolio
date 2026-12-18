@@ -6,15 +6,18 @@ import { useEffect, useState } from "react";
  * content or clicks), skipped entirely for reduced-motion.
  */
 export function Intro() {
-  const [phase, setPhase] = useState<"show" | "lift" | "gone">(() => {
+  // Start "gone" so first client render matches prerendered HTML
+  // (hydration); the effect below shows it once per session.
+  const [phase, setPhase] = useState<"show" | "lift" | "gone">("gone");
+  useEffect(() => {
     try {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "gone";
-      if (window.sessionStorage.getItem("km-intro")) return "gone";
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (window.sessionStorage.getItem("km-intro")) return;
     } catch {
-      return "gone";
+      return;
     }
-    return "show";
-  });
+    setPhase("show");
+  }, []);
 
   useEffect(() => {
     if (phase !== "show") return;
@@ -37,7 +40,7 @@ export function Intro() {
         <span className="intro-km">KM</span>
         <span className="intro-word">
           {"PORTFOLIO".split("").map((ch, i) => (
-            <span key={i} className="intro-letter" style={{ animationDelay: `${0.12 + i * 0.045}s` }}>
+            <span key={i} className="intro-letter">
               {ch}
             </span>
           ))}

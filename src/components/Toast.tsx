@@ -48,11 +48,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         role="status"
         aria-live="polite"
         aria-hidden={message === null}
-        className="pointer-events-none fixed bottom-6 left-1/2 z-[80] rounded-full border border-[rgba(255,120,110,0.32)] bg-[#2a1214] px-5 py-3 text-sm font-extrabold text-white shadow-2xl transition-all duration-300"
-        style={{
-          transform: `translate(-50%, ${message ? "0" : "80px"})`,
-          opacity: message ? 1 : 0,
-        }}
+        className={`pointer-events-none fixed bottom-6 left-1/2 z-[80] rounded-full border border-[rgba(255,120,110,0.32)] bg-[#2a1214] px-5 py-3 text-sm font-extrabold text-white shadow-2xl transition-all duration-300 ${message ? "-translate-x-1/2 translate-y-0 opacity-100" : "-translate-x-1/2 translate-y-20 opacity-0"}`}
       >
         {message ?? "Copied ✓"}
       </div>
