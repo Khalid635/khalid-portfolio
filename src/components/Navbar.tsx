@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { NAV_LINKS, SITE } from "@/data/portfolio";
 import { usePrefs } from "@/lib/prefs";
 
-const SECTION_IDS = ["about", "projects", "skills", "credentials", "journey", "contact"];
+const SECTION_IDS = ["about", "projects", "activity", "skills", "credentials", "journey", "contact"];
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);

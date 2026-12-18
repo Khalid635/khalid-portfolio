@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { gmailCompose, NAV_LINKS, SITE } from "@/data/portfolio";
 
-const SECTION_IDS = ["about", "projects", "skills", "credentials", "journey", "contact"];
+const SECTION_IDS = ["about", "projects", "activity", "skills", "credentials", "journey", "contact"];
 
 /**
  * Sticky left rail (xl screens only): scrollspy navigation + persistent CTA.

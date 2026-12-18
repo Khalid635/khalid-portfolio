@@ -19,7 +19,7 @@ export function Credentials() {
       <span className="orb bottom-5 left-0 size-[180px] bg-[#8f1d14]" aria-hidden="true" />
       <div className="wrap">
         <Reveal className="mb-12 max-w-[720px]">
-          <span className="sec-tag">04 — Credentials &amp; practice</span>
+          <span className="sec-tag">05 — Credentials &amp; practice</span>
           <h2 className="mb-3 mt-[14px] text-[clamp(32px,4.4vw,46px)] font-extrabold">
             Certified foundations,
             <br />

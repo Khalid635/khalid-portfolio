@@ -9,7 +9,7 @@ export function Journey() {
       <span className="orb bottom-[30px] left-0 size-[170px] bg-[#e8322a]" aria-hidden="true" />
       <div className="wrap">
         <Reveal className="mb-12 max-w-[720px]">
-          <span className="sec-tag">05 — Journey</span>
+          <span className="sec-tag">06 — Journey</span>
           <h2 className="mb-3 mt-[14px] text-[clamp(32px,4.4vw,46px)] font-extrabold">
             Where I am,
             <br />

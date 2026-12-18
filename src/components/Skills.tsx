@@ -45,7 +45,7 @@ export function Skills() {
       <span className="orb bottom-10 right-0 size-[160px] bg-[#c22418]" aria-hidden="true" />
       <div className="wrap">
         <Reveal className="mb-12 max-w-[720px]">
-          <span className="sec-tag">03 — Skills</span>
+          <span className="sec-tag">04 — Skills</span>
           <h2 className="mb-3 mt-[14px] text-[clamp(32px,4.4vw,46px)] font-extrabold">
             The toolbox behind
             <br />

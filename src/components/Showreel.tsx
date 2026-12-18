@@ -64,28 +64,25 @@ export function Showreel() {
           </p>
         </Reveal>
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl">
-            <span aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-[2] bg-black transition-[height] duration-700 ease-out ${playing ? "h-[7%]" : "h-0"}`} />
-            <span aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 z-[2] bg-black transition-[height] duration-700 ease-out ${playing ? "h-[7%]" : "h-0"}`} />
+          <div className="relative mx-auto max-w-[920px] overflow-hidden rounded-3xl border border-[rgba(255,120,110,0.18)] shadow-[0_30px_70px_rgba(0,0,0,0.55)]">
           <video
             ref={videoRef}
             muted
             loop
             playsInline
-            controls
             preload="none"
             poster="/images/showreel-poster.jpg"
             aria-label="Showreel — a 20 second tour of Khalid Bin Masud's projects"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
-            className={`h-auto w-full border border-[rgba(255,120,110,0.15)] bg-black transition-transform duration-700 ease-out ${playing ? "scale-[1.02]" : ""}`}
+            className="block h-auto w-full bg-black"
           >
             <source src="/images/showreel.mp4" type="video/mp4" />
             Your browser does not support the video tag. The project screenshots are shown in the
             Projects section above.
           </video>
           </div>
-          <div className="mt-4 flex justify-start gap-3">
+          <div className="mx-auto mt-4 flex max-w-[920px] justify-start gap-3">
             <button
               type="button"
               onClick={toggle}

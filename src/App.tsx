@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { SideRail } from "@/components/SideRail";
@@ -25,7 +25,7 @@ import { CaseStudyPage } from "@/components/CaseStudyPage";
 import { ProofStrip } from "@/components/ProofStrip";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import { Intro } from "@/components/Intro";
-import { PrefsProvider, usePrefs, type VisitorMode } from "@/lib/prefs";
+import { PrefsProvider } from "@/lib/prefs";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -43,29 +43,26 @@ function ScrollManager() {
   return null;
 }
 
-const MODE_ORDER: Record<VisitorMode, string[]> = {
-  recruiter: ["proof", "projects", "credentials", "skills", "about", "showreel", "activity", "journey"],
-  client: ["projects", "showreel", "proof", "about", "skills", "credentials", "activity", "journey"],
-  student: ["about", "journey", "skills", "credentials", "projects", "activity", "showreel", "proof"],
-};
-
+/* One canonical section order for every visitor mode, matching the
+   side-rail / navbar numbering and the section tags:
+   01 About, 02 Projects, 03 Activity, 04 Skills, 05 Credentials,
+   06 Journey, 07 Contact. Visitor mode changes assistant prompts and
+   emphasis copy only — never the order (reordering made the numbers
+   run 4-before-3 while scrolling). Proof strip and showreel are
+   unnumbered inserts. */
 function Home() {
-  const { mode } = usePrefs();
-  const sections: Record<string, React.ReactNode> = {
-    proof: <ProofStrip key="proof" />,
-    about: <About key="about" />,
-    projects: <Projects key="projects" />,
-    showreel: <Showreel key="showreel" />,
-    activity: <Activity key="activity" />,
-    skills: <Skills key="skills" />,
-    credentials: <Credentials key="credentials" />,
-    journey: <Journey key="journey" />,
-  };
   return (
     <main id="top">
       <Hero />
       <Marquee />
-      {MODE_ORDER[mode].map((id) => sections[id])}
+      <ProofStrip />
+      <About />
+      <Projects />
+      <Showreel />
+      <Activity />
+      <Skills />
+      <Credentials />
+      <Journey />
       <Suspense fallback={null}>
         <DsaPlayground />
       </Suspense>

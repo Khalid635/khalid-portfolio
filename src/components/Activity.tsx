@@ -9,7 +9,7 @@ export function Activity() {
     <section id="activity" className="relative overflow-x-clip py-10">
       <div className="wrap">
         <Reveal className="mb-12 max-w-[720px]">
-          <span className="sec-tag">GitHub activity</span>
+          <span className="sec-tag">03 — GitHub activity</span>
           <h2 className="mb-3 mt-[14px] text-[clamp(32px,4.4vw,46px)] font-extrabold">
             Shipping,
             <br />

@@ -38,7 +38,7 @@ function ProjectCard({
 }) {
   const { copy } = useToast();
   const mediaTag = (
-    <span className="chip absolute left-[14px] top-[14px] z-[2] bg-[rgba(13,16,34,0.85)]">
+    <span className="chip absolute right-[10px] top-[6px] z-[2] bg-[rgba(13,16,34,0.85)]">
       {project.id === "dovira" || project.id === "swift-logistics" ? (
         <Star className="size-3 fill-current" aria-hidden="true" />
       ) : null}
@@ -52,31 +52,50 @@ function ProjectCard({
         project.alt ? "lg:grid-cols-[0.95fr_1.05fr]" : "lg:grid-cols-[1.05fr_0.95fr]"
       }`}
     >
+      {/* Screenshot lives inside a browser-mock frame on a dark panel —
+          contained, never full-bleed, so the red/black theme stays
+          dominant and the title/description column keeps its balance. */}
       <div
-        className={`relative bg-[#120a0b] ${project.alt ? "lg:order-2" : ""} ${
-          project.image ? "" : "min-h-[380px] max-lg:min-h-[320px]"
+        className={`relative flex items-center bg-[radial-gradient(120%_120%_at_20%_0%,#1d0d0e_0%,#120a0b_55%,#0a0607_100%)] p-6 max-sm:p-4 ${
+          project.alt ? "lg:order-2" : ""
         }`}
       >
-        {mediaTag}
-        {project.image ? (
-          <button
-            type="button"
-            onClick={() => onPreview(project)}
-            className="block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
-            aria-label={`View ${project.title} screenshot larger`}
-          >
-            <img
-              src={project.image}
-              alt={project.imageAlt}
-              width={1280}
-              height={800}
-              loading="lazy"
-              className="h-auto w-full transition-transform duration-[600ms] ease-[cubic-bezier(0.2,0.7,0.3,1)] hover:scale-[1.04]"
-            />
-          </button>
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center" style={{ background: "linear-gradient(160deg, #140b0c, #0a0607)" }}><span className="font-mono text-sm text-faint">{project.title}</span></div>
-        )}
+        <div className="relative w-full overflow-hidden rounded-2xl border border-[rgba(255,120,110,0.22)] bg-panel2 shadow-[0_24px_50px_rgba(0,0,0,0.5)]">
+          <div className="flex items-center gap-2 border-b border-[rgba(255,120,110,0.12)] bg-[rgba(0,0,0,0.35)] px-3.5 py-2.5">
+            <span className="flex gap-1.5" aria-hidden="true">
+              <span className="size-2.5 rounded-full bg-[#3a2320]" />
+              <span className="size-2.5 rounded-full bg-[#3a2320]" />
+              <span className="size-2.5 rounded-full bg-accent/70" />
+            </span>
+            <span className="truncate rounded-md bg-[rgba(0,0,0,0.35)] px-2.5 py-1 font-mono text-[11px] text-faint">
+              {project.liveUrl
+                ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+                : project.repoUrl
+                  ? project.repoUrl.replace(/^https?:\/\//, "")
+                  : project.title}
+            </span>
+          </div>
+          {mediaTag}
+          {project.image ? (
+            <button
+              type="button"
+              onClick={() => onPreview(project)}
+              className="block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
+              aria-label={`View ${project.title} screenshot larger`}
+            >
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                width={1280}
+                height={800}
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-[600ms] ease-[cubic-bezier(0.2,0.7,0.3,1)] hover:scale-[1.03]"
+              />
+            </button>
+          ) : (
+            <div className="flex aspect-[16/10] items-center justify-center" style={{ background: "linear-gradient(160deg, #140b0c, #0a0607)" }}><span className="font-mono text-sm text-faint">{project.title}</span></div>
+          )}
+        </div>
       </div>
 
       <div className="flex flex-col px-[30px] pb-[26px] pt-[30px] max-sm:px-5 max-sm:pb-[22px] max-sm:pt-6">
