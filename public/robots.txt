@@ -1,4 +1,18 @@
 User-agent: *
 Allow: /
 
+# AI assistants / answer engines welcome — facts also in /llms.txt and /portfolio.json
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://khalid-portfolio-lac.vercel.app/sitemap.xml

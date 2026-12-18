@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, StaticRouter, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { SideRail } from "@/components/SideRail";
 const DsaPlayground = lazy(() =>
@@ -23,6 +23,7 @@ import { CaseStudyDovira } from "@/components/CaseStudyDovira";
 import { CaseStudyRung } from "@/components/CaseStudyRung";
 import { CaseStudyPage } from "@/components/CaseStudyPage";
 import { ProofStrip } from "@/components/ProofStrip";
+import { Faq } from "@/components/Faq";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import { Intro } from "@/components/Intro";
 import { PrefsProvider } from "@/lib/prefs";
@@ -50,7 +51,7 @@ function ScrollManager() {
    emphasis copy only — never the order (reordering made the numbers
    run 4-before-3 while scrolling). Proof strip and showreel are
    unnumbered inserts. */
-function Home() {
+function Home({ server }: { server?: boolean }) {
   return (
     <main id="top">
       <Hero />
@@ -63,17 +64,19 @@ function Home() {
       <Skills />
       <Credentials />
       <Journey />
-      <Suspense fallback={null}>
-        <DsaPlayground />
-      </Suspense>
+      {!server && (
+        <Suspense fallback={null}>
+          <DsaPlayground />
+        </Suspense>
+      )}
+      <Faq />
       <Contact />
     </main>
   );
 }
 
-export default function App() {
-  return (
-    <BrowserRouter>
+export default function App({ url }: { url?: string }) {
+  const inner = (
       <PrefsProvider>
       <ToastProvider>
         <Intro />
@@ -84,21 +87,23 @@ export default function App() {
         <SideRail />
         <div className="shell">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home server={Boolean(url)} />} />
           <Route path="/case-study-dovira" element={<CaseStudyDovira />} />
           <Route path="/case-study-rung" element={<CaseStudyRung />} />
           <Route path="/case-study-devatlas" element={<CaseStudyPage study={CASE_STUDIES.devatlas} />} />
           <Route path="/case-study-swift-logistics" element={<CaseStudyPage study={CASE_STUDIES["swift-logistics"]} />} />
           <Route path="/case-study-mockmate" element={<CaseStudyPage study={CASE_STUDIES.mockmate} />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<Home server={Boolean(url)} />} />
         </Routes>
         <Footer />
         </div>
-        <Suspense fallback={null}>
-          <Assistant />
-        </Suspense>
+        {!url && (
+          <Suspense fallback={null}>
+            <Assistant />
+          </Suspense>
+        )}
       </ToastProvider>
       </PrefsProvider>
-    </BrowserRouter>
   );
+  return url ? <StaticRouter location={url}>{inner}</StaticRouter> : <BrowserRouter>{inner}</BrowserRouter>;
 }

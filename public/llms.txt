@@ -22,3 +22,9 @@ Languages: Python, Java, C, C++, JavaScript. Frontend: React 19, Tailwind CSS, V
 - Availability API (JSON, read-only): https://khalid-portfolio-lac.vercel.app/api/availability
 - Portfolio JSON: https://khalid-portfolio-lac.vercel.app/portfolio.json
 - Sitemap: https://khalid-portfolio-lac.vercel.app/sitemap.xml
+
+## FAQ
+- Who is Khalid Bin Masud? CSE student at Presidency University, Dhaka (B.Sc. 2025-2029), full-stack developer growing into AI/ML, building with React, FastAPI and Python.
+- Open to internships? Yes — Dhaka or remote (December 2026). Email khalidmasud22@gmail.com.
+- Strongest proof: DOVIRA v2.0.0 live with 689 tests; Rung live with ML predictor AUC 0.773; 1,181 automated tests across 4 projects (December 2026); 2 external contributor PRs merged (DOVIRA #18, Rung #6).
+- Based in Dhaka, Bangladesh (Asia/Dhaka). Resume: https://khalid-portfolio-lac.vercel.app/khalid-bin-masud-resume.pdf
