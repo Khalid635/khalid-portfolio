@@ -44,47 +44,46 @@ export function About() {
           <p className="m-0 text-[16.5px] text-soft">{t("aboutIntro")}</p>
         </Reveal>
 
-        <div className="grid items-start gap-10 lg:grid-cols-[280px_1fr] lg:gap-12">
+        <div className="grid items-start gap-10 lg:grid-cols-[340px_1fr] lg:gap-12">
           <Reveal>
-            <div className="relative w-[250px] max-w-[250px] max-lg:mx-auto">
-              <div
-                className="absolute -inset-[26px] -z-[1] rounded-[34px] blur-[18px]"
-                style={{ background: "radial-gradient(closest-side, rgba(238,52,40,0.42), transparent)" }}
-                aria-hidden="true"
-              />
-              <div className="relative overflow-hidden rounded-[26px] border-[3px] border-accent">
-                <img
-                  src="/images/asset-1.jpg"
-                  alt="Khalid Bin Masud — professional portrait in a navy suit and white shirt against a dark grey background, with a cinematic red tint"
-                  width={800}
-                  height={1000}
-                  loading="lazy"
-                  className="aspect-[4/5] max-h-[340px] w-full object-cover object-top saturate-[0.82] contrast-[1.07] brightness-[0.96]"
-                />
-                <span
-                  className="pointer-events-none absolute inset-0 rounded-[23px] mix-blend-soft-light"
-                  style={{
-                    background:
-                      "linear-gradient(160deg, rgba(238,52,40,0.36), rgba(238,52,40,0.12) 34%, rgba(255,150,110,0.22) 58%, rgba(226,44,34,0.20))",
-                  }}
-                  aria-hidden="true"
-                />
-                <span
-                  className="pointer-events-none absolute inset-0 rounded-[23px]"
-                  style={{ background: "linear-gradient(180deg, transparent 55%, rgba(5,6,14,0.55))" }}
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="relative z-[1] mt-[14px] flex flex-wrap justify-between gap-2.5">
-                <span className="chip bg-[rgba(13,16,34,0.85)]">
-                  <GraduationCap className="size-3.5" aria-hidden="true" />
-                  CSE ’25–’29
-                </span>
-                <span className="chip bg-[rgba(13,16,34,0.85)]">
-                  <Languages className="size-3.5" aria-hidden="true" />
-                  Bangla · English
-                </span>
-              </div>
+            <div className="relative mx-auto w-full max-w-[330px]">
+              <div className="absolute inset-0 translate-x-3 translate-y-3 border-2 border-accent" aria-hidden="true" />
+              <figure className="relative m-0 overflow-hidden rounded-[18px] border border-[rgba(255,120,110,0.22)] bg-[#120807] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+                <div className="bg-[radial-gradient(120%_90%_at_80%_0%,rgba(238,52,40,0.20),transparent_55%),linear-gradient(180deg,#1a0b08,#0d0505)] px-5 pt-5">
+                  <img
+                    src="/images/khalid-cream-suit.webp"
+                    alt="Khalid Bin Masud in a cream double-breasted suit, sliced studio portrait"
+                    width={640}
+                    height={740}
+                    loading="lazy"
+                    decoding="async"
+                    className="mx-auto aspect-[640/740] w-full max-w-[270px] object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
+                  />
+                </div>
+                <figcaption className="border-t border-[rgba(255,120,110,0.18)] px-6 py-5">
+                  <span className="block text-[22px] font-extrabold leading-tight text-ink">Khalid Bin Masud</span>
+                  <span className="mt-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-peach">
+                    Full-stack developer &middot; CSE, Dhaka
+                  </span>
+                  <a
+                    href="#contact"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13.5px] font-bold text-white no-underline transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <span className="size-2 rounded-full bg-emerald-300" aria-hidden="true" />
+                    Open to internships
+                  </a>
+                  <span className="mt-4 flex flex-wrap gap-2">
+                    <span className="chip bg-[rgba(13,16,34,0.85)]">
+                      <GraduationCap className="size-3.5" aria-hidden="true" />
+                      CSE &rsquo;25&ndash;&rsquo;29
+                    </span>
+                    <span className="chip bg-[rgba(13,16,34,0.85)]">
+                      <Languages className="size-3.5" aria-hidden="true" />
+                      Bangla &middot; English
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
             </div>
           </Reveal>
 
