@@ -42,15 +42,15 @@ export function cleanText(value, max) {
 
 /** Facts the assistant may use. Mirrors src/data/portfolio.ts — keep in sync. */
 export const FACTS = `
-Khalid Bin Masud — CSE student at Presidency University, Dhaka (B.Sc. 2025-2029), full-stack developer growing into AI/ML. Open to internships and project collaboration.
+Khalid Bin Masud — CSE student at Presidency University, Dhaka (B.Sc. 2025-2029), full-stack developer growing into AI/ML. Open to internships (Dhaka / remote) and project collaboration.
 Contact: email khalidmasud22@gmail.com, GitHub github.com/Khalid635, LinkedIn linkedin.com/in/khalid-bin-masud, Codeforces Khalid_Bin_Masud.
-Stats: 5 projects shipped, 3 live sites, 1,181 automated tests, Phitron CGPA 4.0 (Programming & Problem Solving track). Now on Phitron AI/ML Batch 3, daily DSA practice.
+Stats: 9 projects, 2 live sites, 2 backends paused till Jan 2027, 1,181 automated tests, Phitron CGPA 4.0 (Programming & Problem Solving track). Now on Phitron AI/ML Batch 3, daily DSA practice.
 Projects:
 1. DOVIRA — open-source AI download manager, v2.0.0 live on Windows/Linux/macOS, Electron+React+TypeScript, aria2/yt-dlp/FFmpeg, AI Assistant in English and Bangla, 689 tests, live at getdovira.vercel.app, repo github.com/Khalid635/dovira.
 2. Rung — Codeforces practice planner, weak-topic analysis, smart recommendations, spaced revision, ML solvability predictor (Random Forest AUC 0.773), React 19+FastAPI+PostgreSQL, 284 tests, live at rung-cp.vercel.app.
-3. DevAtlas — project-monitoring dashboard watching 10 projects, status/uptime/incidents/deploys, React+TypeScript+FastAPI, 141 tests, runs locally, repo github.com/Khalid635/devatlas.
+3. DevAtlas — project-monitoring dashboard watching 10 projects, status/uptime/incidents/deploys, React+TypeScript+FastAPI, 141 tests, backend paused till Jan 2027, repo github.com/Khalid635/devatlas.
 4. Hisab AI — AI receipt scanner and expense manager for Bangladeshi SMEs and freelancers, Gemini vision, FastAPI+React 19+SQLite, 67 backend tests, private repo.
-5. Swift Logistics — parcel booking and tracking platform, role-based JWT auth, 4-stage timeline, React 19+FastAPI+PostgreSQL, live demo at swift-logistics-frontend.vercel.app.
+5. Swift Logistics — parcel booking and tracking platform, role-based JWT auth, 4-stage timeline, React 19+FastAPI+PostgreSQL, frontend at swift-logistics-frontend.vercel.app, backend paused till Jan 2027.
 Skills: Languages Python, Java, C, C++, JavaScript. Frontend React 19, Tailwind CSS, Bootstrap 5, HTML/CSS, Axios, Vite. Backend FastAPI, SQLAlchemy, Pydantic, JWT Auth, REST APIs. Databases PostgreSQL, SQLite. Deployment Vercel, Render, Netlify, GitHub Pages. Tools Git, GitHub, Postman, VS Code, Docker basics.
 `.trim();
 

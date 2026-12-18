@@ -32,7 +32,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     image: "/images/devatlas.png",
     imageAlt: "DevAtlas overview — project status cards, uptime strips and response charts",
     repoUrl: "https://github.com/Khalid635/devatlas",
-    note: "Runs locally",
+    note: "Backend paused — free tier resets Jan 2027",
     stats: [
       { value: "8", label: "Batches shipped" },
       { value: "141", label: "Automated tests" },
@@ -88,16 +88,16 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "swift-logistics": {
     id: "swift-logistics",
     tag: "Case study — Swift Logistics",
-    title: "Swift Logistics — parcel booking & tracking, live.",
+    title: "Swift Logistics — parcel booking & tracking.",
     intro:
-      "A parcel booking and tracking platform with role-based access: admins approve users, staff manage parcels, and anyone can track a parcel by ID. Live demo on Vercel with a FastAPI backend on Render and Neon PostgreSQL.",
+      "A parcel booking and tracking platform with role-based access: admins approve users, staff manage parcels, and anyone can track a parcel by ID. Frontend on Vercel; the Render backend is paused until the free tier resets in January 2027, so live booking is temporarily unavailable — screenshots and this case study show the full flow.",
     image: "/images/asset-2.png",
     imageAlt: "Swift Logistics admin panel — parcel counts and the add-a-new-parcel form",
     liveUrl: "https://swift-logistics-frontend.vercel.app/",
-    liveLabel: "Live demo",
+    liveLabel: "Frontend (backend paused)",
     repoUrl: "https://github.com/Khalid635/Swift-logistics",
     stats: [
-      { value: "Live", label: "Vercel + Render" },
+      { value: "Paused", label: "Backend resets Jan 2027" },
       { value: "4", label: "Parcel timeline stages" },
       { value: "3", label: "Address hierarchy levels" },
       { value: "JWT", label: "Auth + bcrypt hashing" },
@@ -132,7 +132,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         heading: "Metrics",
         list: [
-          "Live demo anyone can open, with a public demo login on the project card",
+          "Frontend anyone can open; backend paused until Jan 2027 (free-tier reset), demo login returns with it",
           "4-stage tracking timeline, 3-level address hierarchy, CSV export",
         ],
       },

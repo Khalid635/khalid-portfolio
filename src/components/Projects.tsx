@@ -13,6 +13,20 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/Reveal";
 import { useToast } from "@/components/Toast";
 import { PROJECTS, type Project, type ProjectCategory } from "@/data/portfolio";
+import { usePrefs } from "@/lib/prefs";
+
+const STATUS_DOT: Record<Project["status"], string> = {
+  live: "bg-emerald-400", paused: "bg-amber-400", private: "bg-zinc-400",
+  local: "bg-sky-400", "in-development": "bg-violet-300", "open-source": "bg-zinc-300",
+};
+function StatusChip({ project }: { project: Project }) {
+  return (
+    <span className="chip self-center" title={project.statusLabel}>
+      <span className={`size-2 rounded-full ${STATUS_DOT[project.status]}`} aria-hidden="true" />
+      {project.statusLabel}
+    </span>
+  );
+}
 
 type Filter = "all" | ProjectCategory;
 
@@ -150,6 +164,10 @@ function ProjectCard({
           </div>
         )}
         <div className="mt-6 flex flex-wrap gap-2.5 border-t border-[rgba(255,120,110,0.15)] pt-5">
+          <StatusChip project={project} />
+          {project.videoUrl && (
+            <Button asChild size="sm" variant="outline"><a href={project.videoUrl}>Video walkthrough</a></Button>
+          )}
           {project.liveUrl && (
             <Button asChild size="sm" className="transition-transform duration-200 hover:-translate-y-px">
               <a href={project.liveUrl} target="_blank" rel="noopener">
@@ -234,6 +252,9 @@ function ArchiveCard({ project }: { project: Project }) {
           {host}
         </span>
       </div>
+      {!project.image && (
+        <div className="flex aspect-[16/9] items-center justify-center bg-[linear-gradient(160deg,#1d0d0e,#0a0607)]"><span className="font-display text-2xl font-extrabold text-white/85">{project.title}</span></div>
+      )}
       {project.image && (
         <img
           src={rapidSrc ?? project.image}
@@ -260,6 +281,10 @@ function ArchiveCard({ project }: { project: Project }) {
           ))}
         </div>
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
+          <StatusChip project={project} />
+          {project.videoUrl && (
+            <Button asChild size="sm" variant="outline"><a href={project.videoUrl}>Video</a></Button>
+          )}
           {project.liveUrl && (
             <Button asChild size="sm">
               <a href={project.liveUrl} target="_blank" rel="noopener">
@@ -300,7 +325,8 @@ export function Projects() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortMode>("impact");
 
-  const selected = PROJECTS.slice(0, 4);
+  const selected = ["dovira", "rung", "mockmate", "devatlas"].map((id) => PROJECTS.find((p) => p.id === id)!).filter(Boolean);
+  const { t } = usePrefs();
 
   const archive = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -330,15 +356,12 @@ export function Projects() {
       <span className="orb bottom-[120px] left-0 size-[120px] bg-[#ff6a55] opacity-[0.38]" aria-hidden="true" />
       <div className="wrap">
         <Reveal className="mb-12 max-w-[720px]">
-          <span className="sec-tag">02 — Selected projects</span>
+          <span className="sec-tag">{t("projectsTag")}</span>
           <h2 className="mb-3 mt-[14px] text-[clamp(32px,4.4vw,46px)] font-extrabold">
-            Platforms I&apos;ve
-            <br />
-            shipped.
+            {t("projectsTitle")}
           </h2>
           <p className="m-0 text-[16.5px] text-soft">
-            Ordered by impact — five real projects, not tutorial clones. Every claim below carries its
-            number: tests, batches, live links you can open right now.
+            Ordered by impact — nine real projects, not tutorial clones. Every claim carries its number, and every status is honest: live, paused, private or in development.
           </p>
         </Reveal>
 

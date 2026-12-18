@@ -1,4 +1,5 @@
 import { Target } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Reveal } from "@/components/Reveal";
 import { GOAL_POINTS, JOURNEY } from "@/data/portfolio";
 
@@ -18,6 +19,27 @@ export function Journey() {
           <p className="m-0 text-[16.5px] text-soft">
             In order — degree first, then shipped projects, then the AI/ML path I am on now.
           </p>
+        </Reveal>
+
+        <Reveal className="mb-10 rounded-3xl border border-[rgba(255,120,110,0.2)] bg-panel p-7">
+          <span className="sec-tag">Now · updated 18 December 2026</span>
+          <p className="mt-3 max-w-[72ch] text-[15.5px] text-soft">
+            University exams first. In parallel: Phitron AI/ML Batch 3 (AI Programming with Python),
+            MockMate quality gate before launch, and this portfolio — every status label on it is honest,
+            including the two backends paused until January 2027.
+          </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <Link to="/case-study-dovira" className="block rounded-2xl border border-[rgba(255,120,110,0.15)] bg-panel2 p-5 no-underline transition-colors hover:border-[rgba(255,120,110,0.4)]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-peach">Build log</span>
+              <b className="mt-1 block text-[17px] text-white">DOVIRA: when YouTube broke overnight</b>
+              <span className="mt-1 block text-[14px] text-soft">Self-healing yt-dlp updates, an aria2 connection bug caught by E2E tests, and 16 releases in the open.</span>
+            </Link>
+            <Link to="/case-study-rung" className="block rounded-2xl border border-[rgba(255,120,110,0.15)] bg-panel2 p-5 no-underline transition-colors hover:border-[rgba(255,120,110,0.4)]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-peach">Build log</span>
+              <b className="mt-1 block text-[17px] text-white">Rung: health 200, auth 500</b>
+              <span className="mt-1 block text-[14px] text-soft">A silent migration failure taught me DB-backed deploy probes — and honest ML evaluation (AUC 0.773 vs 0.683 forward).</span>
+            </Link>
+          </div>
         </Reveal>
 
         <div className="grid items-start gap-[52px] lg:grid-cols-[1fr_380px]">

@@ -1,7 +1,7 @@
 {
   "name": "Khalid Bin Masud",
-  "title": "Full-Stack Developer",
-  "summary": "CSE student at Presidency University, Dhaka (B.Sc. 2025-2029), building full-stack apps with React and FastAPI, growing into AI/ML. Open to internships.",
+  "title": "Full-Stack Developer & AI/ML Engineer",
+  "summary": "CSE student at Presidency University, Dhaka (B.Sc. 2025-2029), building full-stack apps with React and FastAPI, growing into AI/ML. Open to internships (Dhaka / remote).",
   "location": "Dhaka, Bangladesh",
   "email": "khalidmasud22@gmail.com",
   "url": "https://khalid-portfolio-lac.vercel.app/",
@@ -12,12 +12,13 @@
   },
   "stats": [
     {
-      "value": 5,
-      "label": "Projects shipped"
+      "value": 9,
+      "label": "Projects built"
     },
     {
-      "value": 3,
-      "label": "Live sites"
+      "value": 2,
+      "label": "Live sites",
+      "detail": "DOVIRA, Rung; Swift/DevAtlas backends paused till Jan 2027"
     },
     {
       "value": 1181,
@@ -167,7 +168,7 @@
       "Docker (basics)"
     ]
   },
-  "availability": "Open to internships and project collaboration. Contact by email.",
+  "availability": "Open to internships (Dhaka / remote) and project collaboration. Contact by email.",
   "machineReadable": {
     "llms": "https://khalid-portfolio-lac.vercel.app/llms.txt",
     "sitemap": "https://khalid-portfolio-lac.vercel.app/sitemap.xml"

@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: "Khalid Bin Masud",
-  title: "Khalid Bin Masud — Full-Stack Developer",
+  title: "Khalid Bin Masud — Full-Stack Developer & AI/ML Engineer",
   email: "khalidmasud22@gmail.com",
   github: "https://github.com/Khalid635",
   githubHandle: "github.com/Khalid635",
@@ -47,14 +47,14 @@ export const TERMINAL_COMMANDS: Record<string, string> = {
   skills:
     "Languages:  Python, Java, C, C++, JavaScript\nFrontend:   React 19, Tailwind CSS, Bootstrap 5, HTML/CSS, Axios, Vite\nBackend:    FastAPI, SQLAlchemy, Pydantic, JWT Auth, REST APIs\nDatabases:  PostgreSQL, SQLite\nDeployment: Vercel, Render, Netlify, GitHub Pages",
   projects:
-    "1. DOVIRA — open-source AI download manager (live: getdovira.vercel.app)\n2. Rung — Codeforces practice planner (live: rung-cp.vercel.app)\n3. DevAtlas — project-monitoring dashboard (8 batches, 141 tests)\n4. Hisab AI — AI receipt scanner & expense manager\n5. Swift Logistics — parcel booking & tracking (live demo)",
+    "1. DOVIRA — open-source AI download manager (live: getdovira.vercel.app)\n2. Rung — Codeforces practice planner (live: rung-cp.vercel.app)\n3. MockMate — AI mock interviews, BN+EN (private, in development)\n4. DevAtlas — project-monitoring dashboard (backend paused till Jan 2027)\n5. Swift Logistics — parcel booking & tracking (frontend live, backend paused till Jan 2027)\n+ Hisab AI, n8n automation, Expense Tracker API, Movie Collection API in the archive",
   contact:
     "Email:      khalidmasud22@gmail.com\nGitHub:     github.com/Khalid635\nLinkedIn:   linkedin.com/in/khalid-bin-masud\nCodeforces: codeforces.com/profile/Khalid_Bin_Masud",
 };
 
 export const STATS = [
-  { value: 5, label: "Projects shipped", sub: "Full-stack apps, built end to end" },
-  { value: 3, label: "Live sites", sub: "DOVIRA, Rung & Swift Logistics" },
+  { value: 9, label: "Projects built", sub: "Full-stack, AI & automation — end to end" },
+  { value: 2, label: "Live sites", sub: "DOVIRA & Rung (2 backends paused)" },
   { value: 1181, label: "Automated tests", sub: "DOVIRA 689 · Rung 284 · DevAtlas 141 · Hisab 67" },
   { value: "4.0", label: "Phitron CGPA", sub: "Programming & Problem Solving track" },
 ] as const;
@@ -92,6 +92,9 @@ export type Project = {
   repoUrl?: string;
   caseStudy?: boolean;
   note?: string;
+  status: "live" | "paused" | "private" | "local" | "in-development" | "open-source";
+  statusLabel: string;
+  videoUrl?: string;
   demoLogin?: { user: string; pass: string };
   categories: ProjectCategory[];
   alt?: boolean;
@@ -119,6 +122,7 @@ export const PROJECTS: Project[] = [
     liveLabel: "Live site",
     repoUrl: "https://github.com/Khalid635/dovira",
     caseStudy: true,
+    status: "live", statusLabel: "Live",
     categories: ["ai", "live", "opensource"],
   },
   {
@@ -141,6 +145,7 @@ export const PROJECTS: Project[] = [
     liveLabel: "Live app",
     repoUrl: "https://github.com/Khalid635/rung",
     caseStudy: true,
+    status: "live", statusLabel: "Live",
     categories: ["ai", "live"],
     alt: true,
   },
@@ -149,7 +154,7 @@ export const PROJECTS: Project[] = [
     title: "DevAtlas",
     kind: "Full Stack · Monitoring",
     description:
-      "Project-monitoring dashboard that watches my 10 projects around the clock — live status, response graphs, incidents, deploys and commits in one place, plus a local agent that reports laptop services honestly (\"Laptop off\", not a false alarm).",
+      "Project-monitoring dashboard that watches my 10 projects (screenshot from an earlier 15-project setup) around the clock — live status, response graphs, incidents, deploys and commits in one place, plus a local agent that reports laptop services honestly (\"Laptop off\", not a false alarm).",
     features: [
       "Status engine: polling with cold-start retry, 90-day uptime strips, slow-threshold alerts",
       "Detail pages: response graphs (24h/7d/30d), incident history, GitHub commit sync",
@@ -163,7 +168,8 @@ export const PROJECTS: Project[] = [
     metrics: ["8 batches", "141 tests", "10 projects monitored", "Lighthouse 93/100/100"],
     repoUrl: "https://github.com/Khalid635/devatlas",
     caseStudy: true,
-    note: "Runs locally",
+    note: "Backend paused — free tier resets Jan 2027",
+    status: "paused", statusLabel: "Backend paused · Jan 2027", videoUrl: "#showreel",
     categories: ["opensource"],
   },
   {
@@ -184,13 +190,14 @@ export const PROJECTS: Project[] = [
     mediaTag: "Landing page",
     metrics: ["67 backend tests", "200 scans/month quota", "SteadFast · Pathao · RedX read-only"],
     note: "Private repo",
+    status: "private", statusLabel: "Private repo",
     categories: ["ai"],
     alt: true,
   },
   {
     id: "swift-logistics",
     title: "Swift Logistics",
-    kind: "Full Stack · Live demo",
+    kind: "Full Stack · Demo (backend paused)",
     description:
       "Parcel booking & tracking platform — admins approve users, staff manage parcels, anyone can track by ID.",
     features: [
@@ -202,14 +209,88 @@ export const PROJECTS: Project[] = [
     image: "/images/asset-2.png",
     imageAlt:
       "Swift Logistics admin panel in full — parcel counts and the complete add-a-new-parcel form",
-    mediaTag: "Featured · Live demo",
-    metrics: ["Live on Vercel + Render", "Neon PostgreSQL", "4-stage parcel timeline"],
+    mediaTag: "Featured · Backend paused",
+    metrics: ["Frontend on Vercel", "Backend paused — resets Jan 2027", "Neon PostgreSQL", "4-stage parcel timeline"],
     liveUrl: "https://swift-logistics-frontend.vercel.app/",
-    liveLabel: "Live demo",
+    liveLabel: "Frontend (backend paused)",
+    status: "paused", statusLabel: "Backend paused · Jan 2027", videoUrl: "#showreel",
     repoUrl: "https://github.com/Khalid635/Swift-logistics",
     caseStudy: true,
     demoLogin: { user: "user@swiftlogistics.com", pass: "user12345" },
     categories: ["live"],
+  },
+  {
+    id: "mockmate",
+    title: "MockMate",
+    kind: "AI Product · In development",
+    description:
+      "AI mock-interview product for Bangladeshi job seekers — practice interviews in Bangla and English, bring-your-own-key (BYOK) support complete, planned local pricing ৳499–1,999 via bKash/Nagad. Private repo, not launched yet — no public link until it passes its quality gate.",
+    features: [
+      "Bangla + English interviews as a first-class feature",
+      "BYOK: encrypted own-key storage, masked last-4, one-click delete",
+      "Scroll-animated landing page rebuilt December 2026",
+    ],
+    stack: ["React", "FastAPI", "Gemini", "PostgreSQL"],
+    image: null,
+    imageAlt: "MockMate — AI mock interviews in Bangla and English (in development)",
+    mediaTag: "AI · In development",
+    metrics: ["60 backend tests", "BYOK complete", "৳499–1,999 planned"],
+    caseStudy: true,
+    note: "Private repo · in development",
+    status: "in-development", statusLabel: "In development",
+    categories: ["ai"],
+    alt: true,
+  },
+  {
+    id: "n8n-automation",
+    title: "n8n E-commerce Automation",
+    kind: "Automation · Client workflow",
+    description:
+      "Self-hosted n8n automation for a Bangladeshi jewelry shop: order intake, WhatsApp confirmations, PDF invoices, owner summaries and COD follow-up reminders — five workflows, four active, running locally with a WhatsApp CRM.",
+    features: [
+      "Order intake → save → WhatsApp confirmation → PDF invoice → owner notify",
+      "Daily owner summary and COD pending-order reminders",
+      "WhatsApp CRM with order-status bridge",
+    ],
+    stack: ["n8n", "WhatsApp API", "Supabase", "Webhooks"],
+    image: null,
+    imageAlt: "n8n e-commerce automation workflows",
+    mediaTag: "Automation · Local",
+    metrics: ["5 workflows · 4 active", "Order-to-invoice automated"],
+    note: "Runs locally for client",
+    status: "local", statusLabel: "Runs locally",
+    categories: ["ai"],
+  },
+  {
+    id: "expense-tracker-api",
+    title: "Expense Tracker API",
+    kind: "Backend · REST API",
+    description:
+      "REST API for tracking personal expenses — an early backend build (September 2026) that taught me API design, auth and database modelling before the bigger platforms.",
+    features: ["Expense CRUD with categories", "JWT-secured endpoints"],
+    stack: ["FastAPI", "Python", "PostgreSQL"],
+    image: null,
+    imageAlt: "Expense Tracker API",
+    mediaTag: "API · Open source",
+    repoUrl: "https://github.com/Khalid635/expense-tracker-api",
+    status: "open-source", statusLabel: "Open source",
+    categories: ["opensource"],
+    alt: true,
+  },
+  {
+    id: "movie-collection-api",
+    title: "Movie Collection API",
+    kind: "Backend · REST API",
+    description:
+      "REST API for managing a personal movie collection — an early backend build (August 2026), part of the path from console programs to production APIs.",
+    features: ["Movie collection CRUD", "RESTful design with validation"],
+    stack: ["FastAPI", "Python", "SQLite"],
+    image: null,
+    imageAlt: "Movie Collection API",
+    mediaTag: "API · Open source",
+    repoUrl: "https://github.com/Khalid635/Movie-Collection-API",
+    status: "open-source", statusLabel: "Open source",
+    categories: ["opensource"],
   },
 ];
 
@@ -225,13 +306,18 @@ export const SKILL_GROUPS = [
     title: "Backend",
     items: ["FastAPI", "SQLAlchemy", "Pydantic", "JWT Auth", "REST APIs", "yt-dlp · FFmpeg"],
   },
-  { n: "04", title: "Databases", items: ["PostgreSQL", "SQLite"] },
   {
-    n: "05",
+    n: "04",
+    title: "AI / ML",
+    items: ["Python ML", "pandas", "scikit-learn", "Random Forest (AUC 0.773)", "Gemini API", "Kaggle"],
+  },
+  { n: "05", title: "Databases", items: ["PostgreSQL", "SQLite"] },
+  {
+    n: "06",
     title: "Deployment",
     items: ["Vercel", "Render", "Netlify", "GitHub Pages"],
   },
-  { n: "06", title: "Tools", items: ["Git", "GitHub", "Postman", "VS Code", "Docker (basics)"] },
+  { n: "07", title: "Tools", items: ["Git", "GitHub", "Postman", "VS Code", "Docker (basics)"] },
 ] as const;
 
 export const JOURNEY = [
@@ -247,8 +333,8 @@ export const JOURNEY = [
   },
   {
     when: "2026",
-    title: "Five projects built & shipped",
-    text: "Swift Logistics, DOVIRA and Rung are live on Vercel & Render. DevAtlas monitors all of them, and Hisab AI is the newest build.",
+    title: "Projects built & shipped",
+    text: "DOVIRA and Rung are live. Swift Logistics and DevAtlas frontends are up with backends paused until the free tier resets in January 2027 — labelled honestly on every card. MockMate is in development.",
   },
   {
     when: "NOW — LATE 2026",

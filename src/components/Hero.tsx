@@ -142,6 +142,11 @@ export function Hero() {
               <Button asChild size="lg" variant="outline" className="transition-transform duration-200 hover:-translate-y-0.5">
                 <a href="#contact">Let&apos;s work together</a>
               </Button>
+              {/* Résumé slot: ready for /resume.pdf once Khalid supplies it —
+                  disabled honestly until then, never a dead link. */}
+              <Button size="lg" variant="ghost" disabled aria-disabled="true" title="Résumé PDF will be added here">
+                {t("resumeSoon")}
+              </Button>
             </div>
             <div className="he he7 mt-[26px]">
               <span className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-faint">{t("visitingAs")}</span>
@@ -202,7 +207,7 @@ export function Hero() {
               />
             </div>
             <a
-              href="https://swift-logistics-frontend.vercel.app/"
+              href="https://getdovira.vercel.app"
               target="_blank"
               rel="noopener"
               className="mt-8 block border border-[rgba(255,120,110,0.32)] border-t-[3px] border-t-accent bg-gradient-to-b from-panel2 to-panel px-5 pb-5 pt-[18px] no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-[rgba(255,120,110,0.55)]"
@@ -215,13 +220,12 @@ export function Hero() {
                   ↗
                 </span>
               </span>
-              <b className="mt-[7px] block font-display text-[23px] leading-[1.15]">Swift Logistics</b>
+              <b className="mt-[7px] block font-display text-[23px] leading-[1.15]">DOVIRA v2.0.0</b>
               <span className="mt-[5px] block text-[14.5px] text-soft">
-                Role-based parcel booking &amp; tracking platform — admins approve users, staff manage parcels,
-                anyone can track by ID.
+                Open-source AI download manager — 689 tests, 16 releases, Windows/Linux/macOS, Bangla + English AI assistant.
               </span>
               <span className="mt-[11px] block font-mono text-[11.5px] tracking-[0.08em] text-faint">
-                REACT 19 · FASTAPI · POSTGRESQL · JWT
+                ELECTRON · REACT · TYPESCRIPT · ARIA2
               </span>
             </a>
           </div>

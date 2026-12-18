@@ -8,6 +8,7 @@ const ROW_NOTES: Record<string, string> = {
   Languages: "Daily DSA in C++, product code in Python & JavaScript.",
   Frontend: "Production React interfaces that stay fast and accessible.",
   Backend: "APIs with auth, validation and rate limits — built to hold up.",
+  "AI / ML": "Shipped ML in Rung (Random Forest AUC 0.773); Phitron AI/ML Batch 3 + Kaggle practice.",
   Databases: "Relational data with migrations, RLS and honest probes.",
   Deployment: "Free-tier shipping: Vercel frontends, Render backends.",
   Tools: "The everyday kit behind every project above.",

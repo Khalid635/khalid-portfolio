@@ -474,7 +474,7 @@ export function Assistant() {
           type="button"
           onClick={() => { unlockAudio(); setOpen(true); }}
           aria-label="Ask Khalid's AI assistant"
-          className="fixed bottom-[18px] left-[18px] z-50 flex cursor-pointer items-center gap-2 rounded-full bg-accent py-3 pl-4 pr-5 text-sm font-extrabold text-white shadow-[0_14px_34px_rgba(238,52,40,0.45)] transition-transform duration-200 hover:-translate-y-0.5 min-[1280px]:left-[250px]"
+          className="fixed bottom-[max(14px,env(safe-area-inset-bottom))] right-[14px] z-40 flex cursor-pointer items-center gap-1.5 rounded-full bg-accent/95 px-3.5 py-2.5 text-[13px] font-extrabold text-white shadow-[0_10px_26px_rgba(238,52,40,0.4)] transition-transform duration-200 hover:-translate-y-0.5 min-[1280px]:bottom-[18px] min-[1280px]:left-[250px] min-[1280px]:right-auto min-[1280px]:px-5 min-[1280px]:py-3 min-[1280px]:text-sm"
         >
           <Bot className="size-5" aria-hidden="true" />
           {t("askAi")}

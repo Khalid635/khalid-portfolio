@@ -94,12 +94,12 @@ export const MODE_PROMPTS: Record<VisitorMode, string[]> = {
    Copy drafted for Khalid's approval — natural spoken Bangla, not literal. */
 export const STRINGS = {
   en: {
-    openTo: "Open to internships & opportunities",
+    openTo: "Open to internships · Dhaka / remote · CSE student, Presidency University",
     hello: "Hello, I'm",
-    roleLine: "FULL-STACK DEVELOPER · CSE STUDENT — DHAKA, BANGLADESH",
+    roleLine: "FULL-STACK DEVELOPER & AI/ML ENGINEER · CSE STUDENT — DHAKA, BANGLADESH",
     heroTitleA: "I build ",
-    heroTitleB: "full-stack apps",
-    heroTitleC: " with React & FastAPI.",
+    heroTitleB: "full-stack + AI/ML products",
+    heroTitleC: " with React, FastAPI & Python.",
     alsoExploring: "Also exploring",
     heroPara:
       "Computer Science & Engineering student at Presidency University, Dhaka, learning by shipping: a role-based logistics platform live on Vercel, an open-source AI download manager, and JWT-secured REST APIs — database to deployment, end to end.",
@@ -120,15 +120,20 @@ export const STRINGS = {
     contactPara:
       "I'm looking for an internship or a project collaborator. Send a message and I'll reply by email — or find me on GitHub and LinkedIn.",
     copyEmail: "Copy email",
+    projectsTag: "02 — Selected projects", projectsTitle: "Platforms I've shipped.",
+    activityTag: "03 — GitHub activity", activityTitle: "Shipping, week after week.",
+    skillsTag: "04 — Skills", skillsTitle: "The toolbox behind the projects above.",
+    credentialsTag: "05 — Credentials & practice", credentialsTitle: "Certified foundations, practised daily.",
+    journeyTag: "06 — Journey", nowTitle: "Now", resumeSoon: "Résumé PDF — coming soon",
     askAi: "Ask AI",
     assistantPlaceholder: "Ask about projects, skills…",
     assistantGreeting:
       "Hi, I'm Khalid's portfolio assistant. Ask me about his projects, skills or how to reach him — by text, or tap the mic and talk.",
   },
   bn: {
-    openTo: "ইন্টার্নশিপ ও কাজের সুযোগের জন্য খোলা আছি",
+    openTo: "ইন্টার্নশিপের জন্য খোলা · ঢাকা / রিমোট · CSE শিক্ষার্থী, প্রেসিডেন্সি ইউনিভার্সিটি",
     hello: "হ্যালো, আমি",
-    roleLine: "ফুল-স্ট্যাক ডেভেলপার · CSE শিক্ষার্থী — ঢাকা, বাংলাদেশ",
+    roleLine: "ফুল-স্ট্যাক ডেভেলপার ও AI/ML ইঞ্জিনিয়ার · CSE শিক্ষার্থী — ঢাকা, বাংলাদেশ",
     heroTitleA: "আমি React ও FastAPI দিয়ে ",
     heroTitleB: "ফুল-স্ট্যাক অ্যাপ",
     heroTitleC: " বানাই।",
@@ -152,6 +157,11 @@ export const STRINGS = {
     contactPara:
       "আমি ইন্টার্নশিপ অথবা প্রজেক্টে সহযোগিতার সুযোগ খুঁজছি। মেসেজ পাঠান, ইমেইলে উত্তর দেব — অথবা GitHub ও LinkedIn-এ খুঁজে নিন।",
     copyEmail: "ইমেইল কপি করুন",
+    projectsTag: "০২ — নির্বাচিত প্রজেক্ট", projectsTitle: "যা যা বানিয়ে প্রকাশ করেছি।",
+    activityTag: "০৩ — GitHub কার্যকলাপ", activityTitle: "প্রতি সপ্তাহে নতুন কিছু।",
+    skillsTag: "০৪ — স্কিল", skillsTitle: "উপরের প্রজেক্টগুলোর পেছনের টুলবক্স।",
+    credentialsTag: "০৫ — সার্টিফিকেট ও অনুশীলন", credentialsTitle: "সার্টিফাইড ভিত্তি, প্রতিদিনের অনুশীলন।",
+    journeyTag: "০৬ — যাত্রা", nowTitle: "এখন", resumeSoon: "রেজুমে PDF — শীঘ্রই আসছে",
     askAi: "AI-কে জিজ্ঞেস করুন",
     assistantPlaceholder: "প্রজেক্ট, স্কিল নিয়ে জিজ্ঞেস করুন…",
     assistantGreeting:

@@ -6,7 +6,7 @@ import { SITE } from "@/data/portfolio";
 
 const CP_STATS = [
   { value: "28", label: "Problems solved" },
-  { value: "4 days", label: "Longest streak" },
+  { value: "9/41", label: "DSA contest placement" },
   { value: "C++", label: "Main language" },
 ] as const;
 
