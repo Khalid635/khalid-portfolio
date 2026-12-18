@@ -142,10 +142,11 @@ export function Hero() {
               <Button asChild size="lg" variant="outline" className="transition-transform duration-200 hover:-translate-y-0.5">
                 <a href="#contact">Let&apos;s work together</a>
               </Button>
-              {/* Résumé slot: ready for /resume.pdf once Khalid supplies it —
-                  disabled honestly until then, never a dead link. */}
-              <Button size="lg" variant="ghost" disabled aria-disabled="true" title="Résumé PDF will be added here">
-                {t("resumeSoon")}
+              {/* Résumé PDF supplied by Khalid (public/khalid-bin-masud-resume.pdf). */}
+              <Button asChild size="lg" variant="ghost" className="transition-transform duration-200 hover:-translate-y-0.5">
+                <a href="/khalid-bin-masud-resume.pdf" download>
+                  {lang === "bn" ? "রেজুমে PDF ডাউনলোড" : "Download résumé PDF"}
+                </a>
               </Button>
             </div>
             <div className="he he7 mt-[26px]">
