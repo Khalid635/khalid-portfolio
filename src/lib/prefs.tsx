@@ -78,7 +78,7 @@ export const MODE_PROMPTS: Record<VisitorMode, string[]> = {
   ],
   client: [
     "What has Khalid built?",
-    "Show me Swift Logistics",
+    "Show me Rung",
     "Can he build a full-stack app?",
     "How do I contact him?",
   ],
@@ -102,7 +102,7 @@ export const STRINGS = {
     heroTitleC: " with React, FastAPI & Python.",
     alsoExploring: "Also exploring",
     heroPara:
-      "Computer Science & Engineering student at Presidency University, Dhaka, learning by shipping: a role-based logistics platform live on Vercel, an open-source AI download manager, and JWT-secured REST APIs — database to deployment, end to end.",
+      "Computer Science & Engineering student at Presidency University, Dhaka, learning by shipping: an open-source AI download manager, a Codeforces practice planner with an ML predictor, and JWT-secured REST APIs — database to deployment, end to end.",
     viewProjects: "View my projects",
     workTogether: "Let's work together",
     visitingAs: "I'm visiting as a",

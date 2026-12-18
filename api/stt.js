@@ -39,7 +39,7 @@ export default async function handler(req, res) {
     // Vocabulary prompt: names Whisper otherwise mangles.
     form.append(
       "prompt",
-      "Khalid Bin Masud, DOVIRA, Rung, DevAtlas, Hisab AI, Swift Logistics, MockMate, FastAPI, Codeforces, Presidency University, Phitron, internship, portfolio.",
+      "Khalid Bin Masud, DOVIRA, Rung, DevAtlas, Hisab AI, FastAPI, Codeforces, Presidency University, Phitron, internship, portfolio.",
     );
     form.append("temperature", "0");
     const upstream = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {

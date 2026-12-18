@@ -12,13 +12,13 @@
   },
   "stats": [
     {
-      "value": 9,
+      "value": 4,
       "label": "Projects built"
     },
     {
       "value": 2,
       "label": "Live sites",
-      "detail": "DOVIRA, Rung; Swift/DevAtlas backends paused till Jan 2027"
+      "detail": "DOVIRA, Rung; DevAtlas backend paused till Jan 2027"
     },
     {
       "value": 1181,
@@ -107,24 +107,6 @@
       "metrics": [
         "67 backend tests"
       ]
-    },
-    {
-      "id": "swift-logistics",
-      "title": "Swift Logistics",
-      "kind": "Full Stack, Live demo",
-      "description": "Parcel booking and tracking platform: admins approve users, staff manage parcels, anyone can track by ID.",
-      "stack": [
-        "React 19",
-        "FastAPI",
-        "PostgreSQL",
-        "JWT"
-      ],
-      "metrics": [
-        "Live on Vercel + Render",
-        "Neon PostgreSQL"
-      ],
-      "liveUrl": "https://swift-logistics-frontend.vercel.app/",
-      "repoUrl": "https://github.com/Khalid635/Swift-logistics"
     }
   ],
   "skills": {

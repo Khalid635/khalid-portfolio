@@ -77,7 +77,6 @@ export function ProofStrip() {
             {" · "}
             <a className="font-bold text-soft underline decoration-[rgba(255,120,110,0.4)] underline-offset-4 hover:text-white" href="https://rung-cp.vercel.app" target="_blank" rel="noopener">Rung</a>
             {" · "}
-            <a className="font-bold text-soft underline decoration-[rgba(255,120,110,0.4)] underline-offset-4 hover:text-white" href="https://swift-logistics-frontend.vercel.app/" target="_blank" rel="noopener">Swift Logistics (backend paused)</a>
             {" — case studies: "}
             <Link className="font-bold text-soft underline decoration-[rgba(255,120,110,0.4)] underline-offset-4 hover:text-white" to="/case-study-dovira">DOVIRA</Link>
             {" · "}
@@ -85,9 +84,7 @@ export function ProofStrip() {
             {" · "}
             <Link className="font-bold text-soft underline decoration-[rgba(255,120,110,0.4)] underline-offset-4 hover:text-white" to="/case-study-devatlas">DevAtlas</Link>
             {" · "}
-            <Link className="font-bold text-soft underline decoration-[rgba(255,120,110,0.4)] underline-offset-4 hover:text-white" to="/case-study-swift-logistics">Swift</Link>
             {" · "}
-            <Link className="font-bold text-soft underline decoration-[rgba(255,120,110,0.4)] underline-offset-4 hover:text-white" to="/case-study-mockmate">MockMate</Link>
           </p>
         </Reveal>
       </div>

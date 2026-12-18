@@ -53,7 +53,7 @@ function ProjectCard({
   const { copy } = useToast();
   const mediaTag = (
     <span className="chip absolute right-[10px] top-[6px] z-[2] bg-[rgba(13,16,34,0.85)]">
-      {project.id === "dovira" || project.id === "swift-logistics" ? (
+      {project.id === "dovira" ? (
         <Star className="size-3 fill-current" aria-hidden="true" />
       ) : null}
       {project.mediaTag}
@@ -325,7 +325,7 @@ export function Projects() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortMode>("impact");
 
-  const selected = ["dovira", "rung", "mockmate", "devatlas"].map((id) => PROJECTS.find((p) => p.id === id)!).filter(Boolean);
+  const selected = ["dovira", "rung", "devatlas", "hisab-ai"].map((id) => PROJECTS.find((p) => p.id === id)!).filter(Boolean);
   const { t } = usePrefs();
 
   const archive = useMemo(() => {
@@ -361,7 +361,7 @@ export function Projects() {
             {t("projectsTitle")}
           </h2>
           <p className="m-0 text-[16.5px] text-soft">
-            Ordered by impact — nine real projects, not tutorial clones. Every claim carries its number, and every status is honest: live, paused, private or in development.
+            Ordered by impact - four real projects, not tutorial clones. Every claim carries its number, and every status is honest: live, paused or private.
           </p>
         </Reveal>
 

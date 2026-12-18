@@ -91,8 +91,6 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     title: "Swift Logistics — parcel booking & tracking.",
     intro:
       "A parcel booking and tracking platform with role-based access: admins approve users, staff manage parcels, and anyone can track a parcel by ID. Frontend on Vercel; the Render backend is paused until the free tier resets in January 2027, so live booking is temporarily unavailable — screenshots and this case study show the full flow.",
-    image: "/images/asset-2.png",
-    imageAlt: "Swift Logistics admin panel — parcel counts and the add-a-new-parcel form",
     liveUrl: "https://swift-logistics-frontend.vercel.app/",
     liveLabel: "Frontend (backend paused)",
     repoUrl: "https://github.com/Khalid635/Swift-logistics",

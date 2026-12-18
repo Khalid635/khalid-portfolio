@@ -25,8 +25,8 @@ export function Journey() {
           <span className="sec-tag">Now · updated 18 December 2026</span>
           <p className="mt-3 max-w-[72ch] text-[15.5px] text-soft">
             University exams first. In parallel: Phitron AI/ML Batch 3 (AI Programming with Python),
-            MockMate quality gate before launch, and this portfolio — every status label on it is honest,
-            including the two backends paused until January 2027.
+            and this portfolio — every status label on it is honest,
+            including the DevAtlas backend paused until January 2027.
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <Link to="/case-study-dovira" className="block rounded-2xl border border-[rgba(255,120,110,0.15)] bg-panel2 p-5 no-underline transition-colors hover:border-[rgba(255,120,110,0.4)]">

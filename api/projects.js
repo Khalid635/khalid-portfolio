@@ -7,8 +7,6 @@ const PROJECTS = [
   { id: "rung", title: "Rung", kind: "Codeforces practice planner with ML predictor", stack: ["React 19", "FastAPI", "PostgreSQL", "scikit-learn", "Gemini"], metrics: { tests: 284, randomForestAuc: 0.773 }, liveUrl: "https://rung-cp.vercel.app", repoUrl: "https://github.com/Khalid635/rung", caseStudy: "/case-study-rung" },
   { id: "devatlas", title: "DevAtlas", kind: "Project-monitoring dashboard", stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Recharts"], metrics: { tests: 141, batches: 8, projectsMonitored: 10 }, repoUrl: "https://github.com/Khalid635/devatlas", caseStudy: "/case-study-devatlas", note: "Runs locally" },
   { id: "hisab-ai", title: "Hisab AI", kind: "AI receipt scanner and expense manager", stack: ["FastAPI", "React 19", "SQLite", "Gemini", "JWT"], metrics: { backendTests: 67 }, note: "Private repo" },
-  { id: "swift-logistics", title: "Swift Logistics", kind: "Parcel booking and tracking platform", stack: ["React 19", "FastAPI", "PostgreSQL", "JWT"], liveUrl: "https://swift-logistics-frontend.vercel.app/", repoUrl: "https://github.com/Khalid635/Swift-logistics", caseStudy: "/case-study-swift-logistics" },
-  { id: "mockmate", title: "MockMate", kind: "AI mock interviews for Bangladesh (in development)", stack: [], metrics: { tests: 60 }, caseStudy: "/case-study-mockmate", note: "Private repo, in development" },
 ];
 
 export default function handler(req, res) {

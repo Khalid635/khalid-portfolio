@@ -59,7 +59,7 @@ function localAnswer(raw: string): Msg {
   if (has("প্রজেক্ট", "কাজ", "project", "built", "build", "shipped", "work", "portfolio", "app")) {
     return {
       role: "assistant",
-      text: `Khalid has shipped ${PROJECTS.length} projects: ${PROJECTS.map((p) => p.title).join(", ")}. DOVIRA, Rung and Swift Logistics are live — ask me about any of them by name.`,
+      text: `Khalid has shipped ${PROJECTS.length} projects: ${PROJECTS.map((p) => p.title).join(", ")}. DOVIRA and Rung are live — ask me about any of them by name.`,
       actions: [{ label: "Browse projects", section: "projects" }],
     };
   }

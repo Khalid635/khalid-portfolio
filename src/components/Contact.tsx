@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUp, Copy, Globe, Mail, Swords } from "lucide-react";
+import { ArrowUp, Copy, Download, Globe, Mail, Swords } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/Reveal";
@@ -41,6 +41,12 @@ export function Contact() {
             >
               <Copy className="size-4" aria-hidden="true" />
               {t("copyEmail")}
+            </Button>
+            <Button asChild size="lg" variant="outline" className="transition-transform duration-200 hover:-translate-y-0.5">
+              <a href="/khalid-bin-masud-resume.pdf" download>
+                <Download className="size-4" aria-hidden="true" />
+                Resume (PDF)
+              </a>
             </Button>
           </div>
           <div className="mt-[26px] flex flex-wrap justify-center gap-2.5">
@@ -161,7 +167,7 @@ export function Footer() {
               Khalid Bin Masud <span className="font-mono text-[12px] font-normal text-faint">/ Dhaka</span>
             </span>
             <p className="mt-3 max-w-[42ch] text-[13.8px] leading-relaxed text-faint">
-              9 projects · 1,181 automated tests · 2 live sites (2 backends paused till Jan 2027). Every project above was designed,
+              4 projects · 1,181 automated tests · 2 live sites (DevAtlas backend paused till Jan 2027). Every project above was designed,
               built, tested and deployed by me — database to deployment, end to end.
             </p>
           </div>

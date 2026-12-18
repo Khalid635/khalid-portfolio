@@ -55,12 +55,12 @@ export function Showreel() {
         <Reveal className="mb-12 max-w-[720px]">
           <span className="sec-tag">Showreel</span>
           <h2 className="mb-3 mt-[14px] text-[clamp(32px,4.4vw,46px)] font-extrabold">
-            Five projects,
+            Four projects,
             <br />
             twenty seconds.
           </h2>
           <p className="m-0 text-[16.5px] text-soft">
-            A quick tour of the shipped work — DOVIRA, Rung, DevAtlas, Hisab AI and Swift Logistics.
+            A quick tour of the shipped work — DOVIRA, Rung, DevAtlas and Hisab AI.
           </p>
         </Reveal>
         <Reveal>
