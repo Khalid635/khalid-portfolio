@@ -52,7 +52,7 @@ export function About() {
                 <div className="bg-[radial-gradient(120%_90%_at_80%_0%,rgba(238,52,40,0.20),transparent_55%),linear-gradient(180deg,#1a0b08,#0d0505)] px-5 pt-5">
                   <img
                     src="/images/khalid-cream-suit.webp"
-                    alt="Khalid Bin Masud in a cream double-breasted suit, sliced studio portrait"
+                    alt="Khalid Bin Masud in a cream double-breasted suit, studio portrait"
                     width={640}
                     height={740}
                     loading="lazy"
