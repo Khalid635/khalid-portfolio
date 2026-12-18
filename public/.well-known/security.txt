@@ -1,0 +1,4 @@
+Contact: mailto:khalidmasud22@gmail.com
+Expires: 2027-12-19T00:00:00.000Z
+Preferred-Languages: en, bn
+Canonical: https://khalid-portfolio-lac.vercel.app/.well-known/security.txt

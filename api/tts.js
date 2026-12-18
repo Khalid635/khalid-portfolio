@@ -1,5 +1,5 @@
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
-import { cleanText, json, methodGuard, rateLimited } from "./_lib.js";
+import { cleanText, json, methodGuard, originGuard, rateLimited } from "./_lib.js";
 
 // POST /api/tts { text, lang?: "en"|"bn" } -> audio/mpeg
 // Microsoft Edge neural voices (en-US-AriaNeural / bn-BD-PradeepNeural)
@@ -7,6 +7,7 @@ import { cleanText, json, methodGuard, rateLimited } from "./_lib.js";
 // credits. Server-side only. Bangla voice falls back to Aria on failure.
 export default async function handler(req, res) {
   if (!methodGuard(req, res)) return;
+  if (!originGuard(req, res)) return;
   if (rateLimited(req, "tts", 20, 60_000)) {
     return json(res, 429, { error: "rate_limited" });
   }

@@ -1,10 +1,11 @@
-import { FACTS, actionsFor, cleanText, json, methodGuard, rateLimited } from "./_lib.js";
+import { FACTS, actionsFor, cleanText, json, methodGuard, originGuard, rateLimited } from "./_lib.js";
 
 // POST /api/chat { message, history? } -> { reply, actions }
 // Groq free tier. Without GROQ_API_KEY returns 503 and the client answers
 // locally from portfolio data — the site never breaks.
 export default async function handler(req, res) {
   if (!methodGuard(req, res)) return;
+  if (!originGuard(req, res)) return;
   if (rateLimited(req, "chat", 20, 60_000)) {
     return json(res, 429, { error: "rate_limited" });
   }

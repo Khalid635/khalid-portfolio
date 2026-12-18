@@ -1,4 +1,4 @@
-import { json, methodGuard, rateLimited } from "./_lib.js";
+import { json, methodGuard, originGuard, rateLimited } from "./_lib.js";
 
 // POST /api/stt { audio: base64, mime } -> { text }
 // Groq Whisper free tier. Client caps recording at 30s; server caps size.
@@ -12,6 +12,7 @@ export default async function handler(req, res) {
     return json(res, 200, { configured: Boolean(process.env.GROQ_API_KEY) });
   }
   if (!methodGuard(req, res)) return;
+  if (!originGuard(req, res)) return;
   if (rateLimited(req, "stt", 10, 60_000)) {
     return json(res, 429, { error: "rate_limited" });
   }

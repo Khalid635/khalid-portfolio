@@ -6,8 +6,11 @@ const buckets = new Map();
 
 /** Simple per-IP fixed-window rate limit (per warm instance). */
 export function rateLimited(req, key, limit, windowMs) {
+  // Prefer Vercel's trusted client-IP headers; x-forwarded-for is
+  // client-spoofable and would let attackers rotate rate-limit buckets.
   const ip =
-    (req.headers["x-forwarded-for"] || "").split(",")[0].trim() ||
+    req.headers["x-real-ip"] ||
+    (req.headers["x-vercel-forwarded-for"] || "").split(",")[0].trim() ||
     req.socket?.remoteAddress ||
     "unknown";
   const id = `${key}:${ip}`;
@@ -72,4 +75,17 @@ export function actionsFor(question) {
     actions.push({ label: "LinkedIn", href: "https://www.linkedin.com/in/khalid-bin-masud/" });
   }
   return actions;
+}
+
+/** Block cross-site POST abuse (quota burn / CSRF-style) on assistant APIs.
+ * Browsers always send Origin on POST; same-origin and non-browser
+ * same-host calls pass, foreign origins are rejected. */
+export function originGuard(req, res) {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  try {
+    if (new URL(origin).host === req.headers.host) return true;
+  } catch { /* malformed origin -> reject below */ }
+  json(res, 403, { error: "forbidden_origin" });
+  return false;
 }
