@@ -57,3 +57,31 @@ for (const r of ROUTES) {
   writeFileSync(out, html);
   console.log(`prerendered ${r.path} -> dist/${r.file} (${html.length} bytes)`);
 }
+
+// llms-full.txt: complete plain-text extraction of every prerendered
+// route, so AI readers that fail on HTML can read the full content.
+function htmlToText(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<noscript>[\s\S]*?<\/noscript>/g, " ")
+    .replace(/<\/(p|h1|h2|h3|li|section|article|div|main|header|footer)>/g, "\n")
+    .replace(/<br\s*\/?>/g, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&nbsp;/g, " ")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n\s*\n+/g, "\n\n")
+    .trim();
+}
+const fullParts = [
+  "# Khalid Bin Masud — Full-Stack Developer & AI/ML Engineer (full text)",
+  "Source: https://khalid-portfolio-lac.vercel.app/ — generated at build time from the prerendered pages.",
+];
+for (const r of ROUTES) {
+  if (r.path === "/404") continue;
+  const html = readFileSync(join(root, "dist", r.file), "utf8");
+  fullParts.push(`\n\n===== ${SITE}${r.path} =====\n\n${htmlToText(html)}`);
+}
+writeFileSync(join(root, "dist", "llms-full.txt"), fullParts.join("\n") + "\n");
+console.log(`llms-full.txt written (${fullParts.join("\n").length} chars)`);

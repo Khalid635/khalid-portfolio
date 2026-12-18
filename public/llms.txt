@@ -16,6 +16,9 @@ Codeforces: https://codeforces.com/profile/Khalid_Bin_Masud
 ## Skills
 Languages: Python, Java, C, C++, JavaScript. Frontend: React 19, Tailwind CSS, Vite. Backend: FastAPI, SQLAlchemy, JWT Auth, REST APIs. Databases: PostgreSQL, SQLite. Deployment: Vercel, Render, Netlify.
 
+## Full text
+- Complete plain-text version of this site (for AI readers): https://khalid-portfolio-lac.vercel.app/llms-full.txt
+
 ## Structured data
 - Projects API (JSON, read-only): https://khalid-portfolio-lac.vercel.app/api/projects
 - Skills API (JSON, read-only): https://khalid-portfolio-lac.vercel.app/api/skills
